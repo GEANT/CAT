@@ -47,7 +47,7 @@ final class Nonce {
     
     public static function printJSheader() {
         $n =  self::$nonce ??= rtrim(strtr(base64_encode(random_bytes(16)), '+/', '-_'), '=');
-        echo "<script nonce='".\core\Nonce::nonce()."'>";
+        echo "<script nonce='".self::nonce()."'>";
     }
     
     public static function printJSsrc($src, $returnAsString = false, $addVersion = true) {
@@ -56,17 +56,17 @@ final class Nonce {
         
         if ($addVersion) {
             $pathInfo = pathinfo($src);
-            $version = \core\CAT::catVersion();
-            $verSuffix = $version === '' ? '' : '-'.version;
+            $version = CAT::catVersion();
+            $verSuffix = $version === '' ? '' : '-'.$version;
             $src = $pathInfo['dirname'].'/'.$pathInfo['filename'].$verSuffix.'.'.$pathInfo['extension'];
         }
         if (isset(self::$jsAlreadyLoaded[$src])) {
-            \core\common\Logging::debug_s(3, $src, "CSS already loaded: ", "\n");
+            common\Logging::debug_s(3, $src, "CSS already loaded: ", "\n");
             return '';
         }
         self::$jsAlreadyLoaded[$src] = true;     
-        \core\common\Logging::debug_s(3, $src, "GOT script: ", "\n");
-        $retval = "<script nonce='".\core\Nonce::nonce()."' src='".$src."'></script>";
+        common\Logging::debug_s(3, $src, "GOT script: ", "\n");
+        $retval = "<script nonce='".self::nonce()."' src='".$src."'></script>";
         if ($returnAsString) {
             return $retval;
         } else {
@@ -76,7 +76,7 @@ final class Nonce {
     
     public static function printCSSsrc($src, $returnAsString = false) {
         if (isset(self::$cssAlreadyLoaded[$src])) {
-            \core\common\Logging::debug_s(3, $src, "CSS already loaded: ", "\n");
+            common\Logging::debug_s(3, $src, "CSS already loaded: ", "\n");
             return '';
         }
         self::$cssAlreadyLoaded[$src] = true;
@@ -89,7 +89,8 @@ final class Nonce {
     }
     
     private static function printJqueryPackageLinks($package) {
-        $jqueryBase = \core\CAT::getRootUrlPath()."/external/jquery/";
+        $jqueryBase = CAT::getRootUrlPath()."/external/jquery/";
+        $retval = '';
         $jquerySources = [
             'base' => ['js' => [$jqueryBase."jquery.js"]],
             'ui' => [
@@ -125,7 +126,7 @@ final class Nonce {
     }
     
     public static function printJqueryLinks($packages = 'ui', $returnAsString = false) {
-        \core\common\Logging::debug_s(3, $packages, "printJqueryLinks: ", "\n");
+        common\Logging::debug_s(3, $packages, "printJqueryLinks: ", "\n");
         $retval = self::printJqueryPackageLinks('base');
         switch($packages) {
             case 'base':
@@ -144,7 +145,7 @@ final class Nonce {
                 break;
         }
         
-        \core\common\Logging::debug_s(3, $retval, "JQUERY11:\n", "\n");
+        common\Logging::debug_s(3, $retval, "JQUERY11:\n", "\n");
         if ($returnAsString) {
             return $retval;
         } else {
