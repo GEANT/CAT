@@ -31,7 +31,6 @@ function getXML(event) {
     var fedid;
     var device;
     var inp;
-    
     event.preventDefault();
     fedid = $("#fedid").val();
     attribute_class = $(this).parents("fieldset").eq(0).attr("name");
@@ -48,7 +47,7 @@ function getXML(event) {
         dataType: "html",
         data: inp,
         statusCode: {
-            200: function(data) { 
+            200: function(data) {
                 var tbody = $("#expandable_"+attribute_class+"_options tbody");
                 if (tbody.length === 0) {
                     $("#expandable_"+attribute_class+"_options").append("<tbody></tbody>");

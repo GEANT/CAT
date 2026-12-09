@@ -16,140 +16,92 @@
  *
  * License: see the web/copyright.inc.php file in the file structure or
  *          <base_url>/copyright.php after deploying the software
+ *          
+ *          Converted for jQuery by Claude
  */
 
-/****************************************************************
- *                                                              *
- *                      Notification Handling                   *
- *                                                              *
- ****************************************************************/
-
-
-/* Get Height of the Browser Window */
-
+/* Height of the browser window */
 function getWindowHeight() {
-    var windowHeight = 0;
-    if (typeof (window.innerHeight) === 'number') {
-        windowHeight = window.innerHeight;
-    } else {
-        if (document.documentElement && document.documentElement.clientHeight) {
-            windowHeight = document.documentElement.clientHeight;
-        } else {
-            if (document.body && document.body.clientHeight) {
-                windowHeight = document.body.clientHeight;
-            }
-        }
-    }
-    return windowHeight;
+    return $(window).height();
 }
-
 
 /* Center an element in the browser window */
-
 function centerElement(el) {
-    if (document.getElementById) {
-        var windowHeight = getWindowHeight();
-        if (windowHeight > 0) {
-            var contentHeight = el.offsetHeight;
-            if (windowHeight - contentHeight > 0) {
-                el.parentNode.style.top = ((windowHeight / 2) - (contentHeight / 2)) + 'px';
-            }
-        }
+    var $el = $(el);
+    var windowHeight = getWindowHeight();
+    var contentHeight = $el.outerHeight();
+    if (windowHeight > 0 && windowHeight - contentHeight > 0) {
+        $el.parent().css("top", (windowHeight / 2 - contentHeight / 2) + "px");
     }
 }
 
-
-/* Display errors/warnings/infos in an overlay box, */
-
+/* Display errors/warnings/infos in an overlay box.
+ * onclick: optional FUNCTION, called after the box is closed. */
 function createMsgbox(type, onclick) {
-    var body = document.getElementsByTagName("body")[0];
-    if (document.getElementById("overlay") === null) {
-        var overlay = document.createElement("div");
-        overlay.setAttribute("id", "overlay");
-        body.appendChild(overlay);
+    var $body = $("body");
+    if ($("#overlay").length === 0) {
+        $("<div>", { id: "overlay" }).appendTo($body);
     } else {
-        body.removeChild(document.getElementById("msgbox"));
+        $("#msgbox").remove();
     }
-    var msgbox = document.createElement("div");
-    if (type === "qr") {
-        msgbox.setAttribute("id", "qrbox")
-    } else {
-        msgbox.setAttribute("id", "msgbox");
-    }
-    var div = document.createElement("div");
-    var msg = document.createElement("div");
+
+    var isQR = (type === "qr");
+    var $msgbox = $("<div>", { id: isQR ? "qrbox" : "msgbox" });
+    var $div = $("<div>");
+    var $msg = $("<div>");
+
     if (type === "err") {
-        msg.setAttribute("id", "errorbox");
+        $msg.attr("id", "errorbox");
     } else if (type === "warn") {
-        msg.setAttribute("id", "warnbox");
+        $msg.attr("id", "warnbox");
     } else if (type === "info") {
-        msg.setAttribute("class", "graybox");
-    } else if (type === "qr") {
-        msg.setAttribute("class", "qrbox");
+        $msg.addClass("graybox");
+    } else if (isQR) {
+        $msg.addClass("qrbox");
     }
-    var img = document.createElement("img");
-    img.setAttribute("src", "../resources/images/icons/button_cancel.png");
-    img.setAttribute("alt", "cancel");
-    if (onclick) {
-        if (type === "qr") {
-            img.setAttribute("onclick", "removeQRbox(); " + onclick);
+
+    $("<img>", {
+        src: "../resources/images/icons/button_cancel.png",
+        alt: "cancel"
+    }).on("click", function () {
+        if (isQR) {
+            removeQRbox();
         } else {
-            img.setAttribute("onclick", "removeMsgbox(); " + onclick);
+            removeMsgbox();
         }
-    } else {
-        if (type === "qr") {
-            img.setAttribute("onclick", "removeQRbox()");
-        } else {
-            img.setAttribute("onclick", "removeMsgbox()");
+        if (typeof onclick === "function") {
+            onclick();
         }
-    }
-    msg.appendChild(img);
-    div.appendChild(msg);
-    msgbox.appendChild(div);
-    body.appendChild(msgbox);
-    return msg;
+    }).appendTo($msg);
+
+    $msg.appendTo($div);
+    $div.appendTo($msgbox);
+    $msgbox.appendTo($body);
+    return $msg;
 }
 
-
-function removeMsgbox(id=0) {
-    var body = document.getElementsByTagName("body")[0];
-    body.removeChild(document.getElementById("overlay"));
-    body.removeChild(document.getElementById("msgbox"));
-    document.getElementById('spin').style.display = "none";
+function removeMsgbox(id) {
+    id = id || 0;
+    $("#overlay, #msgbox").remove();
+    $("#spin").hide();
     if (id > 0) {
-        document.getElementById("submintbutton_"+id).style.display = "none";
-        document.getElementById("token_confirm_"+id).style.display = "block";
+        $("#submintbutton_" + id).hide();      // (sic: spelling as in the original IDs)
+        $("#token_confirm_" + id).css("display", "block");
     }
-    
 }
 
 function removeQRbox() {
-    var body = document.getElementsByTagName("body")[0];
-    body.removeChild(document.getElementById("overlay"));
-    body.removeChild(document.getElementById("qrbox"));
+    $("#overlay, #qrbox").remove();
 }
-
-function addEvent(elem, type, eventHandle) {
-    if (elem === null || elem === undefined) {
-        return;
-    }
-    if (elem.addEventListener) {
-        elem.addEventListener(type, eventHandle, false);
-    } else if (elem.attachEvent) {
-        elem.attachEvent("on" + type, eventHandle);
-    }
-}
-
 
 function overlay_resize() {
-    var el = document.getElementById("msgbox");
-    if (!el || !el.firstChild || !el.firstChild.firstChild) {
-        return;
+    var $inner = $("#msgbox").children().first().children().first();
+    if ($inner.length) {
+        centerElement($inner);
     }
-    centerElement(el.firstChild.firstChild);
 }
 
-addEvent(window, "resize", overlay_resize);
+$(window).on("resize", overlay_resize);
 
 function popupRedirectWindow(form) {
     postXML(createWindow, form);
@@ -165,18 +117,16 @@ function popupQRWindow(form) {
 
 function createWindow() {
     if (this.readyState === 4 && this.status === 200) {
-        var infoBox;
-        infoBox = createMsgbox("info");
-        infoBox.innerHTML += this.responseText;
-        centerElement(infoBox);
+        var $box = createMsgbox("info");
+        $box.append($.parseHTML(this.responseText));
+        centerElement($box);
     }
 }
 
 function createQRWindow() {
     if (this.readyState === 4 && this.status === 200) {
-        var qrBox;
-        qrBox = createMsgbox("qr");
-        qrBox.innerHTML += this.responseText;
-        centerElement(qrBox);
+        var $box = createMsgbox("qr");
+        $box.append($.parseHTML(this.responseText));
+        centerElement($box);
     }
 }

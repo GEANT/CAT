@@ -36,12 +36,11 @@ $validator = new \web\lib\common\InputValidation();
 $uiElements = new web\lib\admin\UIElements();
 [$my_inst, $editMode] = $validator->existingIdPInt($_GET['inst_id'], $_SESSION['user']);
 $myfed = new \core\Federation($my_inst->federation);
-echo $deco->defaultPagePrelude(sprintf(_("%s: %s Dashboard"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureParticipant));
+$deco->defaultPagePrelude(sprintf(_("%s: %s Dashboard"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureParticipant));
+\core\Nonce::printJqueryLinks();
+\core\Nonce::printJSsrc("js/XHR.js");
+\core\Nonce::printJSsrc("js/popup_redirect.js");
 ?>
-<script src="js/XHR.js"></script>
-<script src="js/popup_redirect.js"></script>
-<script src="../external/jquery/jquery-ui.js"></script>
-<link rel="stylesheet" type="text/css" href="../external/jquery/jquery-ui.css" />
 <body >
     <?php
     echo $deco->productheader("ADMIN-SP");

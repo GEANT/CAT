@@ -41,9 +41,9 @@ $idpoptions = $my_inst->getAttributes();
 $inst_name = $my_inst->name;
 
 if ($wizardStyle) {
-    echo $deco->defaultPagePrelude(sprintf(_("%s: %s enrollment wizard (step 2)"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureParticipant));
+    $deco->defaultPagePrelude(sprintf(_("%s: %s enrollment wizard (step 2)"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureParticipant));
 } else {
-    echo $deco->defaultPagePrelude(sprintf(_("%s: Editing %s '%s'"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureParticipant, $inst_name));
+    $deco->defaultPagePrelude(sprintf(_("%s: Editing %s '%s'"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureParticipant, $inst_name));
 }
 // let's check if the inst handle actually exists in the DB and user is authorised
 if ($editMode == 'readonly') {
@@ -55,14 +55,17 @@ if ($editMode == 'readonly') {
             . '.ui-sortable-handle {pointer-events: none}'
             . '</style>');
 }
-?>
-<script src="../external/jquery/jquery-ui.js"></script> 
-<link rel="stylesheet" type="text/css" href="../external/jquery/jquery-ui.css" />
-<script src="js/XHR.js"></script>
-<script src="js/option_expand.js"></script>
-<script src="js/wizard.js"></script> 
-<link rel='stylesheet' type='text/css' href='css/wizard.css.php' />
 
+\core\Nonce::printJqueryLinks('ui');
+\core\Nonce::printJSsrc("js/XHR.js");
+\core\Nonce::printJSsrc("js/option_expand.js");
+\core\Nonce::printJSsrc("js/wizard.js");
+?>
+
+<link rel='stylesheet' type='text/css' href='css/wizard.css.php' />
+<?php \core\Nonce::printJSheader(); ?>
+    discard_location='<?php echo "overview_org.php?inst_id=".$my_inst->identifier;?>';
+</script>
 <?php
 $additional = FALSE;
 if ($editMode == 'fullaccess') {
@@ -167,7 +170,8 @@ echo $mapCode->htmlHeadCode();
     if ($wizardStyle) {
         echo "<p>" . sprintf(_("When you are sure that everything is correct, please click on %sContinue ...%s"), "<button type='submit' name='submitbutton' value='" . web\lib\common\FormElements::BUTTON_CONTINUE . "'>", "</button>") . "</p></form>";
     } else {
-        echo "<div><button type='submit' id='submitbutton' name='submitbutton' value='" . web\lib\common\FormElements::BUTTON_SAVE . "'>" . _("Save data") . "</button> <button type='button' name='abortbutton' value='abort' onclick='javascript:window.location = \"overview_org.php?inst_id=$my_inst->identifier\"'>".$discardLabel."</button></div></form>";
+        echo "<div><button type='submit' id='submitbutton' name='submitbutton' value='" . web\lib\common\FormElements::BUTTON_SAVE . "'>" . _("Save data") . "</button>"
+                . "<button type='button' class='delete discard_button' value='abort'>".$discardLabel."</button></div></form>";
     }
     echo $deco->footer();
     

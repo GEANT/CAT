@@ -76,6 +76,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
         }
     }
     ?>
+    <img alt='Loading ...' src='../resources/images/icons/loading51.gif' id='spin' class='TMW' style='position:absolute;left: 50%; top: 50%; transform: translate(-100px, -50px); display:none;'>
     <div style='display: table-row_id;'>
         <div class='profilebox' id="profilebox_<?php echo $depId;?>" style='display: table-cell;'>
             <h2><?php
@@ -184,7 +185,8 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                 </form>
                 <?php if ($isradiusready && $deploymentObject->status == \core\AbstractDeployment::ACTIVE && $editMode === 'fullaccess') { ?>
                     <form action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
-                        <button class='delete' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_DELETE; ?>' onclick="return confirm('<?php printf(_("Do you really want to deactivate the %s deployment?"), core\DeploymentManaged::PRODUCTNAME); ?>')">
+                        <input type='hidden' name='message_text' value='<?php printf(_("Do you really want to deactivate the %s deployment?"), core\DeploymentManaged::PRODUCTNAME); ?>'/>
+                        <button class='delete needs_confirm' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_DELETE; ?>'>
                             <?php echo _("Deactivate"); ?>
                         </button>
                         <?php
@@ -246,7 +248,8 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                     if ($deploymentObject->status == \core\AbstractDeployment::INACTIVE && $editMode === 'fullaccess') { ?>
                         <div align="right">
                         <form action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
-                            <button class='delete' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_REMOVESP; ?>' onclick="return confirm('<?php printf(_("Do you really want to remove this %s deployment?"), core\DeploymentManaged::PRODUCTNAME); ?>')">
+                            <input type='hidden' name='message_text' value='<?php printf(_("Do you really want to remove this %s deployment?"), core\DeploymentManaged::PRODUCTNAME); ?>'/>
+                            <button class='delete needs_confirm' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_REMOVESP; ?>'>
                                 <?php echo _("Remove deployment"); ?>
                             </button>
                         </form>
@@ -308,7 +311,7 @@ function radius_ready($dsp) {
                     <form action='edit_hotspot.php?inst_id=<?php echo $my_inst->identifier; ?>' method='post' accept-charset='UTF-8'>
                         <div>
                             <input type="hidden" name="consortium" value="eduroam"/>
-                            <button type='submit' name='profile_action' value='new'>
+                            <button type='submit' class='start_spin' name='profile_action' value='new'>
                                 <?php echo sprintf(_("Add %s deployment ..."), \config\ConfAssistant::CONSORTIUM['name'] . " " . \core\DeploymentManaged::PRODUCTNAME); ?>
                             </button>
                         </div>

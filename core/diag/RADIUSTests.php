@@ -666,6 +666,7 @@ network={
         $cmdline = \config\Diagnostics::PATHS['eapol_test'] .
                 " -a ".\config\Diagnostics::RADIUSTESTS['UDP-hosts'][$probeindex]['ip'] .
                 " -s ".\config\Diagnostics::RADIUSTESTS['UDP-hosts'][$probeindex]['secret'] .
+                " -p ".\config\Diagnostics::RADIUSTESTS['UDP-hosts'][$probeindex]['port'] .
                 " -o serverchain.pem" .
                 " -c ./udp_login_test.conf" .
                 " -M 22:44:66:CA:20:".sprintf("%02d", $probeindex)." " .

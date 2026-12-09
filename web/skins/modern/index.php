@@ -27,19 +27,12 @@
  */
 ?>
 
-<!-- JQuery -->
-<script src="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "jquery/jquery.js"); ?>"></script>
-<script src="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "jquery/jquery-migrate.js"); ?>"></script>
-<script src="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "jquery/jquery-ui.js"); ?>"></script>
-<!-- JQuery -->
-
-<script>
+<script nonce="<?php echo \core\Nonce::nonce() ?>">
     var recognisedOS = '';
     var recognisedOShs20 = 0;
     var downloadMessage;
 <?php
 $visibility = 'index';
-
 $divs = new \web\skins\modern\Divs($Gui);
 $operatingSystem = $Gui->detectOS();
 $Gui->loggerInstance->debug(4, $operatingSystem);
@@ -70,8 +63,9 @@ $cssUrl = $Gui->skinObject->findResourceUrl("CSS", "cat-user.css.php");
 </script>
 <?php $Gui->languageInstance->setTextDomain("web_user"); ?>
 <!-- DiscoJuice -->
-<script src="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "discojuice/discojuice.js"); ?>"></script>
-<script>
+
+<?php \core\Nonce::printJSsrc($Gui->skinObject->findResourceUrl("EXTERNAL", "discojuice/discojuice.js"), false, false); ?>
+<script nonce="<?php echo \core\Nonce::nonce() ?>">
     var lang = "<?php echo($Gui->languageInstance->getLang()) ?>";
 </script>
 <link rel="stylesheet" type="text/css" href="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "discojuice/css/discojuice.css"); ?>" />

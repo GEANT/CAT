@@ -145,7 +145,7 @@ if (isset($_POST['submitbutton'])) {
             echo "</td></tr></table>";
             echo "<p>" . _("If this mapping is not correct any more, you can remove the link:") . " ";
             echo "<form name='form-unlink-inst' action='inc/manageDBLink.inc.php?inst_id=$my_inst->identifier' method='post' accept-charset='UTF-8'>";
-            echo "<button type='submit' class='delete' name='submitbutton' id='submit' value='" . web\lib\common\FormElements::BUTTON_DELETE . "'>" . _("Unlink") . "</button></form>";
+            echo "<button type='submit' class='delete' name='submitbutton' id='apply_sync' value='" . web\lib\common\FormElements::BUTTON_DELETE . "'>" . _("Unlink") . "</button></form>";
             break;
         case \core\IdP::EXTERNAL_DB_SYNCSTATE_NOT_SYNCED:
             $temparray = [];
@@ -163,7 +163,7 @@ if (isset($_POST['submitbutton'])) {
 
             foreach ($candidates as $candidate) {
                 $info = $cat->getExternalDBEntityDetails($candidate, strtoupper($my_inst->federation).'01');
-                echo "<tr><td><input type='radio' name='inst_link' value='$candidate' onclick='document.getElementById(\"submit\").disabled = false;'>$candidate</input></td><td>";
+                echo "<tr><td><input type='radio' name='inst_link' value='$candidate'>$candidate</input></td><td>";
                 foreach ($info['names'] as $lang => $name) {
                     echo "[$lang] $name<br/>";
                 }
@@ -186,7 +186,7 @@ if (isset($_POST['submitbutton'])) {
 
             if ($buffer != "") {
                 echo "<tr><td><input type='radio' name='inst_link' id='radio-inst-other' value='other'>Other:</input></td>";
-                echo "<td><select id='inst_link_other' name='inst_link_other' onchange='document.getElementById(\"radio-inst-other\").checked=true; document.getElementById(\"submit\").disabled = false;'>";
+                echo "<td><select id='inst_link_other' name='inst_link_other'>";
                 echo $buffer;
                 echo "</select></td></tr>";
             }
@@ -194,7 +194,7 @@ if (isset($_POST['submitbutton'])) {
             if (empty($buffer) && empty($candidates)) {
                 echo "<tr><td style='color:#ff0000' colspan='2'>" . sprintf(_('There is no single unmapped %s in the external database for this %s!'), $uiElements->nomenclatureParticipant, $uiElements->nomenclatureFed) . "</td></tr>";
             }
-            echo "</table><button type='submit' name='submitbutton' id='submit' value='" . web\lib\common\FormElements::BUTTON_SAVE . "' disabled >" . _("Create Link") . "</button></form>";
+            echo "</table><button type='submit' name='submitbutton' id='apply_sync' value='" . web\lib\common\FormElements::BUTTON_SAVE . "' disabled >" . _("Create Link") . "</button></form>";
             break;
         default:
     }
@@ -202,6 +202,6 @@ if (isset($_POST['submitbutton'])) {
 </p>
 <hr/>
 <form action='inc/manageDBLink.inc.php?inst_id=<?php echo $my_inst->identifier; ?>' method='post' accept-charset='UTF-8'>
-    <button type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_CLOSE; ?>' onclick='removeMsgbox();
-            return false'><?php echo _("Close"); ?></button>
+    <input type='hidden' name='message_text' value=''>
+    <button type='submit' name='submitbutton' class='removeMsgbox' value='<?php echo web\lib\common\FormElements::BUTTON_CLOSE; ?>'><?php echo _("Close"); ?></button>    
 </form>

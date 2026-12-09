@@ -24,13 +24,13 @@ require_once dirname(dirname(__DIR__)) . "/config/_config.php";
 $deco = new \web\lib\admin\PageDecoration();
 $validator = new \web\lib\common\InputValidation();
 
-echo $deco->defaultPagePrelude(_("Device Compatibility matrix"));
-?>
+$deco->defaultPagePrelude(_("Device Compatibility matrix"));
 
-<script src="js/popup_redirect.js"></script>
-<script src="../external/jquery/jquery-ui.js"></script> 
-<link rel="stylesheet" type="text/css" href="../external/jquery/jquery-ui.css" />
-<script src="js/option_expand.js"></script>
+
+\core\Nonce::printJqueryLinks('ui');
+\core\Nonce::printJSsrc("js/popup_redirect.js");
+\core\Nonce::printJSsrc("js/option_expand.js");
+?>
 <style>
     #download_box {
     display: none;
@@ -73,7 +73,7 @@ echo $deco->defaultPagePrelude(_("Device Compatibility matrix"));
      }
 </style>
 
-<script>
+<script nonce="<?php echo \core\Nonce::nonce() ?>">
     var currentForm;
     $(function () {
         $("button.download").on("click", function(event){
@@ -164,7 +164,7 @@ echo $deco->defaultPagePrelude(_("Device Compatibility matrix"));
 
     $preflist = $my_profile->getEapMethodsinOrderOfPreference();
     ?>
-    <script>
+    <script nonce="<?php echo \core\Nonce::nonce() ?>">
         var instid = "<?php echo $my_inst->identifier ?>";
         var profileid = "<?php echo $my_profile->identifier ?>";
     </script>

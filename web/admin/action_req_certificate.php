@@ -41,12 +41,11 @@ $is_testing = true;
 $auth->authenticate();
 
 /// product name (eduroam CAT), then term used for "federation", then actual name of federation.
-echo $deco->defaultPagePrelude(sprintf(_("%s: RADIUS/TLS certificate management for %s"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureFed));
+$deco->defaultPagePrelude(sprintf(_("%s: RADIUS/TLS certificate management for %s"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureFed));
 $langObject = new \core\common\Language();
+\core\Nonce::printJSsrc("js/XHR.js");
+\core\Nonce::printJSsrc("js/option_expand.js");
 ?>
-<script src="js/XHR.js"></script>
-<script src="js/option_expand.js"></script>
-<script src="../external/jquery/jquery-migrate.js"></script> 
 </head>
 <body>
     <?php echo $deco->productheader("FEDERATION"); ?>
@@ -330,7 +329,7 @@ $langObject = new \core\common\Language();
             <?php
         }
         ?>
-        <script>
+        <script nonce="<?php echo \core\Nonce::nonce() ?>">
             var instservers = [];
             var instpolicies = [];
             var nroservers = '<?php echo str_replace(",", ", ", array_key_first($serverInfo));?>';

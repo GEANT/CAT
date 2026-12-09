@@ -53,11 +53,11 @@ class CAT extends \core\common\Entity
      */
     public const VERSION_MAJOR = 2;
     public const VERSION_MINOR = 2;
-    public const VERSION_PATCH = 2;
+    public const VERSION_PATCH = 3;
     public const VERSION_EXTRA = "";
     public const NRO_DOCUMENTATION_LINK ="https://wiki.geant.org/x/FACNWg";
     public const INST_DOCUMENTATION_LINK ="https://wiki.geant.org/x/25g7Bw";
-    private const RELEASE_VERSION = TRUE;
+    private const RELEASE_VERSION = false;
     private const USER_API_VERSION = 2;
 
     /**
@@ -67,7 +67,7 @@ class CAT extends \core\common\Entity
     private const COPYRIGHT_HOLDER = "G&Eacute;ANT Association";
     private const COPYRIGHT_CONSORTIA = "the G&Eacute;ANT Projects funded by EU";
     private const COPYRIGHT_MIN_YEAR = 2011;
-    private const COPYRIGHT_MAX_YEAR = 2025;
+    private const COPYRIGHT_MAX_YEAR = 2026;
 
     /**
      * This is the user-displayed string; controlled by the four options above
@@ -112,7 +112,6 @@ class CAT extends \core\common\Entity
         common\Entity::intoThePotatoes();
 
         $this->catVersionString = sprintf("Unreleased %s Git Revision"    , "<a href='https://github.com/GEANT/CAT/tree/master/Changes.md'>") . "</a>";
-
         if (CAT::RELEASE_VERSION) {
             $major = CAT::VERSION_MAJOR;
             $minor = CAT::VERSION_MINOR;
@@ -693,5 +692,20 @@ class CAT extends \core\common\Entity
             return null;
         }
                 
+    }
+    
+    public static function catVersion() {
+        $tempVersion = '';
+        if (self::RELEASE_VERSION) {
+            $major = self::VERSION_MAJOR;
+            $minor = self::VERSION_MINOR;
+            $patch = self::VERSION_PATCH;
+            $extra = self::VERSION_EXTRA;
+            $tempVersion = "$major.$minor.$patch";
+            if (self::VERSION_EXTRA != "") {
+                $tempVersion .= "-$extra";
+            }
+        }
+        return $tempVersion;
     }
 }

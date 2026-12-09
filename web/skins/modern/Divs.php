@@ -121,7 +121,7 @@ class Divs {
     <p>".(false ? $this->Gui->textTemplates->templates[user\WELCOME_ABOARD_TERMS] : "")."
     </p>
     <p>
-    <a href='javascript:back_to_downloads()'><strong>".$this->Gui->textTemplates->templates[user\WELCOME_ABOARD_BACKTODOWNLOADS]."</strong></a>
+    <a href='' id='back_to_downloads'><strong>".$this->Gui->textTemplates->templates[user\WELCOME_ABOARD_BACKTODOWNLOADS]."</strong></a>
     </p>
 </div> <!-- id='user_welcomer_page' -->
 ";
@@ -229,7 +229,7 @@ class Divs {
             $retval .= "<button class='large_button signin signin_large' id='user_button1'><span id='user_button'>";
             $retval .= $this->Gui->textTemplates->templates[user\FRONTPAGE_BIGDOWNLOADBUTTON];
         } elseif (\core\CAT::hostedServicesEnabled()) {
-            $retval .= "<button class='large_button signin_large' id='user_button1' onclick='goAdmin(); return(false);'><span id='user_button'>";
+            $retval .= "<button class='large_button signin_large go_admin' id='user_button1'><span id='user_button'>";
             $retval .= $this->Gui->textTemplates->templates[user\SB_FRONTPAGE_BIGDOWNLOADBUTTON];
         }
         $retval .= "

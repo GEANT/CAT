@@ -27,7 +27,7 @@ $instMgmt = new \core\UserManagement();
 $deco = new \web\lib\admin\PageDecoration();
 
 $uiElements = new \web\lib\admin\UIElements();
-echo $deco->defaultPagePrelude(sprintf(_("%s: User Management"), \config\Master::APPEARANCE['productname']));
+$deco->defaultPagePrelude(sprintf(_("%s: User Management"), \config\Master::APPEARANCE['productname']));
 
 $user = new \core\User($_SESSION['user']);
 $user->edugain = $user->isFromEduGAIN();
@@ -37,15 +37,15 @@ $start = $langInstance->rtl ? "right" : "left";
 $end = $langInstance->rtl ? "left" : "right";
 ?>
 
-<script><?php require_once "inc/overview_js.php" ?></script>
-<script src="js/XHR.js"></script>
-<script src="js/popup_redirect.js"></script>
-<script src="../external/jquery/jquery-ui.js"></script> 
+<script nonce='<?php echo \core\Nonce::nonce() ?>'><?php require_once "inc/overview_js.php" ?></script>
+<?php \core\Nonce::printJSsrc("js/popup_redirect.js") ?>
+<?php \core\Nonce::printJqueryLinks(); ?>
+<?php \core\Nonce::printJSsrc("js/wizard.js") ?>
+
 <link rel="stylesheet" type="text/css" href="../external/jquery/jquery-ui.css" />
-<script src="js/wizard.js"></script> 
 <link rel='stylesheet' type='text/css' href='css/wizard.css.php' />
 </head>
-<script>
+<script nonce='<?php echo \core\Nonce::nonce() ?>'>
     $(document).ready(function() {
         $("button.XXX").on("click", function(event) {
             event.preventDefault();
@@ -82,6 +82,15 @@ $end = $langInstance->rtl ? "left" : "right";
             });
         });
         
+        $("#show_user_id").on("click", function(){
+            alert("<?php echo str_replace('\'', '\x27', str_replace('"', '\x22', $_SESSION["user"])); ?>");
+        });
+ 
+       $(document).on("submit", "form.popupRedirect", function() {
+           popupRedirectWindow(this);
+           return false;
+       });
+       
     });
 </script>
 <style>
@@ -162,7 +171,7 @@ $end = $langInstance->rtl ? "left" : "right";
                 <td>
                 </td>
                 <td>
-                    <span class='tooltip' style='cursor: pointer;' onclick='alert("<?php echo str_replace('\'', '\x27', str_replace('"', '\x22', $_SESSION["user"])); ?>")'><?php echo _("click to display"); ?></span>
+                    <span id='show_user_id' class='tooltip' style='cursor: pointer;'><?php echo _("click to display"); ?></span>
                 </td>
             </tr>
             <?php if ($entitlementEnabled === true && isset($_SESSION['entitlement']) && count($_SESSION['entitlement']) > 0) { ?>
@@ -289,13 +298,13 @@ $end = $langInstance->rtl ? "left" : "right";
                         <td>
                             <?php
                             if ($blessedUser && \config\Master::DB['INST']['readonly'] === FALSE) {
-                                echo "<div style='white-space: nowrap;'><form method='post' action='inc/manageAdmins.inc.php?inst_id=" . $the_inst->identifier . "' onsubmit='popupRedirectWindow(this); return false;' accept-charset='UTF-8'><button type='submit'>" . _("Add/Remove Administrators") . "</button></form></div>";
+                                echo "<div style='white-space: nowrap;'><form method='post' class='popupRedirect' action='inc/manageAdmins.inc.php?inst_id=" . $the_inst->identifier . "' accept-charset='UTF-8'><button type='submit'>" . _("Add/Remove Administrators") . "</button></form></div>";
                             } elseif(in_array($the_inst->identifier, $externalOwned)) { 
                             $helpText = _("You can upgrade your access rights since your mail is listed as this institution administrator in the eduroam database.
                             The extended rights will allow you to invite other administrators to this institution.
                             <p>Click the button to upgrade access.");    
                                 ?>
-                             <form action='inc/sendinvite.inc.php?inst_id=<?php echo $the_inst->identifier; ?>' method='post' onsubmit='popupRedirectWindow(this); return false;' accept-charset='UTF-8'>
+                             <form action='inc/sendinvite.inc.php?inst_id=<?php echo $the_inst->identifier; ?>' method='post' class='popupRedirect' accept-charset='UTF-8'>
                     <input type="hidden" name="mailaddr" value="<?php echo $_SESSION['auth_email'];?>"/>
                     <input type="hidden" name="self_registration"/>
                     <button type='submit' name='submitbutton' class='self-service' id='submintbutton_<?php echo $id; ?>' onclick='document.getElementById("spin").style.display = "block"' value='<?php echo \web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Upgrade access"); ?></button><?php print $wizard->displayHelpText($helpText, 'near');?><span style='display: none; font-weight: bold' class='token_confirm' id='token_confirm_<?php echo $id; ?>'><?php echo _("Token sent")?></span>
@@ -307,10 +316,12 @@ $end = $langInstance->rtl ? "left" : "right";
                         <td> <!-- danger zone --> 
 
                             <form action='edit_participant_result.php?inst_id=<?php echo $the_inst->identifier; ?>' method='post' accept-charset='UTF-8'>
-                                <button class='delete' type='submit' name='submitbutton' value='<?php echo \web\lib\common\FormElements::BUTTON_DELETE; ?>' onclick="return confirm('<?php echo ( \config\ConfAssistant::CONSORTIUM['selfservice_registration'] === NULL ? sprintf(_("After deleting the %s, you can not recreate it yourself - you need a new invitation token from the %s administrator!"), $uiElements->nomenclatureParticipant, $uiElements->nomenclatureFed) . " " : "" ) . sprintf(_("Do you really want to delete your %s %s?"), $uiElements->nomenclatureParticipant, $the_inst->name); ?>')"><?php echo sprintf(_("Delete %s"), $uiElements->nomenclatureParticipant); ?></button>
+                                <input type='hidden' name='message_text' value='<?php echo ( \config\ConfAssistant::CONSORTIUM['selfservice_registration'] === NULL ? sprintf(_("After deleting the %s, you can not recreate it yourself - you need a new invitation token from the %s administrator!"), $uiElements->nomenclatureParticipant, $uiElements->nomenclatureFed) . " " : "" ) . sprintf(_("Do you really want to delete your %s %s?"), $uiElements->nomenclatureParticipant, $the_inst->name); ?>'>
+                                <button class='delete needs_confirm' type='submit' name='submitbutton' value='<?php echo \web\lib\common\FormElements::BUTTON_DELETE; ?>'><?php echo sprintf(_("Delete %s"), $uiElements->nomenclatureParticipant); ?></button>
                             </form>
                             <form action='edit_participant_result.php?inst_id=<?php echo $the_inst->identifier; ?>' method='post' accept-charset='UTF-8'>
-                                <button class='delete' type='submit' name='submitbutton' value='<?php echo \web\lib\common\FormElements::BUTTON_FLUSH_AND_RESTART; ?>' onclick="return confirm('<?php echo sprintf(_("This action will delete all properties of the %s and start over the configuration from scratch. Do you really want to reset all settings of the %s %s?"), $uiElements->nomenclatureParticipant, $uiElements->nomenclatureParticipant, $the_inst->name); ?>')"><?php echo sprintf(_("Reset all %s settings"), $uiElements->nomenclatureParticipant); ?></button>
+                                <input type='hidden' name='message_text' value='<?php echo sprintf(_("This action will delete all properties of the %s and start over the configuration from scratch. Do you really want to reset all settings of the %s %s?"), $uiElements->nomenclatureParticipant, $uiElements->nomenclatureParticipant, $the_inst->name); ?>'>
+                                <button class='delete needs_confirm' type='submit' name='submitbutton' value='<?php echo \web\lib\common\FormElements::BUTTON_FLUSH_AND_RESTART; ?>'><?php echo sprintf(_("Reset all %s settings"), $uiElements->nomenclatureParticipant); ?></button>
                             </form>
 
                         </td>
@@ -403,7 +414,7 @@ $end = $langInstance->rtl ? "left" : "right";
                             }
 ?>
                 </td><td><div>
-                <form action='inc/sendinvite.inc.php?inst_id=<?php echo $id; ?>' method='post' onsubmit='popupRedirectWindow(this); return false;' accept-charset='UTF-8'>
+                <form class='popupRedirect' action='inc/sendinvite.inc.php?inst_id=<?php echo $id; ?>' method='post' accept-charset='UTF-8'>
                     <input type="hidden" name="mailaddr" value="<?php echo $_SESSION['auth_email'];?>"/>
                     <input type="hidden" name="self_registration"/>
                     <button type='submit' name='submitbutton' class='self-service' id='submintbutton_<?php echo $id; ?>' onclick='document.getElementById("spin").style.display = "block"' value='<?php echo \web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Send token"); ?></button><span style='display: none; font-weight: bold' class='token_confirm' id='token_confirm_<?php echo $id; ?>'><?php echo _("Token sent")?></span>

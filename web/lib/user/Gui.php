@@ -56,6 +56,13 @@ class Gui extends \core\UserAPI {
      * @return void writes directly to output
      */
     public function defaultPagePrelude($pagetitle = \config\Master::APPEARANCE['productname_long']) {
+        $nonce = \core\Nonce::nonce();
+        header("X-Frame-Options: DENY");
+        header("X-Content-Type-Options: nosniff");
+        header("X-XSS-Protection: 1; mode=block");
+        header("Strict-Transport-Security: max-age=31536000; includeSubDomains");
+        header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$nonce}'; style-src 'self' 'unsafe-inline'");
+        header("Referrer-Policy: strict-origin-when-cross-origin");
         $ourlocale = $this->languageInstance->getLang();
         $direction = $this->languageInstance->rtl;
         header("Content-Type:text/html;charset=utf-8");
@@ -65,21 +72,24 @@ class Gui extends \core\UserAPI {
           <head lang='<?php echo $ourlocale;?>'>
           <meta http-equiv='Content-Type' content='text/html; charset=UTF-8'>
           <title><?php echo htmlspecialchars($pagetitle);?></title>
-          <script>ie_version = 0;</script>
+  <!-- JQuery -->
+        <?php \core\Nonce::printJqueryLinks(); ?>
+<!-- JQuery -->
+          <script nonce="<?php echo $nonce ?>">ie_version = 0;</script>
 <!--[if IE]>
-<script>ie_version=1;</script>
+<script nonce="<?php echo $nonce ?>">ie_version=1;</script>
 <![endif]-->
 <!--[if IE 7]>
-<script>ie_version=7;</script>
+<script nonce="<?php echo $nonce ?>">ie_version=7;</script>
 <![endif]-->
 <!--[if IE 8]>
-<script>ie_version=8;</script>
+<script nonce="<?php echo $nonce ?>">ie_version=8;</script>
 <![endif]-->
 <!--[if IE 9]>
-<script>ie_version=9;</script>
+<script nonce="<?php echo $nonce ?>">ie_version=9;</script>
 <![endif]-->
 <!--[if IE 10]>
-<script>ie_version=10;</script>
+<script nonce="<?php echo $nonce ?>">ie_version=10;</script>
 <![endif]-->
    <?php
     }

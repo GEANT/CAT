@@ -1,8 +1,8 @@
-VERSION = CAT-2.2.2
+VERSION = CAT-2.2.3
 WLANSetEAPUserData = devices/ms/Files/WLANSetEAPUserData
 .PHONY: translation
 
-all: translation WLANSetEAPUserData documentation
+all: translation WLANSetEAPUserData js_links documentation
 
 documentation:
 	rm -Rf web/apidoc build 
@@ -56,6 +56,9 @@ WLANSetEAPUserData:
 	mv ${WLANSetEAPUserData}/x64/WLANSetEAPUserData.exe ${WLANSetEAPUserData}/WLANSetEAPUserData64.exe
 	rmdir ${WLANSetEAPUserData}/ARM64 ${WLANSetEAPUserData}/Win32 ${WLANSetEAPUserData}/x64
 	rm ${WLANSetEAPUserData}/WLANSetEAPUserData-1.1.zip
+
+js_links:
+	php utils/mk_js_links.php web/admin/js
 
 distribution: all
 	git submodule update --init devices/ms/Files/GEANTLink

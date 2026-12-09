@@ -36,8 +36,8 @@ $uiElements = new \web\lib\admin\UIElements();
 $auth->authenticate();
 [$my_inst, $editMode] = $validator->existingIdPInt($_GET['inst_id'], $_SESSION['user']);
 
-echo $deco->defaultPagePrelude(sprintf(_("%s: Profile ordering for '%s'"), \config\Master::APPEARANCE['productname'], $my_inst->name));
-
+$deco->defaultPagePrelude(sprintf(_("%s: Profile ordering for '%s'"), \config\Master::APPEARANCE['productname'], $my_inst->name));
+core\Nonce::printJqueryLinks('ui');
 ?>
 <style>
     span.hidden {
@@ -52,12 +52,9 @@ echo $deco->defaultPagePrelude(sprintf(_("%s: Profile ordering for '%s'"), \conf
     }
     
 </style>
-<!-- JQuery --> 
-<link rel="stylesheet" type="text/css" href="../external/jquery/jquery-ui.css" />
-<script src="../external/jquery/jquery-ui.js"></script> 
 <!-- EAP sorting code -->
-<script>
-
+<script nonce='<?php echo \core\Nonce::nonce() ?>'>
+discard_location='<?php echo "overview_org.php?inst_id=".$my_inst->identifier;?>';
 $(function () {
     $("#sortable").sortable({
         connectWith: "ol.eapmethods",
@@ -122,7 +119,7 @@ $profiles_for_this_idp = $my_inst->listProfiles();
     </div>
     <form action="sort_profiles_result.php?inst_id=<?php echo $my_inst->identifier?>" method='post' accept-charset='UTF-8'>
         <button type=submit"><?php echo _("Save profiles order") ?></button>
-        <button type="button" class="delete" id="cancel" name="cancel" value="abort" onclick="javascript:window.location = 'overview_org.php?inst_id=<?php echo $my_inst->identifier?>'"><?php echo _("Cancel") ?></button>       
+        <button type="button" class="delete discard_button" value="abort"><?php echo _("Cancel") ?></button>  
     <?php
     foreach ($D as $id=>$priority) {
         echo "<input type='hidden' class='profiles' id='profile-$id' name='profile-$id' value='$priority'>";

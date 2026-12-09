@@ -73,7 +73,7 @@ if ((int) $_POST['submitbutton'] === web\lib\common\FormElements::BUTTON_SAVE) {
     foreach ($_POST as $key => $value) {
         switch ($key) {
             case 'anon_support':
-            case 'checkuser_support':
+            case 'checkuser_checkbox':
             case 'verify_support':   
             case 'hint_support':
             case 'redirect':    

@@ -55,7 +55,11 @@ if (isset($_GET['errormsg'])) {
         height: 16px;
     }
 </style>
-<script>
+
+<?php
+\core\Nonce::printJSheader();
+?>
+
 function getFile() {
     if (confirm('<?php printf(_("Do you really want to replace TLS credentials for this deployment? The current TLS credentials will be revoked in 4 hours.")); ?>')) {
     document.getElementById("upfile").click();   
@@ -63,11 +67,8 @@ function getFile() {
     event.preventDefault(); 
 }
 
-function sendcsr(obj) {
-    //alert(obj.value);
-    var file = obj.value;
+function sendcsr(file) {
     var fileName = file.split("\\");
-    //alert(fileName[fileName.length - 1]);
     document.getElementById("submitbuttoncsr").value = '<?php echo web\lib\common\FormElements::BUTTON_USECSR; ?>';
     document.csrupload.submit();
     event.preventDefault();
@@ -76,7 +77,7 @@ function sendcsr(obj) {
 $(function() {
     $(".copy_link").tooltip();
     
-    $(document).on("click", ".copy_link", function() {  
+    $(".copy_link").on("click", function() {
         $(".copy_link").tooltip({
             content: "<?php echo _("Copy to clipboard") ?>"
         });
@@ -88,8 +89,29 @@ $(function() {
         });
         $(this).fadeOut(150).fadeIn(150);
     });
-});
+    
+    $("#sendzip").on("click", function() {
+         var inst_id = $("input[name='instid']").first().val();
+         var dep_id = $("input[name='depid']").first().val();
+         window.location.replace('inc/sendZip.inc.php?inst_id='+inst_id+'&dep_id='+dep_id);
+    });
 
+    $("button.send_to_val").on("click", function() {
+         window.location.replace($(this).val());
+    });
+    
+    $("button.usecsr").on("click", getFile);
+
+    $("#abortbutton").on("click", function() {
+        var inst_id = $("input[name='instid']").first().val();
+        window.location.replace('overview_org.php?inst_id='+inst_id);
+    });
+    
+    $("#upfile").on("change", function() {
+        sendcsr($(this).val());
+    });
+    
+});
 
 </script>
 
@@ -367,7 +389,9 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                             echo _("CA certificate").copyIcon("ca_cert_icon_$depId");
                         ?>
                         <br/>
-                        <button name="sendzip" onclick="location.href='inc/sendZip.inc.php?inst_id=<?php echo $deploymentObject->institution;?>&dep_id=<?php echo $depId?>'" type="button"><?php echo _('download ZIP-file with full data');?></button>
+                        <input type="hidden" name="depid" value="<?php echo $depId?>">
+                        <input type="hidden" name="instid" value="<?php echo $deploymentObject->institution;?>">
+                        <button id="sendzip" type="button"><?php echo _('download ZIP-file with full data');?></button>
 
                     </td>
                     <td></td>
@@ -490,7 +514,8 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                 
                 <?php if ($isradiusready && $deploymentObject->status === \core\AbstractDeployment::ACTIVE && $editMode === 'fullaccess') { ?>
                     <form action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
-                        <button class='delete' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_DELETE; ?>' onclick="return confirm('<?php printf(_("Do you really want to deactivate the %s deployment?"), core\DeploymentManaged::PRODUCTNAME); ?>')">
+                        <input type='hidden' name='message_text' value='<?php echo sprintf(_("Do you really want to deactivate the %s deployment?"), core\DeploymentManaged::PRODUCTNAME); ?>'/>
+                        <button class='delete needs_confirm' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_DELETE; ?>')">
                             <?php echo _("Deactivate"); ?>
                         </button>
                         <?php
@@ -556,23 +581,26 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                     if ($deploymentObject->status === \core\AbstractDeployment::INACTIVE) { ?>
                         <div align="right">
                         <form action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
-                            <button class='delete' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_REMOVESP; ?>' onclick="return confirm('<?php printf(_("Do you really want to remove this %s deployment?"), core\DeploymentManaged::PRODUCTNAME); ?>')">
+                            <input type='hidden' name='message_text' value='<?php printf(_("Do you really want to remove this %s deployment?"), core\DeploymentManaged::PRODUCTNAME); ?>'/>
+                            <button class='delete needs_confirm' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_REMOVESP; ?>')">
                                 <?php echo _("Remove deployment"); ?>
                             </button>
                         </form>
                         </div>
                 <?php } ?>
-                <p><button type='button' class='delete' id=='abortbutton' style='visibility: visible' value='abort' onclick='javascript:window.location = "overview_org.php?inst_id=<?php echo $deploymentObject->institution; ?>"'><?php echo $discardLabel ?></button></p>
+                <p><button type='button' class='delete' id='abortbutton' style='visibility: visible' value='abort'><?php echo $discardLabel ?></button></p>
                     <div align="right">
                     <?php
                     if ($deploymentObject->port1 != NULL && $deploymentObject->port2 != NULL && $deploymentObject->secret != NULL) { ?>
                         <form action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
-                            <button class='turnoffudp' type='submit' name='submitbutton' style='width: 330px;' value='<?php echo web\lib\common\FormElements::BUTTON_TURNOFFUDP; ?>' onclick="return confirm('<?php printf(_("Do you really want to remove UDP configuration for this %s deployment? RADIUS over TLS and TLS-PSK will be still available."), core\DeploymentManaged::PRODUCTNAME); ?>')">
+                            <input type='hidden' name='message_text' value='<?php printf(_("Do you really want to remove UDP configuration for this %s deployment? RADIUS over TLS and TLS-PSK will be still available."), core\DeploymentManaged::PRODUCTNAME); ?>'/>
+                            <button class='turnoffudp needs_confirm' type='submit' name='submitbutton' style='width: 330px;' value='<?php echo web\lib\common\FormElements::BUTTON_TURNOFFUDP; ?>'">
                                 <?php echo _("Disable RADIUS/UDP configuration"); ?>
                             </button>
                         </form>
                         <form action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
-                            <button class='renewsecrets' type='submit' name='submitbutton' style='width: 330px;' value='<?php echo web\lib\common\FormElements::BUTTON_RENEWSECRET; ?>' onclick="return confirm('<?php printf(_("Do you really want to replace shared secret for this %s deployment? The new shared secret will be effective immediately."), core\DeploymentManaged::PRODUCTNAME); ?>')">
+                            <input type='hidden' name='message_text' value='<?php printf(_("Do you really want to remove UDP configuration for this %s deployment? RADIUS over TLS and TLS-PSK will be still available."), core\DeploymentManaged::PRODUCTNAME); ?>'/>
+                            <button class='renewsecrets needs_confirm' type='submit' name='submitbutton' style='width: 330px;' value='<?php echo web\lib\common\FormElements::BUTTON_RENEWSECRET; ?>')">
                                 <?php echo _("Renew RADIUS/UDP shared secret"); ?>
                             </button>
                         </form>
@@ -585,32 +613,21 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                         </form>
                     <?php } ?>
                     <form action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
-                            <button class='renewtls' type='submit' name='submitbutton' style='width: 330px;' value='<?php echo web\lib\common\FormElements::BUTTON_RENEWTLS; ?>' onclick="return confirm('<?php printf(_("Do you really want to replace TLS credentials for this %s deployment? The current TLS credentials will be revoked in 4 hours."), core\DeploymentManaged::PRODUCTNAME); ?>')">
+                            <input type='hidden' name='message_text' value='<?php printf(_("Do you really want to replace TLS credentials for this %s deployment? The current TLS credentials will be revoked in 4 hours."), core\DeploymentManaged::PRODUCTNAME); ?>'/>
+                            <button class='renewtls needs_confirm' type='submit' name='submitbutton' style='width: 330px;' value='<?php echo web\lib\common\FormElements::BUTTON_RENEWTLS; ?>'">
                                 <?php echo _("Renew RADIUS/TLS credentials"); ?>
                             </button>
                     </form>           
                     <form name="csrupload" enctype="multipart/form-data" action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
-                           <button class='usecsr' type='submit' style='width: 330px;' onclick="getFile();"); ?>                
+                           <button class='usecsr' type='submit' style='width: 330px;'); ?>                
                                 <?php echo _("Upload CSR to sign my own TLS credentials"); ?>
                             </button>
                     <div style='height: 0px;width: 0px; overflow:hidden;'>
                         <input name='submitbutton' id='submitbuttoncsr' value=''>
-                        <input id="upfile" name="upload" type="file" value="upload" onchange="sendcsr(this);" />
+                        <input id="upfile" name="upload" type="file" value="upload" />
                     </div>
                     </form>
                 <?php } ?>
-                        <!--
-                    <label for="csr"><?php echo _("Upload CSR to sign my own TLS credentials"); ?></label>
-                    <div align="right">
-                    <form action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
-                    <!--<input type="file" id="csr" class='usecsr' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_USECSR; ?>' onclick="return confirm('<?php printf(_("Do you really want to replace TLS credentials for this %s deployment? The current TLS credentials will be revoked in 4 hours."), core\DeploymentManaged::PRODUCTNAME); ?>')">-->
-                    
-  <!-- this is your file input tag, so i hide it!-->
-  <!-- i used the onchange event to fire the form submission-->
-  
-  <!-- here you can have file submit button or you can write a simple script to upload the file automatically-->
-  <!-- <input type="submit" value='submit' > -->
-                    
                     </div>
             </div>
             <?php 
@@ -670,13 +687,13 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
     ?>
 </table>
             <div style='display: ruby;'>
-            <form style="display: inline;" action="inc/deploymentStats.inc.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>" onsubmit='popupRedirectWindow(this); return false;' accept-charset='UTF-8' method='post'>
+            <form style="display: inline;" class="popupRedirect" action="inc/deploymentStats.inc.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>" accept-charset='UTF-8' method='post'>
                 <button type='submit' id='stats-hour' name='stats' value='HOUR'><?php echo _("Last hour"); ?></button>
             </form>
-            <form style="display: inline;" action="inc/deploymentStats.inc.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>" onsubmit='popupRedirectWindow(this); return false;' accept-charset='UTF-8' method='post'>
+            <form style="display: inline;" class="popupRedirect" action="inc/deploymentStats.inc.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>" accept-charset='UTF-8' method='post'>
                 <button type='submit' id='stats-month' name='stats' value='MONTH'><?php echo _("Last 30 days"); ?></button>
             </form>
-            <form style="display: inline;" action="inc/deploymentStats.inc.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>" onsubmit='popupRedirectWindow(this); return false;' accept-charset='UTF-8' method='post'>
+            <form style="display: inline;" class="popupRedirect" action="inc/deploymentStats.inc.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>" accept-charset='UTF-8' method='post'>
                 <button type='submit' id='stats-full' name='stats' value='FULL'><?php echo _("Last 6 months"); ?></button>
             </form>
             </div>
@@ -685,11 +702,11 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
             echo _('Get statistics as CSV file:').' '; 
             $query = 'inc/deploymentStats.inc.php?inst_id='.$deploymentObject->institution."&deployment_id=$depId&as=csv&backlog=";
             ?>
-	    <button name="sendcsv" type="button" onclick="location.href='<?php echo $query;?>WEEK';"><?php echo _('Last week');?>
+	    <button name="sendcsv" class="send_to_val" type="button" value="<?php echo $query;?>WEEK"><?php echo _('Last week');?>
             </button>
-	    <button name="sendcsv" type="button" onclick="location.href='<?php echo $query;?>MONTH';"><?php echo _('Last 30 days');?>
+	    <button name="sendcsv" class="send_to_val" type="button" value="<?php echo $query;?>MONTH"><?php echo _('Last 30 days');?>
             </button>
-	    <button name="sendcsv" type="button" onclick="location.href='<?php echo $query;?>FULL';"><?php echo _('Last 6 months');?>
+	    <button name="sendcsv" class="send_to_val" type="button" value="<?php echo $query;?>FULL"><?php echo _('Last 6 months');?>
             </button>
         </div><!-- statistics space -->
         <div style='height:5px'></div>
@@ -701,11 +718,11 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
             <?php echo _('You will receive zip file with logs from both RADIUS servers: primary (folder named radius-1) and secondary (folder named radius-2).') . '<br>' .
                   _('If no logs are available an empty zip file is provided.');?>
             <div style='height:3px'></div>
-            <button name="logs" type="button" onclick="location.href='<?php echo $query;?>1';"><?php echo _('Today');?>
+            <button name="logs" type="button" class="send_to_val" value="<?php echo $query;?>1"><?php echo _('Today');?>
             </button>
-            <button name="logs" type="button" onclick="location.href='<?php echo $query;?>2';"><?php echo _('Last 2 days');?>
+            <button name="logs" type="button" class="send_to_val" value="<?php echo $query;?>2"><?php echo _('Last 2 days');?>
             </button>
-            <button name="logs" type="button" onclick="location.href='<?php echo $query;?>7';"><?php echo _('Last 7 days');?>
+            <button name="logs" type="button" class="send_to_val" value="<?php echo $query;?>7"><?php echo _('Last 7 days');?>
             </button>
         </div>
     </div> 

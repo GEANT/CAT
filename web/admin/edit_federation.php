@@ -46,15 +46,12 @@ $wizard->setOptionsHelp($availableFedOptions);
 $wizard->setMessages();
 
 /// product name (eduroam CAT), then term used for "federation", then actual name of federation.
-echo $deco->defaultPagePrelude(sprintf(_("%s: Editing %s '%s'"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureFed, $my_fed->name));
-?>
-<script src="js/XHR.js"></script>
-<script src="../external/jquery/jquery-ui.js"></script> 
-<link rel="stylesheet" type="text/css" href="../external/jquery/jquery-ui.css" />
-<script src="js/option_expand.js"></script>
-<script src="js/wizard.js"></script> 
-<link rel='stylesheet' type='text/css' href='css/wizard.css.php' />
-<?php
+$deco->defaultPagePrelude(sprintf(_("%s: Editing %s '%s'"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureFed, $my_fed->name));
+\core\Nonce::printJqueryLinks('ui');
+\core\Nonce::printJSsrc("js/XHR.js");
+\core\Nonce::printJSsrc("js/option_expand.js");
+\core\Nonce::printJSsrc("js/wizard.js");
+echo "<link rel='stylesheet' type='text/css' href='css/wizard.css.php' />";
 if ($editMode == 'readonly') {
     print('<style>'
             . 'button.newoption {visibility: hidden}'
@@ -62,7 +59,10 @@ if ($editMode == 'readonly') {
             . '.ui-sortable-handle {pointer-events: none}'
             . '</style>');
 }
+\core\Nonce::printJSheader();
 ?>
+    discard_location='<?php echo "overview_federation.php?fed_id=$fedPost";?>';
+</script>
 </head>
 <body>
 
@@ -117,5 +117,6 @@ if ($editMode == 'readonly') {
     } else {
         $discardLabel = _("Return");
     }
-    echo "<button type='button' class='delete' name='abortbutton' value='abort' onclick='javascript:window.location = \"overview_federation.php?fed_id=$fedPost\"'>" . $discardLabel . "</button></div></form>";
+    echo "<button type='button' class='delete discard_button' name='change_location' value='abort'>" . $discardLabel . "</button></div></form>";
     echo $deco->footer();
+    ?>

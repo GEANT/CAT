@@ -1,1 +1,1 @@
-external/jquery/jquery.js
+external/jquery/jquery-4.0.0.min.js

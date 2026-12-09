@@ -90,7 +90,7 @@ $eapFields = [
 ];
 
 [$my_inst, $editMode] = $validator->existingIdPInt($_POST['inst_id'], $_SESSION['user']);
-echo $deco->defaultPagePrelude(sprintf(_("%s: Profile duplication (Step 2)"), \config\Master::APPEARANCE['productname']));
+$deco->defaultPagePrelude(sprintf(_("%s: Profile duplication (Step 2)"), \config\Master::APPEARANCE['productname']));
 echo "<body>";
 echo $deco->productheader("ADMIN-IDP");
 if ($editMode !== 'fullaccess') {
@@ -140,5 +140,7 @@ while ($row = $result->fetch_assoc()) {
 
 printf("<h1>"._("Copied %s to %s")."</h1>", $origProfileName, $newProfileName); ?>
 
-<button type="button" id="cancel" name="cancel" value="abort" onclick="javascript:window.location = 'overview_org.php?inst_id=<?php echo $my_inst->identifier?>'"><?php echo _("Continue to dashboard"); ?></button>       
+
+<input type="hidden" name="new_location" value='overview_org.php?inst_id=<?php echo $my_inst->identifier?>'>
+<button type="button" class="change_location"><?php echo _("Continue to dashboard"); ?></button>       
 <?php echo $deco->footer();

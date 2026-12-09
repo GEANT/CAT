@@ -36,7 +36,7 @@ $deco = new \web\lib\admin\PageDecoration();
 $validator = new \web\lib\common\InputValidation();
 [$my_inst, $editMode] = $validator->existingIdPInt($_GET['inst_id'], $_SESSION['user']);
 
-echo $deco->defaultPagePrelude(sprintf(_("%s: Profile duplication (Step 1)"), \config\Master::APPEARANCE['productname']));
+$deco->defaultPagePrelude(sprintf(_("%s: Profile duplication (Step 1)"), \config\Master::APPEARANCE['productname']));
 echo "<body>";
 echo $deco->productheader("ADMIN-IDP");
 if ($editMode !== 'fullaccess') {
@@ -66,11 +66,15 @@ echo "<h1>";
         <?php echo _("The names from the source profile will be replaced with the one you provide.") ?>
     </p>
     <p><button type="submit" id="save_profile" name="save_profile"><?php echo _("Create duplicate") ?></button>
-    <button type="button" class="delete" id="cancel" name="cancel" value="abort" onclick="javascript:window.location = 'overview_org.php?inst_id=<?php echo $my_inst->identifier?>'"><?php echo _("Cancel") ?></button>       
+    <button type="button" class="delete" id="cancel" name="cancel" value="abort"><?php echo _("Cancel") ?></button>       
     <input type="hidden" name="orig_profile_name" value="<?php echo "$prefill_name"; ?>">
     <input type="hidden" name="profile_id" value="<?php echo $my_profile->identifier ?>">
     <input type="hidden" name="inst_id" value="<?php echo $my_inst->identifier ?>">
     
     </form>
-
+<script nonce="<?php echo \core\Nonce::nonce() ?>">
+$("#cancel").on("click", function(){
+    window.location = 'overview_org.php?inst_id=<?php echo $my_inst->identifier?>';
+});
+</script>
 <?php echo $deco->footer(); ?>

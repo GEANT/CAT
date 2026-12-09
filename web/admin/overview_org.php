@@ -249,7 +249,8 @@ function displayRadiusPropertyWidget(&$theProfile, $readonly, &$uiElements, $edi
                     </form>
                     <?php if ($editMode == 'fullaccess') { ?>
                     <form action='edit_profile_result.php?inst_id=<?php echo $theProfile->institution; ?>&amp;profile_id=<?php echo $theProfile->identifier; ?>' method='post' accept-charset='UTF-8'>
-                        <button class='delete' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_DELETE; ?>' onclick="return confirm('<?php echo sprintf(_("Do you really want to delete the profile %s?"), $profile_name); ?>')">
+                        <input type='hidden' name='message_text' value='<?php echo sprintf(_("Do you really want to delete the profile %s?"), $profile_name); ?>'>
+                        <button class='delete needs_confirm' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_DELETE; ?>'>
                             <?php echo _("Delete") ?>
                         </button>
                     </form>
@@ -300,7 +301,7 @@ function displayRadiusPropertyWidget(&$theProfile, $readonly, &$uiElements, $edi
 $deco = new \web\lib\admin\PageDecoration();
 $validator = new \web\lib\common\InputValidation();
 $uiElements = new web\lib\admin\UIElements();
-echo $deco->defaultPagePrelude(sprintf(_("%s: %s Dashboard"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureParticipant));
+$deco->defaultPagePrelude(sprintf(_("%s: %s Dashboard"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureParticipant));
 
 // let's check if the inst handle actually exists in the DB
 [$my_inst, $editMode] = $validator->existingIdPInt($_GET['inst_id'], $_SESSION['user']);
@@ -314,11 +315,9 @@ if (isset($_SESSION['check_realm'])) {
 }
 $mapCode = web\lib\admin\AbstractMap::instance($my_inst, TRUE);
 echo $mapCode->htmlHeadCode();
+\core\Nonce::printJqueryLinks('ui');
+\core\Nonce::printJSsrc("js/popup_redirect.js");
 ?>
-<script src="js/XHR.js"></script>
-<script src="js/popup_redirect.js"></script>
-<script src="../external/jquery/jquery-ui.js"></script>
-<link rel="stylesheet" type="text/css" href="../external/jquery/jquery-ui.css" />
 <link rel="stylesheet" type="text/css" href="css/wizard.css.php" />
 <style>
     #yourBtn {
@@ -334,9 +333,10 @@ echo $mapCode->htmlHeadCode();
 }
 
 </style>
-<script src="../external/jquery/DataTables/datatables.js"></script>
-<link type="text/css"  rel="stylesheet" href="../external/jquery/DataTables/datatables.css"  media="all" />
-<script>
+<?php 
+\core\Nonce::printJqueryLinks('datatables');
+\core\Nonce::printJSheader();
+?>
 
 $(document).ready(function() {
     var orIcons = [];
@@ -392,6 +392,11 @@ foreach ($or as $optIndex) {
         $("#info_content").html("");
         $("div.profilebox").css('opacity', "1");
         $("#info_overlay").hide();
+    });
+    
+    $("#profile_autodetect_ca").on("submit", function(event) {
+        event.preventDefault();
+        popupRedirectWindow(this);
     });
 });
 
@@ -487,7 +492,7 @@ foreach ($or as $optIndex) {
                             </button>
                         </div>
                     </form>&nbsp;
-                    <form method='post' action='inc/profileAutodetectCA.inc.php?inst_id=<?php echo $my_inst->identifier; ?>' onsubmit='popupRedirectWindow(this); return false;' accept-charset='UTF-8'>
+                    <form method='post' id='profile_autodetect_ca' action='inc/profileAutodetectCA.inc.php?inst_id=<?php echo $my_inst->identifier; ?>' accept-charset='UTF-8'>
                         <div>
                             <button type='submit' name='profile_action' value='new'>
                                 <?php echo _("New RADIUS/EAP profile (autodetect server details) ..."); ?>
@@ -542,10 +547,12 @@ foreach ($or as $optIndex) {
                         <?php
                         echo "<th>"._("Device")."</th><th>"._("global")."</th><th>"._("this month")."</th></tr></thead><tbody>";
                         $stats = $profile_list->getUserDownloadStats();
+                        \core\common\Logging::debug_s(3, $stats, "STATS:\n","\n");
                         foreach ($stats as $dev => $count) {
-                            if (isset($count['monthly'])) {
-                                echo "<tr><td><strong>$dev</strong></td><td>".$count['current']."</td><td>".$count['monthly']."</td></tr>";
+                            if (!isset($count['monthly'])) {
+                                $count['monthly'] = 0;
                             }
+                                echo "<tr><td><strong>$dev</strong></td><td>".$count['current']."</td><td>".$count['monthly']."</td></tr>";
                         }
                         ?>
                         </tbody>

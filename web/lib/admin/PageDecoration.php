@@ -47,7 +47,7 @@ class PageDecoration extends \core\common\Entity {
     private $start;
     
     private $end;
-    
+        
     /**
      * construct the PageDecoration object
      */
@@ -59,7 +59,7 @@ class PageDecoration extends \core\common\Entity {
         $this->ui = new UIElements();
         $this->start = $this->langObject->rtl ? "right" : "left";
         $this->end = $this->langObject->rtl ? "left" : "right";
-
+        $CAT = new \core\CAT();
     }
 
     /**
@@ -108,7 +108,7 @@ class PageDecoration extends \core\common\Entity {
                 </div><!--header_captions-->
                 <div id='langselection' style='padding-top:20px; padding-".$this->start.":10px;'>
                     <form action='$place' method='GET' accept-charset='UTF-8'>" . _("View this page in") . "&nbsp;
-                        <select id='lang' name='lang' onchange='this.form.submit()'>";
+                        <select id='lang' name='lang'>";
 
         foreach (\config\Master::LANGUAGES as $lang => $getValue) {
             $retval .= "<option value='$lang' " . (strtoupper($language) == strtoupper($lang) ? "selected" : "" ) . " >" . $getValue['display'] . "</option> ";
@@ -142,14 +142,12 @@ class PageDecoration extends \core\common\Entity {
      * @param string  $pagetitle    Title of the page to display
      * @param string  $area         the area in which this page is (displays some matching <h1>s)
      * @param boolean $authRequired is authentication required on this page?
-     * @return string
      */
     public function pageheader($pagetitle, $area, $authRequired = TRUE) {
-        $retval = "";
-        $retval .= $this->defaultPagePrelude($pagetitle, $authRequired);
-        $retval .= "</head></body>";
+        $this->defaultPagePrelude($pagetitle, $authRequired);
+        $retval = "</head></body>";
         $retval .= $this->productheader($area);
-        return $retval;
+        echo $retval;
     }
 
     /**
@@ -233,25 +231,31 @@ class PageDecoration extends \core\common\Entity {
      * 
      * @param string  $pagetitle    Title of the page to display
      * @param boolean $authRequired does the user need to be authenticated to access this page?
-     * @return string
      */
     public function defaultPagePrelude($pagetitle, $authRequired = TRUE) {
         if ($authRequired === TRUE) {
             $auth = new \web\lib\admin\Authentication();
             $auth->authenticate();
         }
+        $nonce = \core\Nonce::nonce();
         $ourlocale = $this->langObject->getLang();
         header("Content-Type:text/html;charset=utf-8");
+        header("X-Frame-Options: DENY");
+        header("X-Content-Type-Options: nosniff");
+        header("X-XSS-Protection: 1; mode=block");
+        header("Strict-Transport-Security: max-age=31536000; includeSubDomains");
+        header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$nonce}' https://nominatim.openstreetmap.org/search   ; img-src 'self' data: https://*.tile.openstreetmap.org; style-src 'self' 'unsafe-inline'");
+        header("Referrer-Policy: strict-origin-when-cross-origin");
         $retval = "<!DOCTYPE html>
           <html xmlns='http://www.w3.org/1999/xhtml' lang='$ourlocale'".($this->langObject->rtl ? "dir='rtl'" : "").">
           <head lang='$ourlocale'>
           <meta http-equiv='Content-Type' content='text/html; charset=UTF-8'>";
         $cssUrl = \core\CAT::getRootUrlPath() . "/resources/css/cat.css.php";
         $retval .= "<link rel='stylesheet' type='text/css' href='$cssUrl' />";
-        $retval .= "<script src='".\core\CAT::getRootUrlPath()."/external/jquery/jquery.js'></script>";
-        $retval .= "<script src='".\core\CAT::getRootUrlPath()."/admin/js/click_button.js'></script>";
+        $retval .= \core\Nonce::printJqueryLinks('base', true);
+        $retval .= \core\Nonce::printJSsrc(\core\CAT::getRootUrlPath()."/admin/js/admin.js", true);
         $retval .= "<title>" . htmlspecialchars($pagetitle) . "</title>";
-        return $retval;
+        print $retval;
     }
 
     /**

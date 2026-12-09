@@ -39,7 +39,8 @@ class Maintenance {
     public static function deleteObsoleteTempDirs($cleanDiags = false) {
         $downloadsDirs = [
             'site_installers' => dirname(dirname(dirname(dirname(__FILE__)))) . "/var/installer_cache",
-            'silverbullet' => dirname(dirname(dirname(dirname(__FILE__)))) . "/var/silverbullet"
+            'silverbullet' => dirname(dirname(dirname(dirname(__FILE__)))) . "/var/silverbullet",
+            'json_cache' => dirname(dirname(dirname(dirname(__FILE__)))) . "/var/json_cache"
         ];
         
         if ($cleanDiags === true) {
@@ -55,7 +56,12 @@ class Maintenance {
             $e = explode('/', $r[0]);
             $Cache[$e[count($e) - 2]] = 1;
         }
-        foreach ($downloadsDirs as $downloads) {
+        foreach ($downloadsDirs as $type => $downloads) {
+            if ($type === 'json_cache') {
+                $treshhold = 604800; // 1 week
+            } else {
+                $treshhold = 3600;
+            }
             if ($handle = opendir($downloads)) {
                 /* This is the correct way to loop over the directory. */
                 while (false !== ($entry = readdir($handle))) {
@@ -63,15 +69,15 @@ class Maintenance {
                         continue;
                     }
                     $ftime = $tm - filemtime($downloads . '/' . $entry);
-                    if ($ftime < 3600) {
+                    if ($ftime < $treshhold) {
                         continue;
                     }
-                    if (isset($Cache[$entry])) {
+                    if ($type !== 'json_cache' && isset($Cache[$entry])) {
                         continue;
                     }
                     \core\common\Entity::rrmdir($downloads . '/' . $entry);
                     $i = $i + 1;
-                    print "$entry\n";
+                    print "$type: $entry\n";
                 }
                 closedir($handle);
             }

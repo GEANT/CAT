@@ -95,6 +95,20 @@ function filter_action() {
 }
 
 $(document).ready(function() {
+    $("#show_user_id").on("click", function(){
+            alert("TMW TBD");
+    });
+    
+    $(document).on("click", "input[name='inst_link']", function(e) {
+       $( "#apply_sync" ).prop( "disabled", false );
+    });    
+
+    $(document).on("change", "select[name='inst_link_other']", function() {
+      $("#apply_sync").prop( "disabled", false );
+      $("#radio-inst-other").prop("checked", true);
+    });  
+
+    
     // realm diagnostics
     $("#realmcheck").on('click', function() {
         event.preventDefault();
@@ -122,7 +136,15 @@ $(document).ready(function() {
             $(this).text(hide_downloads);
         }
     });
-
+    
+    $("#show_nro_admins").on('click', function() {
+        $("#nro_admins_box").show();
+        $(this).hide();
+    });
+    $("#hide_nro_admins").on('click', function() {
+        $("#nro_admins_box").hide();
+        $("#show_nro_admins").show();
+    });
     // handler for the text filter (must take into account possible filtering 
     // on linked status
     $('[id^="qsearch_"]').keyup(filter_action);
@@ -139,6 +161,8 @@ $(document).ready(function() {
         $("#loading_gif").show();
         document.location.href = "overview_federation.php?fed_id="+fed;
     });
+    
+
     
     $("img.cat-icon").tooltip();
     $("input.limiter").tooltip();
@@ -160,6 +184,22 @@ $(document).ready(function() {
             return $(this).attr('title'); // renders HTML as-is
         }
     });
+    
+    $(document).on( "change","#externals", function() {
+        $("#existing_inst").prop('checked', true);
+        console.log($(this).find('option:selected').attr('id').slice(7));
+        $("#mailaddr").val($(this).find('option:selected').attr('id').slice(7));
+    });
+
+    $(document).on("keyup", "#name", function() {
+        $("#new_inst").prop('checked', true);
+    });
+    
+    $(document).on("click", "#close_new_inst", function(event) {
+        event.preventDefault();
+        removeMsgbox();
+    });
+    
 });
 
 

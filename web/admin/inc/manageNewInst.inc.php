@@ -21,7 +21,6 @@
 ?>
 <?php
 require_once dirname(dirname(dirname(dirname(__FILE__)))) . "/config/_config.php";
-
 $auth = new \web\lib\admin\Authentication();
 $uiElements = new \web\lib\admin\UIElements();
 $auth->authenticate();
@@ -52,6 +51,7 @@ if (!$isFedAdmin) {
 }
 // okay... we are indeed entitled to "do stuff"
 $feds = $user->getAttributes("user:fedadmin");
+
 ?>
 <h1>
     <?php printf(_("%s - Register new %s"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureParticipant); ?>
@@ -77,11 +77,11 @@ if (\config\Master::DB['enforce-external-sync']) {
         <?php
         if (\config\Master::DB['enforce-external-sync']) {
             echo "<tr><td>
-                <input type='radio' name='creation' value='existing'>" . sprintf(_("Existing %s:"), $uiElements->nomenclatureParticipant) . "</input>
+                <input type='radio' id='existing_inst' name='creation' value='existing'>" . sprintf(_("Existing %s:"), $uiElements->nomenclatureParticipant) . "</input>
                      </td>";
 
             echo "<td colspan='3'>
-                <select id='externals' name='externals' onchange='document.sendinvite.creation[0].checked=true; document.sendinvite.mailaddr.value=this.options[this.selectedIndex].id.slice(7);'>
+                <select id='externals' name='externals'>
                     <option value='FREETEXT'>" . sprintf(_("--- select %s here ---"),$uiElements->nomenclatureParticipant) . "</option>";
 
             foreach ($feds as $fed_value) {
@@ -101,10 +101,10 @@ if (\config\Master::DB['enforce-external-sync']) {
         ?>
         <tr>
             <td>
-                <input type='radio' name='creation' value='new'><?php echo sprintf(_("New %s"),$uiElements->nomenclatureParticipant); ?></input>
+                <input type='radio' id='new_inst' name='creation' value='new'><?php echo sprintf(_("New %s"),$uiElements->nomenclatureParticipant); ?></input>
             </td>
             <td>
-                <?php echo _("Name"); ?> <input type='text' size='30' id='name' name='name' onchange='document.sendinvite.creation[1].checked = true'/>
+                <?php echo _("Name"); ?> <input type='text' size='30' id='name' name='name'/>
             </td>
             <td>
                 <?php if(\core\CAT::singleService() === 'CONFASSISTANT_MSP') { ?>
@@ -146,9 +146,12 @@ if (\config\Master::DB['enforce-external-sync']) {
         </tr>
     </table>
     <hr/>
-    <button type='submit' name='submitbutton' onclick='document.getElementById("spin").style.display ="block"' value='<?php echo web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Send invitation"); ?></button>
+    <button type='submit' class='start_spin' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Send invitation"); ?></button>
 </form>
 <br/>
-<form action='inc/manageNewInst.inc.php' method='post' accept-charset='UTF-8'>
-    <button type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_CLOSE; ?>'><?php echo _("Close"); ?></button>
-</form>
+
+
+<button id="close_new_inst"><?php echo _("Close"); ?></button>
+
+
+

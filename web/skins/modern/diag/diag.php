@@ -20,16 +20,11 @@
  */
 
 $Gui->defaultPagePrelude();
+
 $_SESSION['current_page'] = $_SERVER['SCRIPT_NAME'];
+\core\Nonce::printJqueryLinks('timepicker');
 ?>
-<!-- JQuery -->
-<script src="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "jquery/jquery.js"); ?>"></script>
-<script src="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "jquery/jquery-ui.js"); ?>"></script>
-<script src="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "jquery/Timepicker/jquery-ui-timepicker-addon.js"); ?>"></script>
-<script src="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "jquery/Timepicker/jquery-ui-sliderAccess.js"); ?>"></script>
-<link type="text/css"  rel="stylesheet" href="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "jquery/jquery-ui.css"); ?>" media="all" />
-<link type="text/css"  rel="stylesheet" href="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "jquery/Timepicker/jquery-ui-timepicker-addon.css"); ?>"  media="all" />
-<script>
+<script nonce='<?php echo \core\Nonce::nonce() ?>'>
     var recognisedOS = '';
     var downloadMessage;
     var recognisedOShs20 = 0;
@@ -40,7 +35,7 @@ $_SESSION['current_page'] = $_SERVER['SCRIPT_NAME'];
     
 <?php
 $profile_list_size = 1;
-
+require dirname(__DIR__) . '/user/js/cat_js.php';
 $divs = new \web\skins\modern\Divs($Gui);
 $visibility = 'index';
 $operatingSystem = $Gui->detectOS();
@@ -49,7 +44,6 @@ $uiElements = new web\lib\admin\UIElements();
 if ($operatingSystem) {
     print "recognisedOS = '" . $operatingSystem['device'] . "';\n";
 }
-require dirname(__DIR__) . '/user/js/cat_js.php';
 $cssUrl = $Gui->skinObject->findResourceUrl("CSS", "cat-user.css.php");
 ?>
 </script>
@@ -97,7 +91,7 @@ require dirname(__DIR__) . '/diag/js/diag_js.php';
                     echo '<div id="before_stage_1"><h3>' . _("The system needs some information on your home institution - issuer of your account") . '</h3>';
                     echo _("What is the realm part of your user account (the part behind the @ of 'your.username@<strong>realm.tld</strong>'):");
                 ?>
-                <input type='text' name='u_realm' autocomplete='off' readonly onfocus="this.removeAttribute('readonly');" id='u_realm' value=''>
+                <input type='text' name='u_realm' autocomplete='off' readonly id='u_realm' value=''>
                 <?php
                     echo '<div id="realm_by_select"><br/>' . _("alternatively") . '<br/>';
                     echo _("You can select your home institution from the following list") . '<br/>';
@@ -178,7 +172,7 @@ require dirname(__DIR__) . '/diag/js/diag_js.php';
     <?php echo $divs->divFooter(); ?>
 </div>
 
-<script>
+<script nonce='<?php echo \core\Nonce::nonce() ?>'>
 
     $(document).ready(function () {
         if ($('input[name=problem_type]').prop('checked')) {
@@ -216,7 +210,12 @@ require dirname(__DIR__) . '/diag/js/diag_js.php';
         }
         reset_footer();
     });
-    $('#u_realm').bind('change keyup blur input', function(e)  {
+    
+    $('#u_realm').on('focus', function() {
+        $(this).removeAttr('readonly');
+    });
+    
+    $('#u_realm').on('change keyup blur input', function(e)  {
         if (isDomain($('#u_realm').val())) {
             $('#start_test_area').show();
         } else {
@@ -459,7 +458,7 @@ require dirname(__DIR__) . '/diag/js/diag_js.php';
         } else {
             /* realm_in_db_admin click */
             realmfield = trimRealm($("#admin_realm").val());
-            outer = $.trim($("#outer_user").val());
+            outer = $("#outer_user").val().trim();
             at = realmfield.indexOf("@");
             if (at >=0) {
                 user = realmfield.substring(0, at);

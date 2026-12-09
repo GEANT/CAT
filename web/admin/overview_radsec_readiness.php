@@ -43,13 +43,12 @@ if (!$isFedAdmin) {
     exit(1);
 }
 /// product name (eduroam CAT), then term used for "federation", then actual name of federation.
-echo $deco->defaultPagePrelude(sprintf(_("%s: RADIUS/TLS certificate management for %s"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureFed));
+$deco->defaultPagePrelude(sprintf(_("%s: RADIUS/TLS certificate management for %s"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureFed));
 $langObject = new \core\common\Language();
+\core\Nonce::printJSsrc("js/XHR.js");
+\core\Nonce::printJSsrc("js/option_expand.js");
+\core\Nonce::printJqueryLinks('base');
 ?>
-<script src="js/XHR.js"></script>
-<script src="js/option_expand.js"></script>
-<script src="../external/jquery/jquery.js"></script> 
-<script src="../external/jquery/jquery-migrate.js"></script> 
 </head>
 <body>
 

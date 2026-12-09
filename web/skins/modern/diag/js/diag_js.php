@@ -23,8 +23,8 @@
 <?php
 $Gui = new \web\lib\user\Gui();
 $Gui->languageInstance->setTextDomain("diagnostics");
+\core\Nonce::printJSheader();
 ?>
-<script>
     var L_OK = <?php echo \core\common\Entity::L_OK ?>;
     var L_UNKNOWN = <?php echo \core\common\Entity::L_UNKNOWN ?>;
     var L_WARN = <?php echo \core\common\Entity::L_WARN ?>;

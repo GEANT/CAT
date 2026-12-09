@@ -46,20 +46,7 @@ if (!$realmFromURL) {
     $realmFromURL = '';
 }
 $res = '';
-$javascript = "<script>
-    var mac = $('#mac');
-    mac.on('keyup', formatMAC);
-    var now = new Date();
-    var datefrom = new Date();
-    datefrom.setMonth(datefrom.getMonth() - 3);
-    $('#timestamp').datetimepicker({
-        timeFormat: 'HH:mm z',
-        controlType: 'select',
-        minDateTime: datefrom,
-        maxDateTime: now
-    });
-</script>
-    ";
+
 if ($queryType == 'sp') {
     $select = "<div id='sp_abuse_problem'>
 <select style='margin-left: 0px;' id='select_sp_problem'>";
@@ -116,7 +103,6 @@ if ($queryType == 'sp') {
         <td><button type='submit' class='diag_button' id='submit_idp_query' name='go'>" . _("Send") . "</button></td>
     </tr>
  </table>";
-    $res = $res . $javascript;
 }
 if ($queryType == 'idp') {
     $select = "<div id='idp_reported_problem' style='display:;'>
@@ -184,7 +170,6 @@ if ($queryType == 'idp') {
         <td><button type='submit' class='diag_button' id='submit_sp_query' name='go'>" . _("Send") . "</button></td>
     </tr>
 </table>";
-    $res = $res . $javascript;
 }
 if ($queryType == 'idp_send' || $queryType == 'sp_send') {
     include_once dirname(dirname(dirname(__FILE__))) . "/config/_config.php";

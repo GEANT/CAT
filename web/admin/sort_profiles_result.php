@@ -35,7 +35,12 @@ $auth = new \web\lib\admin\Authentication();
 $auth->authenticate();
 [$my_inst, $editMode] = $validator->existingIdPInt($_GET['inst_id'], $_SESSION['user']);
 
-echo $deco->defaultPagePrelude(sprintf(_("%s: Profile ordering"), \config\Master::APPEARANCE['productname'])); 
+$deco->defaultPagePrelude(sprintf(_("%s: Profile ordering"), \config\Master::APPEARANCE['productname'])); 
+?>
+<script nonce='<?php echo \core\Nonce::nonce() ?>'>
+discard_location='<?php echo "overview_org.php?inst_id=".$my_inst->identifier;?>';
+</script>
+<?php
 if ($editMode !== 'fullaccess') {
     echo "<h2>"._("No write access to this IdP");
     echo $deco->footer();
@@ -57,6 +62,5 @@ foreach ($_POST as $key => $value) {
 
 
 ?>
-
-<button type="button" id="cancel" name="cancel" value="abort" onclick="javascript:window.location = 'overview_org.php?inst_id=<?php echo $my_inst->identifier?>'"><?php echo _("Continue to dashboard"); ?></button>       
+        <button type="button" class="delete discard_button" value="abort"><?php echo _("Continue to dashboard") ?></button>  
 <?php echo $deco->footer();

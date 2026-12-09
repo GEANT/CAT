@@ -31,26 +31,69 @@ require_once dirname(dirname(dirname(__FILE__))) . "/config/_config.php";
 $deco = new \web\lib\admin\PageDecoration();
 $validator = new \web\lib\common\InputValidation();
 $uiElements = new web\lib\admin\UIElements();
+[$my_inst, $editMode] = $validator->existingIdPInt($_GET['inst_id'], $_SESSION['user']);
 
-echo $deco->defaultPagePrelude(sprintf(_("%s: IdP Enrollment Wizard (Step 3)"), \config\Master::APPEARANCE['productname']));
+
+$deco->defaultPagePrelude(sprintf(_("%s: IdP Enrollment Wizard (Step 3)"), \config\Master::APPEARANCE['productname']));
 $langInstance = new core\common\Language();
+\core\Nonce::printJqueryLinks('ui');
+\core\Nonce::printJSsrc("js/XHR.js");
+\core\Nonce::printJSsrc("js/option_expand.js");
+\core\Nonce::printJSsrc("js/wizard.js");
+\core\Nonce::printJSsrc("js/eapSorter.js");
 ?>
-<!-- JQuery --> 
-<script src="../external/jquery/jquery-ui.js"></script> 
-<link rel="stylesheet" type="text/css" href="../external/jquery/jquery-ui.css" />
-<script src="js/XHR.js"></script>
-<script src="js/option_expand.js"></script>
-<!-- EAP sorting code -->
-<script src="js/eapSorter.js"></script>
+
 <link rel='stylesheet' type='text/css' href='css/eapSorter.css.php' />
-<!-- EAP sorting code end -->
-<script src="js/wizard.js"></script> 
 <link rel='stylesheet' type='text/css' href='css/wizard.css.php' />
+<script nonce="<?php echo \core\Nonce::nonce() ?>">
+
+discard_location = 'overview_org.php?inst_id=<?php echo $my_inst->identifier;?>';
+
+function disable_input_by_checkbox() {
+    if ($(this).is(':checked')) {
+        $(this).next("input").prop("disabled", false);
+    } else {
+        $(this).next("input").prop("disabled", true);
+    }
+}
+
+function test_empty_realm() {
+    if (this.value.length > 0) {
+        $("#anon_checkbox").prop("disabled", false);
+        $("#anon_support_label").removeAttr("style");
+        $("#anon_local").prop("disabled", false);
+        $("#checkuser_local").prop("disabled", false);
+        $("#checkuser_checkbox").prop("disabled", false);
+        $("#verify_support").prop("disabled", false);
+        $("#checkuser_label").removeAttr("style");
+        $("#verify_label").removeAttr("style");
+        $("#hint_label").removeAttr("style");
+    } else {
+        $("#anon_checkbox").prop("checked", false);
+        $("#anon_checkbox").prop("disabled", true);
+        $("#anon_local").prop("disabled", true);
+        $("#anon_support_label").attr("style", "color:#999999");
+        $("#checkuser_local").prop("disabled", true);
+        $("#checkuser_checkbox").prop("disabled", true);
+        $("#verify_support").prop("disabled", true);
+        $("#checkuser_label").attr("style", "color:#999999");
+        $("#verify_label").attr("style", "color:#999999");
+        $("#hint_label").attr("style", "color:#999999");
+    }
+}
+                                                            
+
+$(function () {
+    $("#realm").on("keyup", test_empty_realm);
+    $("#form_edit_profile input.test_disabled").on("click", disable_input_by_checkbox);
+
+});
+
+</script>
 
 <?php
 // initialize inputs
 
-[$my_inst, $editMode] = $validator->existingIdPInt($_GET['inst_id'], $_SESSION['user']);
 
 if ($editMode == 'readonly') {
     print('<style>button.newoption {visibility: hidden}'
@@ -173,8 +216,7 @@ $wizard->setMessages();
     </h1>
     <?php
     echo $uiElements->instLevelInfoBoxes($my_inst);
-
-    echo "<form enctype='multipart/form-data' action='edit_profile_result.php?inst_id=$my_inst->identifier" . ($my_profile !== NULL ? "&amp;profile_id=" . $my_profile->identifier : "") . "' method='post' accept-charset='UTF-8'>
+    echo "<form id='form_edit_profile' enctype='multipart/form-data' action='edit_profile_result.php?inst_id=$my_inst->identifier" . ($my_profile !== NULL ? "&amp;profile_id=" . $my_profile->identifier : "") . "' method='post' accept-charset='UTF-8'>
                 <input type='hidden' name='MAX_FILE_SIZE' value='" . \config\Master::MAX_UPLOAD_SIZE . "'>";
     $optionDisplay = new \web\lib\admin\OptionDisplay($profile_options, \core\Options::LEVEL_PROFILE, $wizardStyle);
     ?>
@@ -210,34 +252,7 @@ $wizard->setMessages();
                     </label>
                 </td>
                 <td>
-                    <?php echo "<input id='realm' name='realm' value='$realm' onkeyup='
-                                 if (this.value.length > 0)
-                                      { this.form.elements[\"anon_support\"].removeAttribute(\"disabled\");
-                                        document.getElementById(\"anon_support_label\").removeAttribute(\"style\");
-                                         this.form.elements[\"checkuser_support\"].removeAttribute(\"disabled\");
-                                       
-                                        this.form.elements[\"verify_support\"].removeAttribute(\"disabled\");
-                                        document.getElementById(\"checkuser_label\").removeAttribute(\"style\");
-                                        document.getElementById(\"verify_label\").removeAttribute(\"style\");
-                                        document.getElementById(\"hint_label\").removeAttribute(\"style\");
-                                        document.getElementById(\"verify_label\").removeAttribute(\"style\");
-
-                                      } else
-                                      { this.form.elements[\"anon_support\"].checked = false;
-                                        this.form.elements[\"anon_support\"].setAttribute(\"disabled\", \"disabled\");
-                                        this.form.elements[\"anon_local\"].setAttribute(\"disabled\", \"disabled\");
-                                        document.getElementById(\"anon_support_label\").setAttribute(\"style\", \"color:#999999\");
-                                        this.form.elements[\"verify_support\"].checked = false;
-                                        this.form.elements[\"verify_support\"].setAttribute(\"disabled\", \"disabled\");                                        
-                                        this.form.elements[\"checkuser_support\"].checked = false;
-                                        this.form.elements[\"checkuser_support\"].setAttribute(\"disabled\", \"disabled\");
-                                        this.form.elements[\"checkuser_local\"].setAttribute(\"disabled\", \"disabled\");
-                                        document.getElementById(\"checkuser_label\").setAttribute(\"style\", \"color:#999999\");
-                                        this.form.elements[\"hint_support\"].checked = false;
-                                        this.form.elements[\"hint_support\"].setAttribute(\"disabled\", \"disabled\");
-                                        document.getElementById(\"verify_label\").setAttribute(\"style\", \"color:#999999\");                                        
-                                        document.getElementById(\"hint_label\").setAttribute(\"style\", \"color:#999999\");
-                                      };'/>"; ?>
+                    <?php echo "<input id='realm' name='realm' value='$realm'/>"; ?>
                 </td>
             </tr>
         </table>
@@ -267,14 +282,8 @@ $wizard->setMessages();
                     </span>
                 </td>
                 <td>
-                    <input type='checkbox' <?php echo ($useAnon != FALSE ? "checked" : "" ) . ($realm == "" ? " disabled" : "" ); ?> name='anon_support' onclick='
-                            if (this.form.elements["anon_support"].checked !== true) {
-                                this.form.elements["anon_local"].setAttribute("disabled", "disabled");
-                            } else {
-                                this.form.elements["anon_local"].removeAttribute("disabled");
-                            }
-                            ;'/>
-                    <input type='text' <?php echo ($useAnon == FALSE ? "disabled" : "" ); ?> name='anon_local' value='<?php echo $anonLocal; ?>'/>
+                    <input type='checkbox' class='test_disabled' <?php echo ($useAnon != FALSE ? "checked" : "" ) . ($realm == "" ? " disabled" : "" ); ?> name='anon_checkbox' id='anon_checkbox'/>
+                    <input type='text' <?php echo ($useAnon == FALSE ? "disabled" : "" ); ?> name='anon_local' id='anon_local' value='<?php echo $anonLocal; ?>'/>
                 </td>
             </tr>
             <tr>
@@ -285,14 +294,8 @@ $wizard->setMessages();
                     </span>
                 </td>
                 <td>
-                    <input type='checkbox' <?php echo ($checkuserOuter != FALSE ? "checked" : "" ) . ($realm == "" ? " disabled" : "" ); ?> name='checkuser_support' onclick='
-                            if (this.form.elements["checkuser_support"].checked !== true) {
-                                this.form.elements["checkuser_local"].setAttribute("disabled", "disabled");
-                            } else {
-                                this.form.elements["checkuser_local"].removeAttribute("disabled");
-                            }
-                            ;'/>
-                    <input type='text' <?php echo ($checkuserOuter == FALSE ? "disabled" : "" ); ?> name='checkuser_local' value='<?php echo $checkuserValue; ?>'/>
+                    <input type='checkbox' class='test_disabled' <?php echo ($checkuserOuter != FALSE ? "checked" : "" ) . ($realm == "" ? " disabled" : "" );?> id='checkuser_checkbox' name='checkuser_checkbox'/>
+                    <input type='text' <?php echo ($checkuserOuter == FALSE ? "disabled" : "" ); ?> name='checkuser_local' id='checkuser_local' value='<?php echo $checkuserValue; ?>'/>
                 </td>
             </tr>
             <tr>
@@ -306,15 +309,7 @@ $wizard->setMessages();
                     </span>
                 </td>
                 <td>
-                    <input type='checkbox' <?php
-                    echo ($verify != FALSE ? "checked" : "" );
-                    ?> name='verify_support' onclick='
-                                if (this.form.elements["verify_support"].checked !== true || this.form.elements["realm"].value.length == 0) {
-                                    this.form.elements["hint_support"].setAttribute("disabled", "disabled");
-                                } else {
-                                    this.form.elements["hint_support"].removeAttribute("disabled");
-                                }
-                                ;'/>
+                    <input type='checkbox' class='test_disabled' <?php echo ($verify != FALSE ? "checked" : "" );?> name='verify_support' id='verify_support'/>
                 </td>
             </tr>
             <tr>
@@ -339,12 +334,7 @@ $wizard->setMessages();
 
         <?php
         echo "<span id='redirect_label' style='" . ($realm == "" ? "color:#999999" : "" ) . "'><label for='redirect'>" . _("Redirect end users to own web page:") . "</label></span>
-                          <input type='checkbox'  name='redirect' id='redirect' " . ($blacklisted === FALSE ? "" : "checked " ) . "onclick='
-                              if (this.form.elements[\"redirect\"].checked != true) {
-                                this.form.elements[\"redirect_target\"].setAttribute(\"disabled\", \"disabled\");
-                              } else {
-                                this.form.elements[\"redirect_target\"].removeAttribute(\"disabled\");
-                              };'/>
+                          <input type='checkbox' class='test_disabled' name='redirect' id='redirect' " . ($blacklisted === FALSE ? "" : "checked " ) . "/>
                           <input type='text' name='redirect_target' " . ($blacklisted !== FALSE ? "value='$blacklisted'" : "disabled" ) . "/>";
         ?>
     </p>
@@ -455,7 +445,8 @@ foreach ($optionsAlreadySet as $optionNames) {
 $fields = [
     "support" => _("Helpdesk Details for this profile"),
     "eap" => _("EAP Details for this profile"),
-    "media" => _("Media Properties for this profile")];
+    "media" => _("Media Properties for this profile"),
+    ];
 
 foreach ($fields as $name => $description) {
     echo "<fieldset class='option_container' name='$name' id='" . $name . "_override'>
@@ -481,5 +472,10 @@ if ($editMode == 'readonly') {
 if ($editMode == 'fullaccess') {
     $discardLabel = _("Discard changes");
 }
-echo "<p><button type='submit' id='submitbutton' name='submitbutton' value='" . web\lib\common\FormElements::BUTTON_SAVE . "'>" . _("Save data") . "</button><button type='button' class='delete' id=='abortbutton' style='visibility: visible' value='abort' onclick='javascript:window.location = \"overview_org.php?inst_id=$my_inst->identifier\"'>".$discardLabel."</button></p></form>";
+echo "<p><button type='submit' id='submitbutton' name='submitbutton' value='" . web\lib\common\FormElements::BUTTON_SAVE . "'>" . _("Save data") . "</button>";
+echo "<button type='button' class='delete discard_button' style='visibility: visible' value='abort'>".$discardLabel."</button></p></form>";
 echo $deco->footer();
+?>
+
+
+

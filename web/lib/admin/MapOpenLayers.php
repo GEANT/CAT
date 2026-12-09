@@ -49,9 +49,9 @@ class MapOpenLayers extends AbstractMap {
         \core\common\Entity::intoThePotatoes();
         $retval = "
         <link href='../external/OpenLayers/ol.css' rel='stylesheet' type='text/css'>
-        <script src='../external/OpenLayers/ol.js'></script>
-        <script src='../lib/admin/ol_drag.js'></script>
-        <script>
+        <script nonce='".\core\Nonce::nonce()."' src='../external/OpenLayers/ol.js'></script>
+        <script nonce='".\core\Nonce::nonce()."' src='../lib/admin/ol_drag.js'></script>
+        <script nonce='".\core\Nonce::nonce()."'>
         var addressService = 'https://nominatim.openstreetmap.org/search'; // the address search service
         var map; // the main map
         var markersArray = new Array(); // holds  all saved locations
@@ -249,6 +249,10 @@ class MapOpenLayers extends AbstractMap {
                 marker_index = $(this).attr("id").substr(11) - 1;
                 show_location(marker_index);
             }));
+            
+            $("#locateMe").on("click", locateMe);
+            $("#getAddressLocation").on("click", getAddressLocation);
+
 
             $("#address").on("keypress", (function (event) {
                 if (event.which === 13) {
@@ -283,9 +287,9 @@ class MapOpenLayers extends AbstractMap {
      */
     public function htmlShowtime($wizard = FALSE, $additional = FALSE) {
         if ($this->readOnly) {
-            return "<div id='map' class='locationmap'></div><script>generateMap('map')</script>";
+            return "<div id='map' class='locationmap'></div><script nonce='".\core\Nonce::nonce()."' >generateMap('map')</script>";
         } else {
-            return $this->htmlPreEdit($wizard, $additional) . $this->findLocationHtml() . "<span id='location-prompt'>You can drag the pointer to the final location before you save the results.</span><div id='map' class='locationmap'></div><script>generateMap('map')</script>" . $this->htmlPostEdit(FALSE);
+            return $this->htmlPreEdit($wizard, $additional) . $this->findLocationHtml() . "<span id='location-prompt'>You can drag the pointer to the final location before you save the results.</span><div id='map' class='locationmap'></div><script nonce='".\core\Nonce::nonce()."' >generateMap('map')</script>" . $this->htmlPostEdit(FALSE);
         }
     }
 
@@ -322,7 +326,7 @@ class MapOpenLayers extends AbstractMap {
      */
     private function findLocationHtml() {
         \core\common\Entity::intoThePotatoes();
-        $retval = "<p>" . _("Address:") . " <input name='address' id='address' /><button type='button' onclick='getAddressLocation()'>" . _("Find address") . "</button> <button type='button' onclick='locateMe()'>" . _("Locate Me!") . "</button></p>";
+        $retval = "<p>" . _("Address:") . " <input name='address' id='address' /><button type='button' id='getAddressLocation'>" . _("Find address") . "</button> <button type='button' id='locateMe'>" . _("Locate Me!") . "</button></p>";
         \core\common\Entity::outOfThePotatoes();
         return $retval;
     }

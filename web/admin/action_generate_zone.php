@@ -38,13 +38,12 @@ $auth->authenticate();
 
 
 /// product name (eduroam CAT), then term used for "federation", then actual name of federation.
-echo $deco->defaultPagePrelude(sprintf(_("%s: RADIUS/TLS superglue zone management"), \config\Master::APPEARANCE['productname']));
+$deco->defaultPagePrelude(sprintf(_("%s: RADIUS/TLS superglue zone management"), \config\Master::APPEARANCE['productname']));
 $langObject = new \core\common\Language();
+\core\Nonce::printJqueryLinks('base');
+\core\Nonce::printJSsrc("js/XHR.js");
+\core\Nonce::printJSsrc("js/option_expand.js");
 ?>
-<script src="js/XHR.js"></script>
-<script src="js/option_expand.js"></script>
-<script src="../external/jquery/jquery.js"></script> 
-<script src="../external/jquery/jquery-migrate.js"></script> 
 </head>
 <body>
 

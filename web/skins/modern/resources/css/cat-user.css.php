@@ -162,7 +162,6 @@ button.pressed {
 
 }
 
-
 #device_list button.pressedDisabled {
     background:#f00;
 }
@@ -1253,12 +1252,17 @@ float: <?php echo $start ?>;
     color: white;
 }
 
-#menu_top> ul > li > span:hover, #menu_top > ul > li > a:hover {
-    background: #1d4a74;
+#menu_top > ul > li > a {
+    color: #000;
+    text-decoration: none;
+}
+
+#menu_top > ul > li > a:hover {
     color: white;
 }
 
-#menu_top > ul li a, #menu_top > ul li span {
+
+#menu_top > ul li {
     transition-delay: 0s;
     transition-duration: 0.3s;
     transition-property: all;
@@ -1277,11 +1281,16 @@ float: <?php echo $start ?>;
    color: black;
 }
 
-#menu_top > ul > li > ul > li > a:hover {
+#menu_top > ul > li > ul > li:hover {
     background: #333;
     color: white;
 }
-#menu_top > ul > li > a {
+
+#menu_top > ul > li > ul > li > a {
+    color: white;
+}
+
+#menu_top > ul > li {
     color: #000000;
 }
 
@@ -1292,6 +1301,7 @@ float: <?php echo $start ?>;
 #menu_top > ul li ul {
     position: absolute;
     top:90px;
+    left: 0px;
     display: none;
     list-style-type: none;
     margin: 0;
@@ -1305,12 +1315,12 @@ float: <?php echo $start ?>;
    clear: both;
 }
 
-#menu_top > ul > li > ul > li:last-child a {
-	border-bottom: 3px solid #FFF;
+#menu_top > ul > li > ul > li:last-child {
+	border-bottom: 3px solid #d0d0d0;
 }
 
 
-#menu_top > ul > li > ul > li > a {
+#menu_top > ul > li > ul > li {
    position:relative;
    background: #1d4a74;
    color: white;
@@ -1323,6 +1333,11 @@ float: <?php echo $start ?>;
    font-size: 14px;
    z-index: 150;
    box-shadow: 0px 3px 2px 1px rgba(0,0,0,0.06)
+}
+
+#menu_top > ul > li > ul > li > a {
+   color: white;
+   text-decoration: none;
 }
 
 }

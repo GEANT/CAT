@@ -278,6 +278,8 @@ class OptionDisplay extends \core\common\Entity
     }
 
     /**
+     * TMW This is not used any more, left here for now just in case ...
+     * 
      * produce code for an option-specific tooltip
      * @param int     $rowid     the number (once during page build) of the option 
      *                           that should get the tooltip
@@ -289,6 +291,7 @@ class OptionDisplay extends \core\common\Entity
      */
     private function tooltip($rowid, $input, $isVisible)
     {
+        return;
         \core\common\Entity::intoThePotatoes();
         $descriptions = [];
         if (count(\config\ConfAssistant::CONSORTIUM['ssid']) > 0) {
@@ -357,7 +360,7 @@ class OptionDisplay extends \core\common\Entity
                 }
                 $retval .= "</select>";
         }
-        $retval .= $tooltips;
+//        $retval .= $tooltips;
         $retval .= "</span>";
 
         return ["TEXT" => $retval, "ACTIVE" => $activelisttype];
@@ -442,7 +445,7 @@ class OptionDisplay extends \core\common\Entity
         $uiElements = new UIElements();
         $listtype = $optioninfo->optionType($optionName);
         $retval .= "<span style='display:flex;'>" . $uiElements->displayName($optionName);
-        $retval .= $this->tooltip($rowid, $optionName, TRUE) . "</span>";
+//        $retval .= $this->tooltip($rowid, $optionName, TRUE) . "</span>";
         $retval .= "<input type='hidden' id='option-S$rowid-select' name='option[S$rowid]' value='$optionName#" . $listtype["type"] . "#" . $listtype["flag"] . "#". $listtype["multivalued"] . "' ></td>";
 
         // language tag if any

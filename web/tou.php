@@ -79,7 +79,7 @@ $loggerInstance->debug(4, "\n----------------------------------TOU.PHP----------
                     <td style='padding-left:80px; padding-right:20px; text-align:right; vertical-align:top;'>
                         <?php
                         $deco = new \web\lib\admin\PageDecoration();
-                        echo $deco->attributionEurope();
+                        $deco->attributionEurope();
                         ?>
                     </td>
                 </tr>

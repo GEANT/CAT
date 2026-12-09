@@ -169,5 +169,6 @@ if (isset($_GET['invitation'])) {
 <br/>
 <hr/>
 <form action='inc/manageType.inc.php?inst_id=<?php echo $my_inst->identifier; ?>' method='post' accept-charset='UTF-8'>
-    <button type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_CLOSE; ?>' onclick='removeMsgbox(<?php echo $my_inst->identifier; ?>); return false;'><?php echo _("Close"); ?></button>
+    <input type='hidden' name='message_text' value='<?php echo $my_inst->identifier; ?>'>
+    <button type='submit' name='submitbutton' class='removeMsgbox' value='<?php echo web\lib\common\FormElements::BUTTON_CLOSE; ?>'><?php echo _("Close"); ?></button>
 </form>

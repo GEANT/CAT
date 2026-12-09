@@ -25,9 +25,7 @@ $Gui->defaultPagePrelude();
 $Gui->languageInstance->setTextDomain("web_user");
 ?>
 <!-- JQuery -->
-<script src="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "jquery/jquery.js"); ?>"></script>
-<script src="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "jquery/jquery-migrate.js"); ?>"></script>
-<script src="<?php echo $Gui->skinObject->findResourceUrl("EXTERNAL", "jquery/jquery-ui.js"); ?>"></script>
+<?php \core\Nonce::printJqueryLinks(); ?>
 <!-- JQuery -->
 <script>
     var recognisedOS = '';

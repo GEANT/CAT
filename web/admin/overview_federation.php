@@ -59,24 +59,30 @@ function limiterCheckbox($fedId, $name) {
     return "<input type='checkbox' name='".$id."check' id='".$id."_ck_".$fedId."' class='limiter' title=\"".$text."\">";
 }
 
-echo $deco->defaultPagePrelude(sprintf(_("%s: %s Management"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureFed));
+$deco->defaultPagePrelude(sprintf(_("%s: %s Management"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureFed));
 $user = new \core\User($_SESSION['user']);
+\core\Nonce::printJqueryLinks();
+\core\Nonce::printJSsrc("js/XHR.js");
+\core\Nonce::printJSsrc("js/popup_redirect.js");
+\core\Nonce::printJSsrc("js/nro.js");
+\core\Nonce::printJSsrc("js/wizard.js");
 ?>
-<script src="js/XHR.js"></script>
-<script src="js/popup_redirect.js"></script>
-<script>
+<script nonce='<?php echo \core\Nonce::nonce()?>'>
 var show_downloads = "<?php echo _("Show downloads") ?>";                
 var hide_downloads = "<?php echo _("Hide downloads") ?>";
 </script>
-<script src="js/nro.js"></script>
-<script src="../external/jquery/jquery-ui.js"></script> 
-<link rel="stylesheet" type="text/css" href="../external/jquery/jquery-ui.css" />
+<link rel='stylesheet' type='text/css' href='css/wizard.css.php' />
+<?php 
+$wizard = new \web\lib\admin\Wizard(false);
+$wizard->setMessages();
+?>
 </head>
 <body>
     <?php
     echo $deco->productheader("FEDERATION");
     $readonly = \config\Master::DB['INST']['readonly'];
     ?>
+    <div id="wizard_help_window"><img id="wizard_menu_close" src="../resources/images/icons/button_cancel.png" ALT="Close"/><div></div></div>
     <div id="main_content">
     <h1>
         <?php echo sprintf(_("%s Overview"), $uiElements->nomenclatureFed); ?>
@@ -98,7 +104,7 @@ var hide_downloads = "<?php echo _("Hide downloads") ?>";
                 <td>
                 </td>
                 <td>
-                    <span class='tooltip' style='cursor: pointer;' onclick='alert("<?php echo str_replace('\'', '\x27', str_replace('"', '\x22', $_SESSION["user"])); ?>")'><?php echo _("click to display"); ?></span>
+                    <span id='show_user_id' class='tooltip' style='cursor: pointer;'><?php echo _("click to display"); ?></span>
                 </td>
             </tr>
         </table>
@@ -119,7 +125,7 @@ var hide_downloads = "<?php echo _("Hide downloads") ?>";
         } else {
             $feds = $user->getAttributes("user:fedadmin");
             $editMode = 'fullaccess';
-        }        
+        }  
         ?>
     <div class="infobox"><h1><?php echo _("Select a different federation") ?></h1>
         <select id="fed_selection">
@@ -157,7 +163,8 @@ var hide_downloads = "<?php echo _("Hide downloads") ?>";
     }
     
     foreach ($fedArray as $fedId => $thefed) {
-        ?>
+        $fedAdmins = $thefed->listFederationAdmins(true);
+    ?>
         <br>
 
         <div class='infobox'><h2>
@@ -235,7 +242,44 @@ var hide_downloads = "<?php echo _("Hide downloads") ?>";
             </table>
             <button style="position:absolute; bottom:9px;" class="stat-button"><?php echo _("Show downloads") ?></button>
         </div>
-        <?php } ?>
+        <br/>
+        <?php if (\config\ConfAssistant::CONSORTIUM['name'] == "eduroam" && isset(\config\ConfAssistant::CONSORTIUM['deployment-voodoo']) && \config\ConfAssistant::CONSORTIUM['deployment-voodoo'] == "Operations Team") { // SW: APPROVED ?>
+        <div class='infobox' style="display:none; max-width: 90%" id="nro_admins_box">
+    <legend><strong><?php echo _("List of federation administrators"); ?></strong></legend>
+<?php echo $wizard->displayHelp("nro_admin_list"); ?>
+            <table>
+
+<?php
+                echo "<tr><th></th><th scope='col' style='text-align:left;'>"._("Name")
+                        ."</th><th scope='col' style='text-align:left;'>"._("mail")
+                        ."</th><th scope='col' style='text-align:left;'>"._("Id type")
+                        ."</th><th scope='col' style='text-align:left;'>"._("Login IdP")
+                        ."</th><th scope='col' style='text-align:left;'>"._("SHA1 of the identifier")."</th></tr>";
+                $i = 1;                
+                if (in_array($user->userName, array_column($fedAdmins, 'user_id'))) {
+                    echo "<tr><td>$i</td><td><strong>"._("You")."</td></th>";
+                    $i++;
+                }
+
+                foreach ($fedAdmins as $admin) {
+                    if ($admin['user_id'] === $user->userName) {
+                        continue;
+                    }
+                    preg_match('/^([^:]+):.*!([^!]*)$/', $admin['user_id'], $m);
+                    echo "<tr><td>$i</td><td>".$admin['common_name']."</td><td>".$admin['email']
+                        ."</td><td>".$m[1]
+                        ."</td><td>".$m[2]
+                        ."</td><td>".sha1($admin['user_id'])."</td></tr>\n";
+                    $i++;
+                }
+
+?>
+            </table>
+            <br>
+            <button id="hide_nro_admins"><?php echo _("Hide admins") ?></button>
+        </div>
+        <button id="show_nro_admins" class="no_fade"><?php echo _("Show NRO admins") ?></button>
+        <?php  } } ?>
         <br>
             <?php        
     if ($editMode === 'fullaccess') {
@@ -611,8 +655,8 @@ var hide_downloads = "<?php echo _("Hide downloads") ?>";
                 if (\config\Master::DB['enforce-external-sync']) {
                     echo "<td>";
                     if ($readonly === FALSE) {
-                        echo "<form method='post' action='inc/manageDBLink.inc.php?inst_id=".$idp_instance->identifier."' onsubmit='popupRedirectWindow(this); return false;' accept-charset='UTF-8'>";
-                        echo    "<button type='submit' style='vertical-align:middle'>".$linkIcon."&nbsp;&nbsp;"._("Manage DB Link")."</button>";
+                        echo "<form method='post' class='popupRedirect' action='inc/manageDBLink.inc.php?inst_id=".$idp_instance->identifier."' accept-charset='UTF-8'>";
+                        echo "<button type='submit' style='vertical-align:middle'>".$linkIcon."&nbsp;&nbsp;"._("Manage DB Link")."</button>";
                         echo "</form>";
                     }
                     echo "</td>";
@@ -622,7 +666,7 @@ var hide_downloads = "<?php echo _("Hide downloads") ?>";
                 echo "<td>";
                 if ($readonly === FALSE) {
                     echo "<div style='white-space: nowrap;'>
-                                  <form method='post' action='inc/manageAdmins.inc.php?inst_id=".$index."' onsubmit='popupRedirectWindow(this); return false;' accept-charset='UTF-8'>
+                                  <form method='post' class='popupRedirect' action='inc/manageAdmins.inc.php?inst_id=".$index."' accept-charset='UTF-8'>
                                       <button type='submit' style='vertical-align:middle'>" .$adminIcon."&nbsp;&nbsp;".
                     _("Add/Remove Administrators")."
                                       </button>
@@ -633,7 +677,7 @@ var hide_downloads = "<?php echo _("Hide downloads") ?>";
                 echo "<td>";
                 if ($readonly === FALSE) {
                     echo "<div style='white-space: nowrap;'>
-                                  <form method='post' action='inc/manageType.inc.php?inst_id=".$index."' onsubmit='popupRedirectWindow(this); return false;' accept-charset='UTF-8'>
+                                  <form method='post' class='popupRedirect' action='inc/manageType.inc.php?inst_id=".$index."' accept-charset='UTF-8'>
                                       <button type='submit' style='vertical-align:middle; width:8ex'>".$idp_instance->type."
                                       </button>
                                   </form>
@@ -684,8 +728,7 @@ var hide_downloads = "<?php echo _("Hide downloads") ?>";
         ?>
         <hr/>
         <br/>
-        <form method='post' action='inc/manageNewInst.inc.php' onsubmit='popupRedirectWindow(this);
-                    return false;' accept-charset='UTF-8'>
+        <form method='post' class='popupRedirect' action='inc/manageNewInst.inc_1.php' accept-charset='UTF-8'>
             <button type='submit' class='download'>
                 <?php echo sprintf(_("Register a new %s!"), $uiElements->nomenclatureParticipant); ?>
             </button>

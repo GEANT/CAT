@@ -34,7 +34,7 @@ $gui = new \web\lib\user\Gui();
 
 $gui->languageInstance->setTextDomain("diagnostics");
 
-echo $deco->defaultPagePrelude(sprintf(_("Sanity check for dynamic discovery of realms"), \config\Master::APPEARANCE['productname']), false);
+$deco->defaultPagePrelude(sprintf(_("Sanity check for dynamic discovery of realms"), \config\Master::APPEARANCE['productname']), false);
 
 $ourlocale = $gui->languageInstance->getLang();
 $validator = new \web\lib\common\InputValidation();
@@ -44,20 +44,15 @@ $user = NULL;
 if (isset($_SESSION['user'])) {
     $user = $_SESSION['user'];
 }
+\core\Nonce::printJqueryLinks('ui');
 
-?>
-
-<link rel="stylesheet" type="text/css" href="../external/jquery/jquery-ui.css" />
-<?php 
 $cssUrl = $gui->skinObject->findResourceUrl("CSS", "diag.css", "diag");
 if ($cssUrl !== FALSE) {
     echo '<link rel="stylesheet" media="screen" type="text/css" href="'.$cssUrl.'" />';
 } 
 ?>
 <!-- JQuery -->
-<script src="../external/jquery/jquery.js"></script>
-<script src="../external/jquery/jquery-ui.js"></script>
-<script>
+<script nonce="<?php echo \core\Nonce::nonce() ?>">
 var morealltext = "<?php echo '<i>'._("Show detailed information for all tests").'&raquo;</i>' ?>";
 var lessalltext = "<?php echo '<i>'._("Hide detailed information for all tests").'&raquo;</i>' ?>";
 var moretext = "<?php echo _("more")."&raquo;" ?>";
@@ -143,7 +138,7 @@ if ($check_realm !== FALSE) {
             ?>
         </ul>
             <div id="tabs-1">
-                <button id="run_tests" onclick="runRealmCheck('<?php echo $check_realm; ?>','<?php echo $outer_user; ?>','<?php echo $ourlocale; ?>')"><?php echo _("Repeat connectivity tests") ?></button>
+                <button id="run_tests"><?php echo _("Repeat connectivity tests") ?></button>
                 <div id="test_area"></div>
                 <?php print $realmTests->printOverview(); ?>
 
@@ -178,12 +173,14 @@ if ($check_realm !== FALSE) {
         }
 }
 echo $deco->footer();
-if (!$norefresh) {
+    \core\Nonce::printJSheader();
+        echo "var outer_user = '$outer_user';";
+        echo "var check_realm = '$check_realm';";
+        echo "var ourlocale = '$ourlocale';";
 ?>
-<script>
    $(function() {
-    $('#run_tests').click();
+    $('#run_tests').on("click", function() {
+        runRealmCheck(check_realm, outer_user, ourlocale);
+    });
    });
 </script>
-<?php
-}

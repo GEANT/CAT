@@ -34,7 +34,7 @@ if ($auth->isAuthenticated()) {
         $isauth = 1;
     }
 }
-if ($admin == 1 && !$isauth && $user === NULL) { 
+if ($admin === 1 && !$isauth && $user === NULL) {
     if ($_SERVER['QUERY_STRING']) {
         $q_el = explode('&', $_SERVER['QUERY_STRING']);
         if (($idx = array_search("admin=1", $q_el)) !== NULL) {

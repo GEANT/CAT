@@ -68,12 +68,13 @@ $my_inst->type = 'SP';
 // if we have come this far, we are editing an existing deployment
 
 $deployment = $validator->existingDeploymentManaged($_GET['deployment_id'], $my_inst);
+
 if (isset($_POST['submitbutton'])) {
     switch ($_POST['submitbutton']) {
         case web\lib\common\FormElements::BUTTON_TERMSOFUSE_NEEDACCEPTANCE:
             if (count($deployment->getAttributes("hiddenmanagedsp:tou_accepted")) == 0) {
                 //terms of use popup, going interactive
-                echo $deco->defaultPagePrelude(sprintf(_("%s: %s Terms of Use"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureHotspot));
+                $deco->defaultPagePrelude(sprintf(_("%s: %s Terms of Use"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureHotspot));
                 ?>
                 </head>
                 <body>
@@ -272,13 +273,12 @@ $guest_vlan = $deployment->getAttributes("managedsp:guest_vlan")[0]['value'] ?? 
 $opname = $deployment->getAttributes("managedsp:operatorname")[0]['value'] ?? "";
 $name = $deployment->getAttributes("managedsp:name")[0]['value'] ?? "";
 $hotspotname = $deployment->getAttributes("managedsp:name")[0]['value'] ?? "";
-echo $deco->defaultPagePrelude(sprintf(_("%s: Enrollment Wizard (Step 3)"), \config\Master::APPEARANCE['productname']));
+$deco->defaultPagePrelude(sprintf(_("%s: Enrollment Wizard (Step 3)"), \config\Master::APPEARANCE['productname']));
+\core\Nonce::printJqueryLinks();
+\core\Nonce::printJSsrc("js/XHR.js");
+\core\Nonce::printJSsrc("js/option_expand.js");
+\core\Nonce::printJSsrc("js/wizard.js");
 ?>
-<script src="js/XHR.js"></script>
-<script src="js/option_expand.js"></script>
-<script src="../external/jquery/jquery-ui.js"></script> 
-<link rel="stylesheet" type="text/css" href="../external/jquery/jquery-ui.css" />
-<script src="js/wizard.js"></script> 
 <link rel='stylesheet' type='text/css' href='css/wizard.css.php' />
 </head>
 <body>
@@ -387,11 +387,13 @@ echo $deco->defaultPagePrelude(sprintf(_("%s: Enrollment Wizard (Step 3)"), \con
     } else {
         $discardLabel = _("Return");
     }
-    echo "<button type='button' class='delete' name='abortbutton' value='abort' onclick='javascript:window.location = \"overview_sp_wrapper.php?inst_id=$my_inst->identifier&deployment_id=$deployment->identifier\"'>$discardLabel</button></p>";
+    echo " <button type='button' class='delete' id='abortbutton' value='abort'>$discardLabel</button></p>";
     echo "</form>";
     echo $deco->footer();
-    ?>
-    <script>
+    \core\Nonce::printJSheader();
+    echo "var instid=".$my_inst->identifier.";";
+    echo "var depid=".$deployment->identifier.";";
+    ?> 
         $(document).ready(function () {
             $('.deploymentopts').on('click', function () {
             var emptyvlan = "<?php echo _("VLAN tag for own users not set, realm setting will be not used."); ?>";
@@ -418,6 +420,11 @@ echo $deco->defaultPagePrelude(sprintf(_("%s: Enrollment Wizard (Step 3)"), \con
                 event.preventDefault();
             }
             return;
+            });
+            
+            $("#abortbutton").on("click", function() {
+                var inst_id = $("input[name='instid']").first().val();
+                window.location.replace('overview_sp_wrapper.php?inst_id='+instid+'&deployment_id='+depid);
             });
         });
     </script>

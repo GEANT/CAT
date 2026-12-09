@@ -232,7 +232,7 @@ if (isset($_POST['command'])) {
                 case \core\common\OutsideComm::MAILDOMAIN_NO_STARTTLS:
                     // warn and ask for confirmation unless already confirmed
                     if (!isset($_POST['insecureconfirm']) || $_POST['insecureconfirm'] != "CONFIRM") {
-                        echo $deco->pageheader(_("Insecure mail domain!"), "ADMIN-IDP-USERS");
+                        deco->pageheader(_("Insecure mail domain!"), "ADMIN-IDP-USERS");
                         echo "<p>" . sprintf(_("The mail domain of the mail address <strong>%s</strong> is not secure: some or all of the mail servers are not accepting encrypted connections (no consistent support for STARTTLS)."), $properEmail) . "</p>";
                         echo "<p>" . _("The invitation would need to be sent in cleartext across the internet, and can possibly be read and abused by anyone in transit.") . "</p>";
                         echo "<p>" . _("Do you want the system to send this mail anyway?") . "</p>";
@@ -295,15 +295,12 @@ $allUsers = $profile->listAllUsers();
 $activeUsers = $profile->listActiveUsers();
 
 
-echo $deco->defaultPagePrelude(sprintf(_('Managing %s users'), \core\ProfileSilverbullet::PRODUCTNAME ));
-
+$deco->defaultPagePrelude(sprintf(_('Managing %s users'), \core\ProfileSilverbullet::PRODUCTNAME ));
+\core\Nonce::printJqueryLinks();
+\core\Nonce::printJSsrc("js/option_expand.js");
+\core\Nonce::printJSsrc("js/XHR.js");
+\core\Nonce::printJSsrc("js/popup_redirect.js");
 ?>
-<script src='js/option_expand.js'></script>
-<script src='../external/jquery/jquery.js'></script>
-<script src='../external/jquery/jquery-ui.js'></script>
-<script src='../external/jquery/jquery-migrate.js'></script>
-<script src="js/XHR.js"></script>
-<script src="js/popup_redirect.js"></script>
 
 <?php // https://stackoverflow.com/questions/400212/how-do-i-copy-to-the-clipboard-in-javascript ?>
 <script>
@@ -324,7 +321,6 @@ echo $deco->defaultPagePrelude(sprintf(_('Managing %s users'), \core\ProfileSilv
     });
     });
 </script>
-<link rel='stylesheet' type='text/css' href='../external/jquery/jquery-ui.css' />
 <link rel='stylesheet' type='text/css' href='css/silverbullet.css.php' />
 <?php
 if ($editMode == 'readonly') {
@@ -335,7 +331,7 @@ if ($editMode == 'readonly') {
 
 <body>
     <?php
-    echo $deco->productHeader("ADMIN-IDP-USERS");
+    $deco->productHeader("ADMIN-IDP-USERS");
     ?>
     <img src='../resources/images/icons/loading51.gif' id='spin' alt='loading...' style='position:absolute;left: 50%; top: 50%; transform: translate(-100px, -50px); display:none; z-index: 100;'>
     <?php echo $uiElements->instLevelInfoBoxes($inst); ?>

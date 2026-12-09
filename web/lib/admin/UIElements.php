@@ -288,7 +288,7 @@ class UIElements extends \core\common\Entity {
             }
             $marker .= '<\/markers>'; // some validator says this should be escaped
             $jMarker = json_encode($locationMarkers);
-            $retval .= '<tr><td><script>markers=\''.$marker.'\'; jmarkers = \''.$jMarker.'\';</script></td><td></td><td></td></tr>';
+            $retval .= '<tr><td><script nonce="'.\core\Nonce::nonce().'">markers=\''.$marker.'\'; jmarkers = \''.$jMarker.'\';</script></td><td></td><td></td></tr>';
         }
         \core\common\Entity::outOfThePotatoes();
         return $retval;
@@ -704,9 +704,9 @@ class UIElements extends \core\common\Entity {
      */
     public function errorPage($headerDisplay, $uiDisplay) {
         $decoObject = new PageDecoration();
-        echo $decoObject->pageheader($headerDisplay, "ADMIN-IDP");
+        $decoObject->pageheader($headerDisplay, "ADMIN-IDP");
         echo "<h1>$uiDisplay</h1>";
-        echo $decoObject->footer();
+        $decoObject->footer();
         throw new Exception("Error page raised: $headerDisplay - $uiDisplay.");
     }
 

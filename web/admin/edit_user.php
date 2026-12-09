@@ -24,11 +24,14 @@ require_once dirname(dirname(dirname(__FILE__))) . "/config/_config.php";
 $deco = new \web\lib\admin\PageDecoration();
 $uiElements = new web\lib\admin\UIElements();
 
-echo $deco->defaultPagePrelude(_("Editing User Attributes"));
+$deco->defaultPagePrelude(_("Editing User Attributes"));
 $user = new \core\User($_SESSION['user']);
+\core\Nonce::printJSsrc("js/XHR.js");
+\core\Nonce::printJSsrc("js/option_expand.js");
 ?>
-<script src="js/XHR.js"></script>
-<script src="js/option_expand.js"></script>
+<script nonce="<?php echo \core\Nonce::nonce() ?>">
+discard_location='overview_user.php';
+</script>
 </head>
 <body>
     <?php echo $deco->productheader("USERMGMT"); ?>
@@ -67,7 +70,7 @@ $user = new \core\User($_SESSION['user']);
             <button type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_SAVE; ?>'>
                 <?php echo _("Save data"); ?>
             </button>
-            <button type='button' class='delete' name='abortbutton' value='abort' onclick='javascript:window.location = "overview_user.php"'>
+            <button type='button' class='delete discard_button' value='abort'>
                 <?php echo _("Discard changes"); ?>
             </button>
         </div>

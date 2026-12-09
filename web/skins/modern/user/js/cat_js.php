@@ -28,7 +28,11 @@
 
 use web\lib\user;
 
-$cat = new \web\lib\user\Gui();
+if (isset($Gui)) {
+    $cat = $Gui;
+} else {
+    $cat = new \web\lib\user\Gui();
+}
 $idpId = filter_input(INPUT_GET, 'idp', FILTER_VALIDATE_INT) ?? filter_input(INPUT_POST, 'idp', FILTER_VALIDATE_INT) ?? 0;
 $profileId = filter_input(INPUT_GET, 'profile', FILTER_VALIDATE_INT) ?? filter_input(INPUT_POST, 'profile', FILTER_VALIDATE_INT) ?? 0;
 $skinObject = $Gui->skinObject;
@@ -47,7 +51,6 @@ const remindIdP = "<?php echo $skinObject->findResourceUrl("BASE", "user/remindI
 const profile_list_size = <?php echo $profile_list_size ?>;
 const generation_error = "<?php $cat->javaScriptEscapedEcho(_("This is embarrassing. Generation of your installer failed. System admins have been notified. We will try to take care of the problem as soon as possible.")) ?>";
 
-
 var n;
 var profile;
 // var device_button_bg ="#0a698e";
@@ -64,6 +67,7 @@ var pressedButton;
 var profileDevices;
 var recognisedOS;
 var currentDevice;
+var menuAction = {};
 const discoCountries = {
 <?php 
     $C = $Gui->printCountryList(1);
@@ -500,7 +504,7 @@ function showMoreDeviceInfo(devId) {
 
 function doDownload(devId, setOpenRoaming) {
     $('#download_info').hide();
-    generateTimer = $.now();
+    generateTimer = Date.now();
     $("#devices").hide();
     $("#user_welcome").show();
     $.post(apiURL, {action: 'generateInstaller', api_version: 2, lang: lang, device: devId, profile: profile, openroaming: setOpenRoaming}, processDownload, "html");
@@ -680,21 +684,26 @@ function updateGuessOsDiv(device) {
           </div>\
         </div>\
         <div name='"+device.id+"' class='device_info' id='info_g_"+device.id+"'>XXXXX</div>\
-        <div id='more_i'><a href='javascript:showMoreDeviceInfo(\""+device.id+"\")'>See more installer information</a></div>";   
+        <div id='more_i'  style='text-decoration: underline;cursor: pointer;'>See more installer information</a></div>";
         $("#guess_os").prepend(div1);
       }
   }
-    div2 ="<div id='download_another' class='sub_h guess_os'>\
-    <a href='javascript:otherInstallers()'>"+guiTexts.downloadAnother+"</a>\
-  </div>";
+  div2 ="<div id='download_another' class='sub_h guess_os' style='text-decoration: underline;cursor: pointer;'>"+guiTexts.downloadAnother+"</div>";
   $("#guess_os_wrapper").append(div2);
+  $("#more_i").on("click", function() {showMoreDeviceInfo(device.id);});
+  $("#download_another").on("click", otherInstallers);
 }
 
-function showInfo(data, title) {
+function showInfo(jsondata, title) {
+  j = JSON.parse(jsondata);
+  data = j.text;
   if (data.substring(0,8) == 'no_title') {
     data = data.substring(8,data.length);
   } else {
     data = "<h1>"+title+"</h1>"+data;
+  }
+  if (j.additionalinfo == 'goAdmin') {
+     goAdmin();
   }
   if (roller)
     Program.stop_program = 1;
@@ -704,9 +713,17 @@ function showInfo(data, title) {
 }
   
 function infoCAT(k,subK,title) {
+  if (k == '') {
+    k = subK;
+    subK = '';
+  }
   $.post(catInfo, {page: k, subpage: subK, lang: lang}, function(data) {
     showInfo(data, title)
   });
+}
+
+function goToUrl(link) {
+    window.location.replace(link);
 }
 
 function waiting(action) {
@@ -760,6 +777,7 @@ function remindIdPF() {
     }, 'html');
     waiting('stop');
   });
+  return(false);
 }
 
 
@@ -810,7 +828,7 @@ function reset_footer() {
 }
 
 function processDownload(data) {
-  generateTimer = $.now() - generateTimer;
+  generateTimer = Date.now() - generateTimer;
   if (generateTimer < 3000)
     generateTimer = 3000 - generateTimer;
   else
@@ -831,7 +849,7 @@ function processDownload(data) {
     $("#download_info a").attr('href',download_link);
     $('#download_info').show();
     if ( generateTimer > 0 ) {
-        setTimeout("document.location.href=download_link",generateTimer);
+        setTimeout(() => {document.location.href=download_link;},generateTimer);
     }
     else {
        document.location.href=download_link;
@@ -920,6 +938,7 @@ $(document).ready(function() {
     }
     ?>
 
+
   $(".signin").click(function(event) {
     event.preventDefault();
     if (idpsLoaded)
@@ -954,6 +973,18 @@ $(document).ready(function() {
       $("#menu_top > ul").hide();
     }
   });
+  
+ $('#menu_top li:not([id^="lang:"])').click(function(event) {
+    event.stopPropagation();
+    var myId = $(this).attr('id');
+    menuAction[myId]();
+  });
+  
+  $('#menu_top li[id^="lang:"]').click(function(event) {
+    event.stopPropagation();
+    l = $(this).attr('id').substring(5);
+    changeLang(l);
+  });
   catWelcome = $("#main_menu_content").html();
   if (noDisco === 0) {
     if (preloadIdPs) {
@@ -975,7 +1006,8 @@ $(document).ready(function() {
     $("#front_page").show();
     if (roller)
       prepareAnimation();
-  }
+  }  
+  
   $("#openroaming_check").change(function(event) {
     if ($("#openroaming_check").prop("checked") == true) {
         $("[id^='g_or_']").css("background-color", $("button.guess_os").css("background-color"));
@@ -996,6 +1028,10 @@ $(document).ready(function() {
       $("#device_list button.dev_or").css("color", "#fff");
     }
   });
+  
+$(document).on("click", "#all_tou_link", showTOU);
+$(document).on("click", ".go_admin", goAdmin);
+$(document).on("click", "#remindIdPbutton", remindIdPF);
 
   setTimeout(() => {  reset_footer(); }, 50);
 

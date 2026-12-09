@@ -27,7 +27,7 @@ $deco = new \web\lib\admin\PageDecoration();
 $validator = new \web\lib\common\InputValidation();
 $gui = new \web\lib\user\Gui();
 $gui->languageInstance->setTextDomain("diagnostics");
-echo $deco->defaultPagePrelude(sprintf(_("Sanity check for dynamic discovery of realms"), \config\Master::APPEARANCE['productname']));
+$deco->defaultPagePrelude(sprintf(_("Sanity check for dynamic discovery of realms"), \config\Master::APPEARANCE['productname']));
 
 $ourlocale = $gui->languageInstance->getLang();
 
@@ -90,12 +90,9 @@ $langInstance = new core\common\Language();
 $start = $langInstance->rtl ? "right" : "left";
 $end = $langInstance->rtl ? "left" : "right";
 ?>
-<link rel="stylesheet" type="text/css" href="../external/jquery/jquery-ui.css" />
-
 <!-- JQuery -->
-<script src="../external/jquery/jquery.js"></script>
-<script src="../external/jquery/jquery-ui.js"></script>
-<script>
+<?php \core\Nonce::printJqueryLinks('ui'); ?>
+<script nonce="<?php echo \core\Nonce::nonce() ?>">
     var L_OK = <?php echo \core\common\Entity::L_OK ?>;
     var L_UNKNOWN = <?php echo \core\common\Entity::L_UNKNOWN ?>;
     var L_WARN = <?php echo \core\common\Entity::L_WARN ?>;
@@ -216,7 +213,7 @@ $end = $langInstance->rtl ? "left" : "right";
             event.preventDefault();
             var missing = 0;
             $(".mandatory").each(function (index) {
-                if ($.trim($(this).val()) === '') {
+                if ($(this).val().trim() === '') {
                     $(this).addClass('missing_input');
                     missing = 1;
                 } else
@@ -230,7 +227,25 @@ $end = $langInstance->rtl ? "left" : "right";
             $("#live_login_results").show();
             run_login();
         });
+        
+        $("#run_s_tests").on("click", run_udp);
+        $("button.run_dynamic").on("click", function() {
+            run_test('dynamic');
+        });
+            
+        $("button.run_openroaming").on("click", function() {
+            run_test('openroaming');
+        });
     });
+
+    function run_test(type) {
+        if (type === 'dynamic') {
+            run_dynamic();
+        }
+        if (type === 'openroaming') {
+            run_openroaming();
+        }
+    }
 
     function clients(data, status) {
         consortium = data.consortium;
@@ -736,7 +751,7 @@ $.ajax({url:'radius_tests.php', timeout: ajax_timeout,  data:{test_type: 'udp', 
                         }
                         echo '</div><hr>';
                                     
-                        echo '<script>';
+                        echo '<script nonce="'.\core\Nonce::nonce().'">';
                         
                         if ($dynType == "" && $hosts > 0) {
                             echo '
@@ -818,7 +833,7 @@ $.ajax({url:'radius_tests.php', timeout: ajax_timeout,  data:{test_type: 'udp', 
 
             </div>
             <div id="tabs-2">
-                <button id="run_s_tests" onclick="run_udp()"><?php echo _("Repeat static connectivity tests") ?></button>
+                <button id="run_s_tests"><?php echo _("Repeat static connectivity tests") ?></button>
                 <p>
                 <fieldset class="option_container" id="static_tests">
                     <legend><strong> <?php echo _("STATIC connectivity tests"); ?> </strong> </legend>
@@ -864,12 +879,12 @@ $.ajax({url:'radius_tests.php', timeout: ajax_timeout,  data:{test_type: 'udp', 
                     } else {
                         echo 'o';
                     }
-                    ?>_tests"; onclick="run_<?php if ($i == 3) {
+                    ?>_tests"; class="run_<?php if ($i == 3) {
                         echo 'dynamic'; 
                     } else {
                         echo 'openroaming';
                     }
-                    ?>()"><?php if ($i == 3) {
+                    ?>"><?php if ($i == 3) {
                         echo _("Repeat dynamic connectivity tests");
                     } else {
                         echo _("Repeat OpenRoaming connectivity tests");
@@ -1027,7 +1042,7 @@ $.ajax({url:'radius_tests.php', timeout: ajax_timeout,  data:{test_type: 'udp', 
                 ."</form>";
             } 
             if ($check_realm !== FALSE) {
-                echo "<script>
+                echo "<script nonce='".\core\Nonce::nonce()."'>
 
 
             var realm = '$check_realm';
