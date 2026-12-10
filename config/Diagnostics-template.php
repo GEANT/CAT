@@ -62,10 +62,12 @@ class Diagnostics
             'UDP-hosts' => [
                 ['display_name' => 'Recon Viper 1',
                     'ip' => '192.0.2.1',
+                    'port' => 1812,
                     'secret' => 'somesecret',
                     'timeout' => 5],
                 ['display_name' => 'Recon Viper 2',
                     'ip' => '198.51.100.17',
+                    'port' => 1812,
                     'secret' => 'whatever',
                     'timeout' => 5],
             ],

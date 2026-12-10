@@ -65,7 +65,7 @@ if ($queryType == 'sp') {
     <tr>
         <td>" . _("What is the realm of the IdP in question?") . "</td>
         <td>
-                <input type='text' name='admin_realm' id='admin_realm' value='$realmFromURL'>
+                <input type='text' name='admin_realm' size='30' id='admin_realm' value='$realmFromURL'>
                 <button class='diag_button' id='realm_in_db_admin' style='display: none;' accesskey='R' type='button'>" .
                 _("Check this realm") .
                 "</button>
@@ -74,17 +74,17 @@ if ($queryType == 'sp') {
     </tr>
     <tr id='outer_user_row' class='hidden_row'>
         <td>" . _("Do you prefer to use a specific outer identity for diagnostics test?") . "</td>
-        <td>  <input type='text' name='outer_user' id='outer_user' value=''><span id='outer_user_realm'></span>
+        <td>  <input type='text' name='outer_user' size='30' id='outer_user' value=''><span id='outer_user_realm'></span>
     </tr>
     <tr class='hidden_row'>
         <td>" . _("What is the authentication timestamp of the user session in question?") . "</td>
-        <td><input type='text' id='timestamp' name='timestamp'>
+        <td><input type='text' size='30' id='timestamp' name='timestamp'>
             <div id='datepicker'></div>
         </td>
     </tr>
     <tr class='hidden_row'>
         <td>" . _("What is the MAC address of the user session in question?") . "</td>
-        <td><input type='text' id='mac' name='mac'></td>
+        <td><input type='text' size='30' id='mac' name='mac'></td>
     </tr>
     <tr class='hidden_row'>
         <td>" . _("Additional comments") . "</td>
@@ -92,7 +92,7 @@ if ($queryType == 'sp') {
     </tr>
     <tr class='hidden_row'>
         <td>" . _("Please specify an email address on which the IdP can contact you") . "</td>
-        <td><input type='text' id='email' name='email'></td>
+        <td><input type='text' size='30' id='email' name='email'></td>
     </tr>
     <tr>
         <td id='external_db_info'></td>
