@@ -43,12 +43,23 @@ if (!isset($_POST['submitbutton']) || $_POST['submitbutton'] != web\lib\common\F
 // the eduroam deployment leaves fedadmin privilege management entirely to the eduroam Service Provider Proxy
 //  and eduroam DB
 
-if (isset($_POST['option'])) {
-    foreach ($_POST['option'] as $opt_id => $optname) {
-        if ($optname == "user:fedadmin") {
-            echo "Security violation: user tried to make himself " . \config\ConfAssistant::CONSORTIUM['nomenclature_federation'] . " administrator!";
-            exit(1);
-        }
+// Users may only submit their own user:* attributes, never user:fedadmin.
+// Inspect exactly what OptionParser will process: the merged option/value/file
+// arrays, entries keyed S<digits>, with the "#type##" suffix stripped. Checking
+// only $_POST['option'] against the raw string could be bypassed with
+// "user:fedadmin#string##" or by sending the option name in $_POST['value'].
+$userSettableOptions = array_values(array_diff(\core\Options::instance()->availableOptions("user"), ["user:fedadmin"]));
+$submittedEntries = array_merge($_POST['option'] ?? [], $_POST['value'] ?? [], $_FILES['value']['tmp_name'] ?? []);
+foreach ($submittedEntries as $entryId => $entryValue) {
+    if (preg_match('/^S[0123456789]*$/', $entryId) != 1) { // same selection as OptionParser::sanitiseInputs()
+        continue;
+    }
+    $optname = is_string($entryValue) ? preg_replace('/#.*$/', '', $entryValue) : "";
+    if (!in_array($optname, $userSettableOptions, TRUE)) {
+        $loggerInstance->debug(2, "edit_user_result: rejected attempt by " . $_SESSION['user'] . " to set option " . var_export($entryValue, TRUE) . "\n");
+        echo "Security violation: user tried to set an attribute which users may not change!";
+        echo $deco->footer();
+        exit(1);
     }
 }
 $salvageFedPrivs = [];
