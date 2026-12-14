@@ -4,13 +4,12 @@
     "description": "IEEE 802.1X Configuration Assistant Tool",
 
     "require-dev": {
-        "squizlabs/php_codesniffer": "3.6",
         "phpunit/phpunit": "^8.1"
     },
     "require": {
         "geoip2/geoip2": "^2.9",
         "phpmailer/phpmailer": "^7.0",
-        "simplesamlphp/simplesamlphp": "^2.5.2",
+        "simplesamlphp/simplesamlphp": "^2.5.5",
         "chillerlan/php-qrcode": "^4.3",
         "pear/net_dns2": "1.5.3",
         "components/jquery": "^3.6",
