@@ -121,9 +121,9 @@ class RFC7585Tests extends AbstractTest
     private $realm;
 
     /**
-     * An instance of the Net_DNS2 resolver to do lookups with
+     * An instance of the NetDNS2 resolver to do lookups with
      * 
-     * @var \Net_DNS2_Resolver
+     * @var \NetDNS2\Resolver
      */
     private $resolver;
 
@@ -176,7 +176,7 @@ class RFC7585Tests extends AbstractTest
 
         $this->discoveryTag = $discoverytag;
         
-        $this->resolver = new \Net_DNS2_Resolver(
+        $this->resolver = new \NetDNS2\Resolver(
                 ["dnssec_ad_flag" => true]
         );
         $this->allResponsesSecure = true;
@@ -207,15 +207,19 @@ class RFC7585Tests extends AbstractTest
                 $this->allResponsesSecure = FALSE;
             }
             foreach ($response->answer as $oneAnswer) {
+                // answer section may also contain e.g. CNAME or RRSIG records
+                if (!$oneAnswer instanceof \NetDNS2\RR\NAPTR) {
+                    continue;
+                }
                 $NAPTRs[] = [
-                    'services' => $oneAnswer->services,
-                    'flags' => $oneAnswer->flags,
-                    'regexp' => $oneAnswer->regexp,
-                    'replacement' => $oneAnswer->replacement,
+                    'services' => (string) $oneAnswer->services,
+                    'flags' => (string) $oneAnswer->flags,
+                    'regexp' => (string) $oneAnswer->regexp,
+                    'replacement' => (string) $oneAnswer->replacement,
                     'ad' => $securedAnswer,
                 ];
             }
-        } catch (\Net_DNS2_Exception $e) {
+        } catch (\NetDNS2\Exception $e) {
             // NXDOMAIN is an Exception, but we don't care - no result means no result
         }
         if (count($NAPTRs) == 0) {
@@ -321,13 +325,16 @@ class RFC7585Tests extends AbstractTest
                     $this->allResponsesSecure = FALSE;
                 }
                 foreach ($response->answer as $oneAnswer) {
+                    if (!$oneAnswer instanceof \NetDNS2\RR\SRV) {
+                        continue;
+                    }
                     $sRVtargets[] = [
-                        'hostname' => $oneAnswer->target,
+                        'hostname' => (string) $oneAnswer->target,
                         'port' => $oneAnswer->port,
                         'ad' => $securedAnswer,
                     ];
                 }
-            } catch (\Net_DNS2_Exception $e) {
+            } catch (\NetDNS2\Exception $e) {
                 // NXDOMAIN is an Exception, but we don't care - no result means no result
             }
             if (count($sRVtargets) == $sRVcount) { // no new target added... defunct replacement
@@ -381,18 +388,19 @@ class RFC7585Tests extends AbstractTest
                         $this->allResponsesSecure = FALSE;
                     }
                     foreach ($response->answer as $oneAnswer) {
-                        if (!$oneAnswer->address) {
+                        // skip CNAMEs, RRSIGs etc.; only A/AAAA carry an address
+                        if (!($oneAnswer instanceof \NetDNS2\RR\A || $oneAnswer instanceof \NetDNS2\RR\AAAA)) {
                             continue;
                         }
                         $ipAddrs[] = [
                             'hostname' => $server['hostname'],
                             'port' => $server['port'],
                             'family' => ($family == "A" ? "IPv4" : "IPv6"),
-                            'IP' => $oneAnswer->address,
+                            'IP' => (string) $oneAnswer->address,
                             'securepath' => $securedAnswer && $responsesUpToHereWereSecure,
                         ];
                     }
-                } catch (\Net_DNS2_Exception $e) {
+                } catch (\NetDNS2\Exception $e) {
                     // NXDOMAIN is an Exception, but we don't care - no result means no result
                 }
             }

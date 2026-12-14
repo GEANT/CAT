@@ -11,7 +11,7 @@
         "phpmailer/phpmailer": "^7.0",
         "simplesamlphp/simplesamlphp": "^2.5.5",
         "chillerlan/php-qrcode": "^4.3",
-        "pear/net_dns2": "1.5.3",
+        "mikepultz/netdns2": "^2.0",
         "components/jquery": "^3.6",
 	"phpseclib/phpseclib" : "~3.0"
     },
