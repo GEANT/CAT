@@ -2,7 +2,7 @@
 
 /*
  * *****************************************************************************
- * Contributions to this work were made on behalf of the GÉANT project, a 
+ * Contributions to this work were made on behalf of the GÉANT project, a
  * project that has received funding from the European Union’s Framework 
  * Programme 7 under Grant Agreements No. 238875 (GN3) and No. 605243 (GN3plus),
  * Horizon 2020 research and innovation programme under Grant Agreements No. 
@@ -28,7 +28,7 @@ $loggerInstance = new \core\common\Logging();
 // $loggerInstance->debug(4, $_REQUEST);
 $o = new stdClass();
 $data = filter_input(INPUT_GET, 'data');
-if ($data !== FALSE) {    
+if ($data !== FALSE) {
     $o = json_decode($data);
 }
 $sp_problem = array(
@@ -197,12 +197,12 @@ if ($queryType == 'idp_send' || $queryType == 'sp_send') {
                     // all of the above have to be printable strings, so sanitise them all in one go
                     $returnArray[$key] = htmlspecialchars(strip_tags($value));
                     break;
-                case 'tests_result':     
+                case 'tests_result':
                     $returnArray[$key] = filter_var($value, FILTER_VALIDATE_INT);
                     break;
                 case 'idpcontact':
                     if ($value == '') {
-                        $returnArray[$key] = 'mgw@umk.pl';
+                        $returnArray[$key] = '';
                     } else {
                         $returnArray[$key] = filter_var(base64_decode($value), FILTER_VALIDATE_EMAIL);
                     }
@@ -221,7 +221,8 @@ if ($queryType == 'idp_send' || $queryType == 'sp_send') {
     }
     if ($queryType == 'idp_send') {
         $mail = \core\common\OutsideComm::mailHandle();
-        $emails = ['mgw@umk.pl'];
+        /*
+        $emails = ['..'];
         //$emails = explode(',', $returnArray['idpcontact']);
         $mail->FromName = \config\Master::APPEARANCE['productname'] . " Notification System";
         foreach ($emails as $email) {
@@ -254,7 +255,6 @@ if ($queryType == 'idp_send' || $queryType == 'sp_send') {
             $txt .= _("additional comments") . ': ' . $returnArray['freetext'] . "\n";
         }
         $txt .= "\n" . _("You can contact the incident reporter at") . ' ' . $returnArray['email'];
-        
         $mail->Body = $txt;
         $sent = $mail->send();
         if ($sent === FALSE) {
@@ -263,6 +263,7 @@ if ($queryType == 'idp_send' || $queryType == 'sp_send') {
         } else {
             $returnArray['emailsent'] = 1;
         }
+    */
     }
     $returnArray['status'] = 1;
     $res = json_encode($returnArray);

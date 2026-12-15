@@ -19,7 +19,6 @@
  * License: see the web/copyright.inc.php file in the file structure or
  *          <base_url>/copyright.php after deploying the software
  */
-
 require_once dirname(dirname(dirname(__FILE__)))."/config/_config.php";
 $loggerInstance = new \core\common\Logging();
 $validator = new \web\lib\common\InputValidation();
@@ -33,7 +32,6 @@ $additional_message = [
     \core\common\Entity::L_ERROR => _("Some connection errors were observed; the list is below."),
     \core\common\Entity::L_CONF_ERROR => _("Some configuration errors were observed; the list is below."),
 ];
-
 /**
  * returns the friendly name of an EAP type
  * 
@@ -57,8 +55,8 @@ if (isset($_REQUEST['usercert']) && $_REQUEST['usercert'] != '') {
     $user_cert = $_REQUEST['usercert'];
 }
 $user_cert_pass = '';
-if (isset($_REQUEST['usercertpass']) && $_REQUEST['usercertpass'] != '') {
-    $user_cert_pass = $_REQUEST['usercertpass'];
+if (isset($_REQUEST['usercertpass']) && $_REQUEST['usercertpass'] != '' && is_string($_REQUEST['usercertpass'])) {
+    $user_cert_pass = $validator->noSpecialChars($_REQUEST['usercertpass']);
 }
 if (!isset($_REQUEST['test_type']) || !$_REQUEST['test_type']) {
     throw new Exception("No test type specified!");
@@ -88,16 +86,16 @@ if (isset($_REQUEST['profile_id'])) {
     $testsuite = new \core\diag\RADIUSTests($check_realm, $my_profile->getRealmCheckOuterUsername(), $my_profile->getEapMethodsinOrderOfPreference(1), $my_profile->getCollapsedAttributes()['eap:server_name'], $my_profile->getCollapsedAttributes()['eap:ca_file']);
 } else {
     $my_profile = NULL;
+    $outer = '';
     if (isset($_REQUEST['outer_user'])) {
-        $testsuite = new \core\diag\RADIUSTests($check_realm, $_REQUEST['outer_user'].'@'.$check_realm);
-    } else {
-        $testsuite = new \core\diag\RADIUSTests($check_realm, '@'.$check_realm);
+        $outer = $validator->syntaxConformUser($_REQUEST['outer_user']);
     }
+    $testsuite = new \core\diag\RADIUSTests($check_realm, $outer.'@'.$check_realm);
 }
 session_write_close();
 $hostindex = $_REQUEST['hostindex'];
 if (!is_numeric($hostindex)) {
-    throw new Exception("The requested host index is not numeric!");    
+    throw new Exception("The requested host index is not numeric!");
 }
 $token = '';
 if (filter_input(INPUT_GET, 'token')) {
@@ -146,9 +144,14 @@ switch ($test_type) {
         $returnarray['hostindex'] = $hostindex;
         $eaps = $my_profile->getEapMethodsinOrderOfPreference(1);
         $user_name = $validator->syntaxConformUser(isset($_REQUEST['username']) && $_REQUEST['username'] ? $_REQUEST['username'] : "");
+        $user_name = $validator->noSpecialChars($user_name);
         $outer_user_name = $validator->syntaxConformUser(isset($_REQUEST['outer_username']) && $_REQUEST['outer_username'] ? $_REQUEST['outer_username'] : $user_name);
+        $outer_user_name = $validator->noSpecialChars($outer_user_name);
         $testsuite->setOuterIdentity($outer_user_name);
-        $user_password = isset($_REQUEST['password']) && $_REQUEST['password'] ? $_REQUEST['password'] : ""; //!!
+        $user_password = '';
+        if (isset($_REQUEST['password']) && is_string($_REQUEST['password'])) {
+            $user_password = $validator->noSpecialChars($_REQUEST['password']);
+        }
         $returnarray['result'] = [];
         foreach ($eaps as $eap) {
             $run_test = TRUE;
@@ -158,14 +161,18 @@ switch ($test_type) {
                     $run_test = FALSE;
                     continue;
                 }
-                
                 if (isset($_FILES['cert']['tmp_name']) && $_FILES['cert']['error'] == UPLOAD_ERR_OK) {
+                    $size = filesize($_FILES['cert']['tmp_name']);
+                    if ($size === false || $size === 0 || $size > 64 * 1024) {   // P12 files are usually a few KB
+                        throw new Exception("PKCS12 file has wrong size");
+                    }
                     $clientcertdata = file_get_contents($_FILES['cert']['tmp_name']);
-                    $privkey_pass = isset($_REQUEST['privkey_pass']) && $_REQUEST['privkey_pass'] ? $_REQUEST['privkey_pass'] : ""; //!!
+                    $privkey_pass = isset($_REQUEST['privkey_pass']) && $_REQUEST['privkey_pass'] && is_string($_REQUEST['privkey_pass']) ? $_REQUEST['privkey_pass'] : ""; //!!
+                    $clientcertdata = $validator->Pkcs12($clientcertdata, $privkey_pass);
                 } else {
                     if ($user_cert != '') {
-                        $clientcertdata = base64_decode($user_cert);
                         $privkey_pass = $user_cert_pass;
+                        $clientcertdata = $validator->Pkcs12(base64_decode($user_cert), $privkey_pass);
                     }
                 }
                 if ($clientcertdata != '') {
@@ -174,7 +181,6 @@ switch ($test_type) {
                     } else {
                         if (openssl_pkcs12_read($clientcertdata, $certs, $privkey_pass)) {
                             $mydetails = openssl_x509_parse($certs['cert']);
-                            
                             if (isset($mydetails['subject']['CN']) && $mydetails['subject']['CN']) {
                                 $tls_username = $mydetails['subject']['CN'];
                                 $loggerInstance->debug(4, "PKCS12-CN=$tls_username\n");
@@ -326,7 +332,6 @@ switch ($test_type) {
             $returnarray['message'] = _("<strong>ERROR</strong>: connectivity problem!");
             $returnarray['level'] = \core\common\Entity::L_WARN;
         }
-        
         // the host member of the array may not be set if RETVAL_SKIPPED was
         // returned (e.g. IPv6 host), be prepared for that
         if (!isset($rfc6614suite->TLS_CA_checks_result[$host])) {
@@ -379,7 +384,6 @@ switch ($test_type) {
             default:
                 $returnarray['message'] .= $timeDisplay;
         }
-        
         $returnarray['cert_oddities'] = [];
         $returnarray['result'] = $testresult;
         break;

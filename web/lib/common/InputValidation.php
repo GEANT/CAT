@@ -99,7 +99,7 @@ class InputValidation extends \core\common\Entity
         if ($owner === NULL) {
             return [$temp,'readonly'];
         }
-        $user = new \core\User($owner);        
+        $user = new \core\User($owner);
         foreach ($temp->listFederationAdmins() as $oneowner) {
             if ($oneowner == $owner) {
                 return [$temp, 'fullaccess'];
@@ -107,7 +107,7 @@ class InputValidation extends \core\common\Entity
         }
         if ($user->isSuperadmin()|| $user->isSupport()) {
                 $this->loggerInstance->debug(4, "You are the superadmin/support\n");
-                return [$temp,'readonly'];                
+                return [$temp,'readonly'];
             }
         throw new Exception($this->inputValidationError(sprintf("User is not %s administrator!", \core\common\Entity::$nomenclature_fed)));
     }
@@ -160,7 +160,7 @@ class InputValidation extends \core\common\Entity
         }
         $temp = new \core\IdP($input); // constructor throws an exception if NX, game over
         if ($owner !== NULL) { // check if the authenticated user is allowed to see this institution
-            $user = new \core\User($owner);        
+            $user = new \core\User($owner);
             foreach ($temp->listOwners() as $oneowner) {
                 if ($oneowner['ID'] == $owner) {
                     return [$temp, 'fullaccess'];
@@ -172,7 +172,7 @@ class InputValidation extends \core\common\Entity
             }
             if ($user->isSuperadmin() || $user->isSupport()) {
                 $this->loggerInstance->debug(4, "You are the superadmin/support\n");
-                return [$temp,'readonly'];                
+                return [$temp,'readonly'];
             }
             throw new Exception($this->inputValidationError("This IdP identifier is not accessible!"));
         }
@@ -285,7 +285,7 @@ class InputValidation extends \core\common\Entity
         $retvalStep1 = trim($retvalStep0);
         // if some funny person wants to inject markup tags, remove them
         if ($retvalStep1 !== '') {
-            $retval = htmlspecialchars(strip_tags($retvalStep1), ENT_NOQUOTES);             
+            $retval = htmlspecialchars(strip_tags($retvalStep1), ENT_NOQUOTES);
             if ($retval === '') {
                 throw new Exception("filter_var failure for string sanitisation.");
             }
@@ -443,6 +443,24 @@ class InputValidation extends \core\common\Entity
         return $retval;
     }
 
+    /**
+     * does an input contain a special characters like LF, CR or "? 
+     * 
+     * @param mixed $input the raw input
+     * @return string echoes back the input string, or throws an Exception if bogus
+     * @throws Exception
+     */
+    public function noSpecialChars($input)
+    {
+        $retval = $input;
+        foreach (['"', '\\', "\r", "\n"] as $c) {
+            if (str_contains($input, $c)) {
+                throw new Exception($this->inputValidationError("Input contains forbidden characters!"));
+            }
+        } 
+        return $retval;
+    }
+    
     /**
      * Is this be a valid coordinate vector on one axis?
      * 
@@ -680,4 +698,46 @@ class InputValidation extends \core\common\Entity
         return $out;
     }
 
+    /**
+     * check PKCS12 data
+     * 
+     * @param string $data
+     * @param string $password 
+     * @return data or an exception
+     */
+    function Pkcs12($data, $password) {
+        // PKCS#12 is DER, starting with an ASN.1 SEQUENCE (0x30)
+        if ($data === false || $data[0] !== "\x30") {
+            throw new Exception($this->inputValidationError("PKCS12 file is not a proper DER"));
+        }
+        // 2. Parse (checks structure, MAC/integrity and password)
+        $certs = [];
+        while (openssl_error_string() !== false) {}                   // clear old errors
+            if (!openssl_pkcs12_read($data, $certs, $password)) {
+                $err = openssl_error_string() ?: 'unknown error';
+                throw new Exception($this->inputValidationError("Cannot read PKCS12 (wrong password or corrupt file)"));
+            }
+
+            if (empty($certs['cert']) || empty($certs['pkey'])) {
+                throw new Exception($this->inputValidationError("PKCS12 file must contain a certificate and a private key"));
+            }
+
+        // 3. Check the contents
+        $x509 = openssl_x509_read($certs['cert']);
+        $pkey = openssl_pkey_get_private($certs['pkey']);
+        if ($x509 === false || $pkey === false) {
+            throw new Exception($this->inputValidationError("PKCS12 file contains an invalid certificate / key"));
+        }
+
+        // The private key must match the certificate
+        if (!openssl_x509_check_private_key($x509, $pkey)) {
+            throw new Exception($this->inputValidationError("PKCS12 file contains private key that does not match certificate"));
+        }
+
+        $info = openssl_x509_parse($x509);
+        if ($info === false) {
+            throw new Exception($this->inputValidationError("PKCS12 file contains certificate that cannot be parsed"));
+        }
+        return $data;
+    }
 }

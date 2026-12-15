@@ -402,7 +402,6 @@ $Gui->languageInstance->setTextDomain("diagnostics");
                 alert('Error');
             }
         });
-           
     }
     
     function run_udp(realm, user, token) {
@@ -411,7 +410,7 @@ $Gui->languageInstance->setTextDomain("diagnostics");
     foreach (\config\Diagnostics::RADIUSTESTS['UDP-hosts'] as $hostindex => $host) {;
         print "
         requests[$hostindex] = $.ajax({
-                url: 'radius_tests.php', data: {test_type: 'udp', realm: realm, outer_user: user, src: $hostindex, lang: 'en', hostindex: '$hostindex', token: token}, dataType: 'json'});
+                url: 'radius_tests.php', method: 'POST', data: {test_type: 'udp', realm: realm, outer_user: user, src: $hostindex, lang: 'en', hostindex: '$hostindex', token: token}, dataType: 'json'});
         ";
     }
     ?>
@@ -421,8 +420,8 @@ $Gui->languageInstance->setTextDomain("diagnostics");
         var requests = Array();
         dyn.forEach(function(srv, index) { 
             requests[index] = Array();
-            requests[index]['capath'] = $.ajax({url:'radius_tests.php', data:{test_type: 'capath', realm: realm, src: srv.host, lang: 'en', hostindex: index, expectedname: srv.name, ssltest: srv.ssltest, token: token}, dataType: 'json'}); 
-            requests[index]['clients'] = $.ajax({url:'radius_tests.php', data:{test_type: 'clients', realm: realm, src: srv.host, lang: 'en', hostindex: index, expectedname: srv.name, ssltest: srv.ssltest, token: token}, dataType: 'json'});
+            requests[index]['capath'] = $.ajax({url:'radius_tests.php', method: 'POST', data:{test_type: 'capath', realm: realm, src: srv.host, lang: 'en', hostindex: index, expectedname: srv.name, ssltest: srv.ssltest, token: token}, dataType: 'json'});
+            requests[index]['clients'] = $.ajax({url:'radius_tests.php', method: 'POST', data:{test_type: 'clients', realm: realm, src: srv.host, lang: 'en', hostindex: index, expectedname: srv.name, ssltest: srv.ssltest, token: token}, dataType: 'json'});
         });
         return requests;
     }
