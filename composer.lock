@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "908baa6aae9c85a5709dc23d81dd94f8",
+    "content-hash": "15a28bbea13450b315821e81d91258e6",
     "packages": [
         {
             "name": "chillerlan/php-qrcode",
@@ -547,16 +547,16 @@
         },
         {
             "name": "gettext/translator",
-            "version": "v1.2.3",
+            "version": "v1.2.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-gettext/Translator.git",
-                "reference": "e6d96e03d8c1afb3ef497799921ad0adfc9f4f96"
+                "reference": "8e52aa41fdbe56cca1334d781c067208bb666569"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-gettext/Translator/zipball/e6d96e03d8c1afb3ef497799921ad0adfc9f4f96",
-                "reference": "e6d96e03d8c1afb3ef497799921ad0adfc9f4f96",
+                "url": "https://api.github.com/repos/php-gettext/Translator/zipball/8e52aa41fdbe56cca1334d781c067208bb666569",
+                "reference": "8e52aa41fdbe56cca1334d781c067208bb666569",
                 "shasum": ""
             },
             "require": {
@@ -601,7 +601,7 @@
             "support": {
                 "email": "oom@oscarotero.com",
                 "issues": "https://github.com/php-gettext/Translator/issues",
-                "source": "https://github.com/php-gettext/Translator/tree/v1.2.3"
+                "source": "https://github.com/php-gettext/Translator/tree/v1.2.4"
             },
             "funding": [
                 {
@@ -617,8 +617,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-06-18T22:49:04+00:00",
-            "published-time": "2026-06-18T22:49:26+00:00"
+            "time": "2026-12-14T20:05:48+00:00",
+            "published-time": "2026-12-14T20:06:34+00:00"
         },
         {
             "name": "guzzlehttp/psr7",
@@ -1743,21 +1743,24 @@
         },
         {
             "name": "robrichards/xmlseclibs",
-            "version": "3.1.5",
+            "version": "5.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/robrichards/xmlseclibs.git",
-                "reference": "03062be78178cbb5e8f605cd255dc32a14981f92"
+                "reference": "6c225068728d380bb3c33401d0177e37d68e85be"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/robrichards/xmlseclibs/zipball/03062be78178cbb5e8f605cd255dc32a14981f92",
-                "reference": "03062be78178cbb5e8f605cd255dc32a14981f92",
+                "url": "https://api.github.com/repos/robrichards/xmlseclibs/zipball/6c225068728d380bb3c33401d0177e37d68e85be",
+                "reference": "6c225068728d380bb3c33401d0177e37d68e85be",
                 "shasum": ""
             },
             "require": {
+                "ext-dom": "*",
+                "ext-libxml": "*",
                 "ext-openssl": "*",
-                "php": ">= 5.4"
+                "php": ">= 8.3",
+                "phpseclib/phpseclib": "^3.0.58"
             },
             "type": "library",
             "autoload": {
@@ -1779,10 +1782,10 @@
             ],
             "support": {
                 "issues": "https://github.com/robrichards/xmlseclibs/issues",
-                "source": "https://github.com/robrichards/xmlseclibs/tree/3.1.5"
+                "source": "https://github.com/robrichards/xmlseclibs/tree/5.0.0"
             },
-            "time": "2026-03-13T10:31:56+00:00",
-            "published-time": "2026-03-13T10:34:06+00:00"
+            "time": "2026-12-09T20:47:33+00:00",
+            "published-time": "2026-12-09T20:50:08+00:00"
         },
         {
             "name": "simplesamlphp/assert",
@@ -1940,16 +1943,16 @@
         },
         {
             "name": "simplesamlphp/saml2",
-            "version": "v6.3.5",
+            "version": "v6.3.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/simplesamlphp/saml2.git",
-                "reference": "816b30399df44a7aaa20d56f6bee0d90a38d093f"
+                "reference": "8599559f4dad8aca9ff1fef9da8216b16a39982f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/simplesamlphp/saml2/zipball/816b30399df44a7aaa20d56f6bee0d90a38d093f",
-                "reference": "816b30399df44a7aaa20d56f6bee0d90a38d093f",
+                "url": "https://api.github.com/repos/simplesamlphp/saml2/zipball/8599559f4dad8aca9ff1fef9da8216b16a39982f",
+                "reference": "8599559f4dad8aca9ff1fef9da8216b16a39982f",
                 "shasum": ""
             },
             "require": {
@@ -2012,23 +2015,23 @@
             "description": "SAML2 PHP library from SimpleSAMLphp",
             "support": {
                 "issues": "https://github.com/simplesamlphp/saml2/issues",
-                "source": "https://github.com/simplesamlphp/saml2/tree/v6.3.5"
+                "source": "https://github.com/simplesamlphp/saml2/tree/v6.3.6"
             },
-            "time": "2026-11-24T22:18:02+00:00",
-            "published-time": "2026-11-24T22:33:31+00:00"
+            "time": "2026-12-14T20:50:00+00:00",
+            "published-time": "2026-12-14T22:28:39+00:00"
         },
         {
             "name": "simplesamlphp/saml2-legacy",
-            "version": "v4.20.11",
+            "version": "v4.21.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/simplesamlphp/saml2-legacy.git",
-                "reference": "fdf7629450ebab0b9031ae34d5ee39774215645b"
+                "reference": "2901a99ce01b1e5db71c9ffe7d3a2499f856005f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/simplesamlphp/saml2-legacy/zipball/fdf7629450ebab0b9031ae34d5ee39774215645b",
-                "reference": "fdf7629450ebab0b9031ae34d5ee39774215645b",
+                "url": "https://api.github.com/repos/simplesamlphp/saml2-legacy/zipball/2901a99ce01b1e5db71c9ffe7d3a2499f856005f",
+                "reference": "2901a99ce01b1e5db71c9ffe7d3a2499f856005f",
                 "shasum": ""
             },
             "require": {
@@ -2036,10 +2039,10 @@
                 "ext-openssl": "*",
                 "ext-zlib": "*",
                 "php": "^8.3",
-                "psr/log": "^2.0 || ^3.0",
-                "robrichards/xmlseclibs": "^3.1.5",
-                "simplesamlphp/xml-common": "^2.7",
-                "webmozart/assert": "^2.0"
+                "psr/log": "^3.0",
+                "robrichards/xmlseclibs": " ^5.0",
+                "simplesamlphp/xml-common": "^2.8",
+                "webmozart/assert": "^2.6"
             },
             "require-dev": {
                 "mockery/mockery": "~1.6",
@@ -2048,7 +2051,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "v4.20.x-dev"
+                    "dev-master": "v4.21.x-dev"
                 }
             },
             "autoload": {
@@ -2068,23 +2071,23 @@
             ],
             "description": "SAML2 PHP library from SimpleSAMLphp",
             "support": {
-                "source": "https://github.com/simplesamlphp/saml2-legacy/tree/v4.20.11"
+                "source": "https://github.com/simplesamlphp/saml2-legacy/tree/v4.21.4"
             },
-            "time": "2026-12-05T22:05:08+00:00",
-            "published-time": "2026-12-05T22:08:51+00:00"
+            "time": "2026-12-11T23:41:44+00:00",
+            "published-time": "2026-12-11T23:42:53+00:00"
         },
         {
             "name": "simplesamlphp/simplesamlphp",
-            "version": "v2.5.5",
+            "version": "v2.5.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/simplesamlphp/simplesamlphp.git",
-                "reference": "ec69a7895a6ee4176b0c2d074f54af7f88c690cd"
+                "reference": "fb4e0f9d5c7f303c4a9e24cd2af04c9545b50459"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/simplesamlphp/simplesamlphp/zipball/ec69a7895a6ee4176b0c2d074f54af7f88c690cd",
-                "reference": "ec69a7895a6ee4176b0c2d074f54af7f88c690cd",
+                "url": "https://api.github.com/repos/simplesamlphp/simplesamlphp/zipball/fb4e0f9d5c7f303c4a9e24cd2af04c9545b50459",
+                "reference": "fb4e0f9d5c7f303c4a9e24cd2af04c9545b50459",
                 "shasum": ""
             },
             "require": {
@@ -2110,13 +2113,13 @@
                 "phpmailer/phpmailer": "~7.0",
                 "psr/event-dispatcher": "~1.0",
                 "psr/log": "~3.0",
-                "robrichards/xmlseclibs": "^3.1.5",
+                "robrichards/xmlseclibs": "^5.0",
                 "simplesamlphp/assert": "~2.0",
                 "simplesamlphp/composer-module-installer": "~1.7",
-                "simplesamlphp/saml2": "~6.1",
-                "simplesamlphp/saml2-legacy": "~4.20",
+                "simplesamlphp/saml2": "~6.3",
+                "simplesamlphp/saml2-legacy": "~4.21",
                 "simplesamlphp/simplesamlphp-assets-base": "~2.5.0",
-                "simplesamlphp/xml-common": "~2.7",
+                "simplesamlphp/xml-common": "~2.8",
                 "simplesamlphp/xml-security": "~2.3",
                 "symfony/cache": "~7.4",
                 "symfony/config": "~7.4",
@@ -2217,8 +2220,8 @@
                 "issues": "https://github.com/simplesamlphp/simplesamlphp/issues",
                 "source": "https://github.com/simplesamlphp/simplesamlphp"
             },
-            "time": "2026-11-25T21:38:16+00:00",
-            "published-time": "2026-11-25T21:41:53+00:00"
+            "time": "2026-12-14T23:21:04+00:00",
+            "published-time": "2026-12-14T23:24:04+00:00"
         },
         {
             "name": "simplesamlphp/simplesamlphp-assets-base",
@@ -7472,5 +7475,8 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
+    "platform-overrides": {
+        "php": "8.4.1"
+    },
     "plugin-api-version": "2.11.0"
 }
