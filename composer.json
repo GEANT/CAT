@@ -9,7 +9,7 @@
     "require": {
         "geoip2/geoip2": "^2.9",
         "phpmailer/phpmailer": "^7.0",
-        "simplesamlphp/simplesamlphp": "^2.5.5",
+        "simplesamlphp/simplesamlphp": "^2.5.6",
         "chillerlan/php-qrcode": "^4.3",
         "mikepultz/netdns2": "^2.0",
         "components/jquery": "^3.6",
@@ -20,18 +20,8 @@
             "simplesamlphp/composer-xmlprovider-installer": true,
             "simplesamlphp/composer-module-installer": true
         },
-        "policy": {
-            "advisories": {
-                "ignore-id": [
-                    "PKSA-jw3d-1qpm-mz68",
-                    "PKSA-s8y7-2chw-1rg9",
-                    "PKSA-z2rb-kv94-fmmm",
-                    "PKSA-6tmd-gxtt-h199",
-                    "PKSA-qm13-mzrz-mrcy",
-                    "PKSA-b8d5-f8d4-sfzq",
-                    "PKSA-3ppy-xmkz-gb4w"
-                ]
-            }
+        "platform": {
+            "php": "8.4.1"
         }
     }
 }
