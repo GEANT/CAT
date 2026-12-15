@@ -19,6 +19,9 @@
         "allow-plugins": {
             "simplesamlphp/composer-xmlprovider-installer": true,
             "simplesamlphp/composer-module-installer": true
+        },
+        "platform": {
+            "php": "8.4.1"
         }
     }
 }
