@@ -260,17 +260,21 @@ $wizard->setMessages();
                     echo "<tr><td>$i</td><td><strong>"._("You")."</td></th>";
                     $i++;
                 }
-
+                // $fedAdmins is an array of strings
                 foreach ($fedAdmins as $admin) {
-                    if ($admin['user_id'] === $user->userName) {
+                    //if ($admin['user_id'] === $user->userName) {
+                    if ($admin === $user->userName) {
                         continue;
                     }
+                    /*
                     preg_match('/^([^:]+):.*!([^!]*)$/', $admin['user_id'], $m);
                     echo "<tr><td>$i</td><td>".$admin['common_name']."</td><td>".$admin['email']
                         ."</td><td>".$m[1]
                         ."</td><td>".$m[2]
                         ."</td><td>".sha1($admin['user_id'])."</td></tr>\n";
                     $i++;
+                    
+                     */
                 }
 
 ?>
