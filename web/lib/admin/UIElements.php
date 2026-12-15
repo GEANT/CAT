@@ -516,7 +516,7 @@ class UIElements extends \core\common\Entity {
      * @param bool   $omittabletags the output usually has tr/td table tags, this option suppresses them
      * @return string
      */
-    public function boxFlexible(int $level, string $text = NULL, string $caption = NULL, bool $omittabletags = FALSE) {
+    public function boxFlexible(int $level, ?string $text = NULL, ?string $caption = NULL, bool $omittabletags = FALSE) {
         \core\common\Entity::intoThePotatoes();
         $uiMessages = [
             \core\common\Entity::L_OK => ['img' => 'Tabler/square-rounded-check-filled-green.svg', 'text' => _("OK")],
@@ -563,7 +563,7 @@ class UIElements extends \core\common\Entity {
      * @param bool   $omittabletags the output usually has tr/td table tags, this option suppresses them
      * @return string HTML: the box
      */
-    public function boxOkay(string $text = NULL, string $caption = NULL, bool $omittabletags = FALSE) {
+    public function boxOkay(?string $text = NULL, ?string $caption = NULL, bool $omittabletags = FALSE) {
         return $this->boxFlexible(\core\common\Entity::L_OK, $text, $caption, $omittabletags);
     }
 
@@ -575,7 +575,7 @@ class UIElements extends \core\common\Entity {
      * @param bool   $omittabletags the output usually has tr/td table tags, this option suppresses them
      * @return string HTML: the box
      */
-    public function boxRemark(string $text = NULL, string $caption = NULL, bool $omittabletags = FALSE) {
+    public function boxRemark(?string $text = NULL, ?string $caption = NULL, bool $omittabletags = FALSE) {
         return $this->boxFlexible(\core\common\Entity::L_REMARK, $text, $caption, $omittabletags);
     }
 
@@ -587,7 +587,7 @@ class UIElements extends \core\common\Entity {
      * @param bool   $omittabletags the output usually has tr/td table tags, this option suppresses them
      * @return string HTML: the box
      */
-    public function boxWarning(string $text = NULL, string $caption = NULL, bool $omittabletags = FALSE) {
+    public function boxWarning(?string $text = NULL, ?string $caption = NULL, bool $omittabletags = FALSE) {
         return $this->boxFlexible(\core\common\Entity::L_WARN, $text, $caption, $omittabletags);
     }
 
@@ -599,7 +599,7 @@ class UIElements extends \core\common\Entity {
      * @param bool   $omittabletags the output usually has tr/td table tags, this option suppresses them
      * @return string HTML: the box
      */
-    public function boxError(string $text = NULL, string $caption = NULL, bool $omittabletags = FALSE) {
+    public function boxError(?string $text = NULL, ?string $caption = NULL, bool $omittabletags = FALSE) {
         return $this->boxFlexible(\core\common\Entity::L_ERROR, $text, $caption, $omittabletags);
     }
 
@@ -611,7 +611,7 @@ class UIElements extends \core\common\Entity {
      * @param bool   $omittabletags the output usually has tr/td table tags, this option suppresses them
      * @return string HTML: the box 
      */
-    public function boxCertOK(string $text = NULL, string $caption = NULL, bool $omittabletags = FALSE) {
+    public function boxCertOK(?string $text = NULL, ?string $caption = NULL, bool $omittabletags = FALSE) {
         return $this->boxFlexible(\core\common\Entity::L_CERT_OK, $text, $caption, $omittabletags);
     }
     
@@ -623,7 +623,7 @@ class UIElements extends \core\common\Entity {
      * @param bool   $omittabletags the output usually has tr/td table tags, this option suppresses them
      * @return string HTML: the box
      */
-    public function boxCertWarning(string $text = NULL, string $caption = NULL, bool $omittabletags = FALSE) {
+    public function boxCertWarning(?string $text = NULL, ?string $caption = NULL, bool $omittabletags = FALSE) {
         return $this->boxFlexible(\core\common\Entity::L_CERT_WARN, $text, $caption, $omittabletags);
     }
     /**
@@ -634,7 +634,7 @@ class UIElements extends \core\common\Entity {
      * @param bool   $omittabletags the output usually has tr/td table tags, this option suppresses them
      * @return string HTML: the box
      */
-    public function boxCertError(string $text = NULL, string $caption = NULL, bool $omittabletags = FALSE) {
+    public function boxCertError(?string $text = NULL, ?string $caption = NULL, bool $omittabletags = FALSE) {
         return $this->boxFlexible(\core\common\Entity::L_CERT_ERROR, $text, $caption, $omittabletags);
     }    
     

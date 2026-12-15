@@ -76,7 +76,7 @@ class OptionDisplay extends \core\common\Entity
      * @param array  $options the options of interest
      * @param string $level   the level on which these options were defined by the user (not applicable for XHR UI, then it is NULL)
      */
-    public function __construct(array $options, string $level = NULL, $wizardStyle = false)
+    public function __construct(array $options, ?string $level = NULL, $wizardStyle = false)
     {
         $this->listOfOptions = $options;
         $this->level = $level;
@@ -527,7 +527,7 @@ class OptionDisplay extends \core\common\Entity
      * @return string HTML code <tr>
      * @throws Exception
      */
-    public function optiontext(array $list, string $prefillValue = NULL, string $prefillLang = NULL)
+    public function optiontext(array $list, ?string $prefillValue = NULL, ?string $prefillLang = NULL)
     {
         $rowid = mt_rand();
 

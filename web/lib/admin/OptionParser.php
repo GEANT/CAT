@@ -286,7 +286,7 @@ class OptionParser extends \core\common\Entity {
      * @return array list of attributes which were previously stored but are to be deleted now
      * @throws Exception
      */
-    private function sendOptionsToDatabase($object, array $options, array $pendingattributes, string $device = NULL, int $eaptype = NULL) {
+    private function sendOptionsToDatabase($object, array $options, array $pendingattributes, ?string $device = NULL, ?int $eaptype = NULL) {
         $retval = [];
         foreach ($options as $iterateOption) {
             foreach ($iterateOption as $name => $optionPayload) {
@@ -533,7 +533,7 @@ class OptionParser extends \core\common\Entity {
      * @return string text to be displayed in UI with the summary of attributes added
      * @throws Exception
      */
-    public function processSubmittedFields($object, array $postArray, array $filesArray, int $eaptype = NULL, string $device = NULL) {
+    public function processSubmittedFields($object, array $postArray, array $filesArray, ?int $eaptype = NULL, ?string $device = NULL) {
         $good = [];
         // Step 1: collate option names, option values and uploaded files (by 
         // filename reference) into one array for later handling
