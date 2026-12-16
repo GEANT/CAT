@@ -30,10 +30,11 @@
 require_once dirname(dirname(dirname(__FILE__)))."/config/_config.php";
 
 $auth = new \web\lib\admin\Authentication();
+$auth->rejectNonAuthenticated();
 $deco = new \web\lib\admin\PageDecoration();
 $validator = new \web\lib\common\InputValidation();
 $uiElements = new web\lib\admin\UIElements();
-
+\core\Security::verifySessionToken();
 $auth->authenticate();
 
 $optionlist = \core\Options::instance();
@@ -102,6 +103,7 @@ if (isset($_POST['submitbutton'])) {
                                             </div>
                                             <button type="submit" name="submitbutton" value="<?php echo \web\lib\common\FormElements::BUTTON_TERMSOFUSE_ACCEPTED ?>"><?php echo _("Continue"); ?></button>
                                             <button class='delete' type='submit' name='command' value='<?php echo \web\lib\common\FormElements::BUTTON_CLOSE ?>'><?php echo _("Abort"); ?></button>
+                                            <?php \core\Security::secureForm(); ?>
                                         </form>
                                     </div>
                                 </div>
@@ -388,6 +390,7 @@ $deco->defaultPagePrelude(sprintf(_("%s: Enrollment Wizard (Step 3)"), \config\M
         $discardLabel = _("Return");
     }
     echo " <button type='button' class='delete' id='abortbutton' value='abort'>$discardLabel</button></p>";
+    \core\Security::secureForm();
     echo "</form>";
     echo $deco->footer();
     \core\Nonce::printJSheader();

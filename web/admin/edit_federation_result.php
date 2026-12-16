@@ -28,11 +28,12 @@
 require_once dirname(dirname(dirname(__FILE__))) . "/config/_config.php";
 
 $auth = new \web\lib\admin\Authentication();
+$auth->rejectNonAuthenticated();
 $deco = new \web\lib\admin\PageDecoration();
 $validator = new \web\lib\common\InputValidation();
 $optionParser = new \web\lib\admin\OptionParser();
 $uiElements = new \web\lib\admin\UIElements();
-
+\core\Security::verifySessionToken();
 $auth->authenticate();
 
 /// first productname (eduroam CAT), then nomenclature for 'federation'
@@ -58,6 +59,8 @@ if ($submitGiven == web\lib\common\FormElements::BUTTON_SAVE) { // here we go
 
     $my_fed = $validator->existingFederation($_GET['fed_id'], $_SESSION['user']);
 
-    echo "<br/><form method='post' action='overview_federation.php' accept-charset='UTF-8'><button type='submit'>" . _("Continue to dashboard") . "</button></form>";
+    echo "<br/><form method='post' action='overview_federation.php' accept-charset='UTF-8'><button type='submit'>" . _("Continue to dashboard") . "</button>";
+    \core\Security::secureForm();
+    echo "</form>";
 }
 echo $deco->footer();

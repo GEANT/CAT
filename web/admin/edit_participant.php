@@ -121,7 +121,7 @@ echo $mapCode->htmlHeadCode();
     <?php
     echo "<form enctype='multipart/form-data' action='edit_participant_result.php?inst_id=$my_inst->identifier" . ($wizardStyle ? "&wizard=true" : "") . "' method='post' accept-charset='UTF-8'>
               <input type='hidden' name='MAX_FILE_SIZE' value='" . \config\Master::MAX_UPLOAD_SIZE . "'>";
-
+    \core\Security::secureForm();
     if ($wizardStyle) {
         echo "<p>" .
         sprintf(_("Hello, newcomer. The %s is new to us. This wizard will ask you several questions about it, so that we can generate beautiful profiles for you in the end. All of the information below is optional, but it is important to fill out as many fields as possible for the benefit of your end users."), $uiElements->nomenclatureParticipant) . "</p>";
@@ -168,10 +168,12 @@ echo $mapCode->htmlHeadCode();
         $discardLabel = _("Discard changes");
     }
     if ($wizardStyle) {
-        echo "<p>" . sprintf(_("When you are sure that everything is correct, please click on %sContinue ...%s"), "<button type='submit' name='submitbutton' value='" . web\lib\common\FormElements::BUTTON_CONTINUE . "'>", "</button>") . "</p></form>";
+        echo "<p>" . sprintf(_("When you are sure that everything is correct, please click on %sContinue ...%s"), "<button type='submit' name='submitbutton' value='" . web\lib\common\FormElements::BUTTON_CONTINUE . "'>", "</button>") . "</p>";
     } else {
         echo "<div><button type='submit' id='submitbutton' name='submitbutton' value='" . web\lib\common\FormElements::BUTTON_SAVE . "'>" . _("Save data") . "</button>"
-                . "<button type='button' class='delete discard_button' value='abort'>".$discardLabel."</button></div></form>";
+                . "<button type='button' class='delete discard_button' value='abort'>".$discardLabel."</button></div>";
     }
+    \core\Security::secureForm();
+    echo "</form>";
     echo $deco->footer();
     

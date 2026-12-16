@@ -94,6 +94,7 @@ $fedId = $_REQUEST['fed_id'];
                 <form action='inc/showCert.inc.php' onsubmit='popupRedirectWindow(this); return false;' accept-charset='UTF-8' method="POST">
                     <input type="hidden" name="certdata" value="<?php echo $oneCert['CERT'];?>"/>
                 <button type="submit"><?php echo _("Display");?></button>
+                <?php \core\Security::secureForm(); ?>
                 </form>
             <td>
                 <?php
@@ -107,6 +108,7 @@ $fedId = $_REQUEST['fed_id'];
             <form action="action_req_certificate.php" method="POST">
                 <input type="hidden" name='fed_id' value='<?php echo $fedId; ?>'/>
                 <button type="submit" name="newreq" id="newreq" value="<?php echo \web\lib\common\FormElements::BUTTON_CONTINUE ?>"><?php echo _("Request new Certificate"); ?></button>
+                <?php \core\Security::secureForm(); ?>
             </form>
             <?php
         } else {

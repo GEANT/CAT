@@ -21,6 +21,8 @@
 
 require_once dirname(dirname(dirname(dirname(__FILE__)))) . "/config/_config.php";
 
+$auth = new \web\lib\admin\Authentication();
+$auth->rejectNonAuthenticated();
 \core\CAT::sessionStart();
 $validator = new \web\lib\common\InputValidation();
 

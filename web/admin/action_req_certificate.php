@@ -28,7 +28,6 @@
 ?>
 <?php
 require_once dirname(dirname(dirname(__FILE__))) . "/config/_config.php";
-$auth = new \web\lib\admin\Authentication();
 $deco = new \web\lib\admin\PageDecoration();
 $validator = new \web\lib\common\InputValidation();
 $uiElements = new web\lib\admin\UIElements();
@@ -36,9 +35,6 @@ $cat = new core\CAT();
 $fedId = filter_input(INPUT_POST, 'fed_id');
 /* Are we operating against the eduPKI Test CA? For the prod CA, set to false */
 $is_testing = true;
-
-
-$auth->authenticate();
 
 /// product name (eduroam CAT), then term used for "federation", then actual name of federation.
 $deco->defaultPagePrelude(sprintf(_("%s: RADIUS/TLS certificate management for %s"), \config\Master::APPEARANCE['productname'], $uiElements->nomenclatureFed));
@@ -468,12 +464,14 @@ foreach ($allIdPs as $id => $name) {
     <button type="submit" name="requestcert" id="requestcert" value="<?php echo \web\lib\common\FormElements::BUTTON_SAVE ?>"></td><?php echo _("Send request"); ?></button>
     <?php
         }
+        \core\Security::secureForm();
         ?>
 </form>
     <div style="margin-left:50em">
 <form action="overview_certificates.php" method="POST">
     <input type="hidden" name='fed_id' value='<?php echo $fedId; ?>'/>
     <button type="submit" name="abort" id="abort" value="<?php echo \web\lib\common\FormElements::BUTTON_CLOSE ?>"><?php echo _("Back to Overview Page"); ?></button>
+    <?php \core\Security::secureForm(); ?>
 </form>
     </div>
 <?php

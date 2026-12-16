@@ -23,6 +23,7 @@
 require_once dirname(dirname(dirname(dirname(__FILE__)))) . "/config/_config.php";
 
 $auth = new \web\lib\admin\Authentication();
+$auth->rejectNonAuthenticated();
 $auth->authenticate();
 
 $languageInstance = new \core\common\Language();
@@ -145,7 +146,9 @@ if (isset($_POST['submitbutton'])) {
             echo "</td></tr></table>";
             echo "<p>" . _("If this mapping is not correct any more, you can remove the link:") . " ";
             echo "<form name='form-unlink-inst' action='inc/manageDBLink.inc.php?inst_id=$my_inst->identifier' method='post' accept-charset='UTF-8'>";
-            echo "<button type='submit' class='delete' name='submitbutton' id='apply_sync' value='" . web\lib\common\FormElements::BUTTON_DELETE . "'>" . _("Unlink") . "</button></form>";
+            echo "<button type='submit' class='delete' name='submitbutton' id='apply_sync' value='" . web\lib\common\FormElements::BUTTON_DELETE . "'>" . _("Unlink") . "</button>";
+            \core\Security::secureForm();
+            echo "</form>";
             break;
         case \core\IdP::EXTERNAL_DB_SYNCSTATE_NOT_SYNCED:
             $temparray = [];
@@ -194,7 +197,9 @@ if (isset($_POST['submitbutton'])) {
             if (empty($buffer) && empty($candidates)) {
                 echo "<tr><td style='color:#ff0000' colspan='2'>" . sprintf(_('There is no single unmapped %s in the external database for this %s!'), $uiElements->nomenclatureParticipant, $uiElements->nomenclatureFed) . "</td></tr>";
             }
-            echo "</table><button type='submit' name='submitbutton' id='apply_sync' value='" . web\lib\common\FormElements::BUTTON_SAVE . "' disabled >" . _("Create Link") . "</button></form>";
+            echo "</table><button type='submit' name='submitbutton' id='apply_sync' value='" . web\lib\common\FormElements::BUTTON_SAVE . "' disabled >" . _("Create Link") . "</button>";
+            \core\Security::secureForm();
+            echo "</form>";
             break;
         default:
     }
@@ -203,5 +208,6 @@ if (isset($_POST['submitbutton'])) {
 <hr/>
 <form action='inc/manageDBLink.inc.php?inst_id=<?php echo $my_inst->identifier; ?>' method='post' accept-charset='UTF-8'>
     <input type='hidden' name='message_text' value=''>
-    <button type='submit' name='submitbutton' class='removeMsgbox' value='<?php echo web\lib\common\FormElements::BUTTON_CLOSE; ?>'><?php echo _("Close"); ?></button>    
+    <button type='submit' name='submitbutton' class='removeMsgbox' value='<?php echo web\lib\common\FormElements::BUTTON_CLOSE; ?>'><?php echo _("Close"); ?></button>
+    <?php \core\Security::secureForm(); ?>
 </form>

@@ -619,10 +619,14 @@ class CAT extends \core\common\Entity
      */
     public static function sessionStart()
     {
+
+
+
         $loggerInstance = new \core\common\Logging();
         if (php_sapi_name() === 'cli') {
             return;
         }
+
         if (session_status() != PHP_SESSION_ACTIVE) {
             $loggerInstance->debug(4, "Session start\n");
             session_name("CAT");
@@ -633,8 +637,11 @@ class CAT extends \core\common\Entity
                 'secure' => (isset($_SERVER['HTTPS']) ? TRUE : FALSE),
                 'httponly' => true,
                 'samesite' => 'strict'
-        ]);               
+            ]);               
             session_start();
+            if (empty($_SESSION['csrf_token'])) {
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+            }
         }
     }
 

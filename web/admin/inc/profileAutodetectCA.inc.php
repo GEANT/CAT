@@ -65,4 +65,5 @@ $mgmt = new \core\UserManagement();
             </td>
         </tr>
 </table>
+<?php \core\Security::secureForm(); ?>
 </form>

@@ -21,39 +21,49 @@
  */
 
 /**
- * This file contains the AbstractProfile class. It contains common methods for
- * both RADIUS/EAP profiles and SilverBullet profiles
- *
- * @author Stefan Winter <stefan.winter@restena.lu>
+ * This file contains the Nonce class.
+ * 
+ * It contains methods for preventing CSRF attacks
+ * 
+ * Methods printJSsrc and printCSSsrc additionally provide a mechanism for 
+ * allowing multuple calls to the same server-side file by making sure that only
+ * one call will be present in the resulting HTTP file
+ * 
  * @author Tomasz Wolniewicz <twoln@umk.pl>
  *
  * @package Developer
  *
  */
 namespace core;
+use Exception;
 
 /**
  * Random value generated to purpose of CSRF prevention
+ * plus static methods making use of this
+ * 
+ * methods 
  */
 
 final class Nonce {
     private static ?string $nonce = null;
     private static array $jsAlreadyLoaded = [];
     private static array $cssAlreadyLoaded = [];
-    
+
+    /**
+     * Generates and returns the nonce value
+     * If nonce is already set just use the value
+     * 
+     * @return string
+     */
     public static function nonce(): string {
         return self::$nonce ??= rtrim(strtr(base64_encode(random_bytes(16)), '+/', '-_'), '=');
     }
     
     public static function printJSheader() {
-        $n =  self::$nonce ??= rtrim(strtr(base64_encode(random_bytes(16)), '+/', '-_'), '=');
         echo "<script nonce='".self::nonce()."'>";
     }
     
     public static function printJSsrc($src, $returnAsString = false, $addVersion = true) {
-        $n =  self::$nonce ??= rtrim(strtr(base64_encode(random_bytes(16)), '+/', '-_'), '=');
-        
-        
         if ($addVersion) {
             $pathInfo = pathinfo($src);
             $version = CAT::catVersion();
@@ -61,11 +71,10 @@ final class Nonce {
             $src = $pathInfo['dirname'].'/'.$pathInfo['filename'].$verSuffix.'.'.$pathInfo['extension'];
         }
         if (isset(self::$jsAlreadyLoaded[$src])) {
-            common\Logging::debug_s(3, $src, "CSS already loaded: ", "\n");
+            common\Logging::debug_s(5, $src, "CSS already loaded: ", "\n");
             return '';
         }
         self::$jsAlreadyLoaded[$src] = true;     
-        common\Logging::debug_s(3, $src, "GOT script: ", "\n");
         $retval = "<script nonce='".self::nonce()."' src='".$src."'></script>";
         if ($returnAsString) {
             return $retval;
@@ -144,13 +153,12 @@ final class Nonce {
                 $retval .= self::printJqueryPackageLinks('ui');
                 break;
         }
-        
-        common\Logging::debug_s(3, $retval, "JQUERY11:\n", "\n");
         if ($returnAsString) {
             return $retval;
         } else {
             echo $retval;
         }
     }
+    
 }
 

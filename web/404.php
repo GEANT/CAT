@@ -32,7 +32,7 @@ $langObject->setTextDomain("web_user");
 
 $deco = new \web\lib\admin\PageDecoration();
 
-echo $deco->defaultPagePrelude(\config\Master::APPEARANCE['productname_long'], FALSE);
+$deco->defaultPagePrelude(\config\Master::APPEARANCE['productname_long'], FALSE);
 ?>
 </head>
 <body style='background: #fff url(resources/images/bg_grey_tile.png) repeat-x;'>

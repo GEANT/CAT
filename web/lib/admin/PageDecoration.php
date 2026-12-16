@@ -104,7 +104,7 @@ class PageDecoration extends \core\common\Entity {
         $retval = "<div class='header'>
             <div id='header_toprow'>
                 <div id='header_captions' style='display:inline-block; float:$this->start; min-width:400px;'>
-                    <h1>$cap1</h1>
+                    <h1>$cap1</h1>       
                 </div><!--header_captions-->
                 <div id='langselection' style='padding-top:20px; padding-".$this->start.":10px;'>
                     <form action='$place' method='GET' accept-charset='UTF-8'>" . _("View this page in") . "&nbsp;
@@ -223,6 +223,7 @@ class PageDecoration extends \core\common\Entity {
         }
         $retval .= $this->sidebar($advancedControls);
         $retval .= "</div><!--secondrow--><div id='thirdrow'>";
+        $retval .= $_SESSION['csrf_token']."<p>" ;
         \core\common\Entity::outOfThePotatoes();
         return $retval;
     }
@@ -234,6 +235,7 @@ class PageDecoration extends \core\common\Entity {
      */
     public function defaultPagePrelude($pagetitle, $authRequired = TRUE) {
         if ($authRequired === TRUE) {
+            \core\Security::verifySessionToken();
             $auth = new \web\lib\admin\Authentication();
             $auth->authenticate();
         }
@@ -250,7 +252,7 @@ class PageDecoration extends \core\common\Entity {
           <html xmlns='http://www.w3.org/1999/xhtml' lang='$ourlocale'".($this->langObject->rtl ? "dir='rtl'" : "").">
           <head lang='$ourlocale'>
           <meta http-equiv='Content-Type' content='text/html; charset=UTF-8'>";
-        $cssUrl = \core\CAT::getRootUrlPath() . "/resources/css/cat.css.php";
+        $cssUrl = \core\CAT::getRootUrlPath() . "/resources/css/cat.css.php?rtl=".$this->langObject->rtl;
         $retval .= "<link rel='stylesheet' type='text/css' href='$cssUrl' />";
         $retval .= \core\Nonce::printJqueryLinks('base', true);
         $retval .= \core\Nonce::printJSsrc(\core\CAT::getRootUrlPath()."/admin/js/admin.js", true);

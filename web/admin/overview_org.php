@@ -62,6 +62,7 @@ function displaySilverbulletPropertyWidget(&$theProfile, $readonly, &$uiElements
             ?>
             <form action='edit_silverbullet.php?inst_id=<?php echo $theProfile->institution; ?>&amp;profile_id=<?php echo $theProfile->identifier; ?>' method='POST'>
                 <button <?php echo ( is_array($completeness) ? "disabled" : "" ); ?> type='submit' name='sb_action' value='sb_edit'><?php echo _("Manage User Base"); ?></button>
+            <?php \core\Security::secureForm(); ?>
             </form>
             <?php
         }
@@ -220,6 +221,7 @@ function displayRadiusPropertyWidget(&$theProfile, $readonly, &$uiElements, $edi
                     <button type='submit' name='profile_action' style='vertical-align: middle; height: 25px' value='check' <?php echo ($hasRealm ? "" : "disabled='disabled'"); ?> title='<?php echo _("The realm can only be checked if you configure the realm!"); ?>'>
                         <?php echo ($hasRealm ? $testStateIcon : '').'&nbsp;&nbsp;'._("Check realm reachability"); ?>
                     </button>
+                <?php \core\Security::secureForm(); ?>
                 </form>
                 <?php
             }
@@ -228,6 +230,7 @@ function displayRadiusPropertyWidget(&$theProfile, $readonly, &$uiElements, $edi
                 <button type='submit' name='profile_action' style='vertical-align: middle; height: 25px' value='check' <?php echo ($has_eaptypes ? "" : "disabled='disabled'"); ?> title='<?php echo _("You have not fully configured any supported EAP types!"); ?>'>
                     <?php echo _("Installer Fine-Tuning and Download"); ?>
                 </button>
+                <?php \core\Security::secureForm(); ?>
             </form>
             <?php if ($openRoamingReady !== \core\AbstractProfile::OVERALL_OPENROAMING_LEVEL_NO) { ?>
             <button type='submit' name='or_test' style='vertical-align: middle; height: 25px'><?php echo $orStateIcon.'&nbsp;&nbsp;'._("Verify OpenRoaming settings") ?></button>
@@ -246,6 +249,7 @@ function displayRadiusPropertyWidget(&$theProfile, $readonly, &$uiElements, $edi
                     <form action='edit_profile.php?inst_id=<?php echo $theProfile->institution; ?>&amp;profile_id=<?php echo $theProfile->identifier; ?>' method='post' accept-charset='UTF-8'>
                         <hr/>
                         <button type='submit' name='profile_action' value='edit'><?php echo $editLabel; ?></button>
+                        <?php \core\Security::secureForm(); ?>
                     </form>
                     <?php if ($editMode == 'fullaccess') { ?>
                     <form action='edit_profile_result.php?inst_id=<?php echo $theProfile->institution; ?>&amp;profile_id=<?php echo $theProfile->identifier; ?>' method='post' accept-charset='UTF-8'>
@@ -253,11 +257,13 @@ function displayRadiusPropertyWidget(&$theProfile, $readonly, &$uiElements, $edi
                         <button class='delete needs_confirm' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_DELETE; ?>'>
                             <?php echo _("Delete") ?>
                         </button>
+                        <?php \core\Security::secureForm(); ?>
                     </form>
                     <form action='duplicate_profile.php?inst_id=<?php echo $theProfile->institution; ?>&amp;profile_id=<?php echo $theProfile->identifier; ?>' method='post' accept-charset='UTF-8'>
                         <button type='submit' name='profile_duplicate'>
                             <?php echo _("Duplicate this profile"); ?>
                         </button>
+                        <?php \core\Security::secureForm(); ?>
                     </form>
                     <?php } ?>
                 </div>
@@ -426,6 +432,7 @@ foreach ($or as $optIndex) {
         <h2 style='display: flex;'><?php echo sprintf(_("%s general settings"), $uiElements->nomenclatureParticipant); ?>&nbsp;
             <form action='edit_participant.php?inst_id=<?php echo $my_inst->identifier; ?>' method='post' accept-charset='UTF-8'>
                 <button type='submit' name='submitbutton' value='<?php echo \web\lib\common\FormElements::BUTTON_EDIT; ?>'><?php echo $editLabel; ?></button>
+                <?php \core\Security::secureForm(); ?>
             </form>
         </h2>
         <?php
@@ -476,6 +483,7 @@ foreach ($or as $optIndex) {
                                 <?php echo sprintf(_("Add %s profile ..."), \core\ProfileSilverbullet::PRODUCTNAME); ?>
                             </button>
                         </div>
+                        <?php \core\Security::secureForm(); ?>
                     </form>&nbsp;
                     <?php
                 }
@@ -491,6 +499,7 @@ foreach ($or as $optIndex) {
                                 <?php echo _("New RADIUS/EAP profile (manual setup) ..."); ?>
                             </button>
                         </div>
+                        <?php \core\Security::secureForm(); ?>
                     </form>&nbsp;
                     <form method='post' id='profile_autodetect_ca' action='inc/profileAutodetectCA.inc.php?inst_id=<?php echo $my_inst->identifier; ?>' accept-charset='UTF-8'>
                         <div>
@@ -498,6 +507,7 @@ foreach ($or as $optIndex) {
                                 <?php echo _("New RADIUS/EAP profile (autodetect server details) ..."); ?>
                             </button>
                         </div>
+                        <?php \core\Security::secureForm(); ?>
                     </form>
                     <?php
                 }
@@ -511,6 +521,7 @@ foreach ($or as $optIndex) {
                                 <?php echo _("Change the order of profiles"); ?>
                             </button>
                         </div>
+                        <?php \core\Security::secureForm(); ?>
                     </form>  <p>
         <?php }
         if (count($profiles_for_this_idp) == 0) { // no profiles yet.

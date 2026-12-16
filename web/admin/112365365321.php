@@ -25,6 +25,7 @@ $uiElements = new web\lib\admin\UIElements();
 
 $security = 0;
 if (!in_array("I do not care about security!", \config\Master::SUPERADMINS)) {
+    \core\Security::verifySessionToken();
     $auth = new \web\lib\admin\Authentication();
     $auth->authenticate();
     $security = 1;
@@ -160,7 +161,9 @@ $dbHandle = \core\DBConnection::handle("FRONTEND");
                 </tr>
             </table>
         </fieldset>
-    <?php } ?>
+    <?php } 
+    \core\Security::secureForm();   
+    ?>
 </form>
 <?php
 echo $deco->footer();

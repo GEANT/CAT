@@ -124,6 +124,7 @@ $profiles_for_this_idp = $my_inst->listProfiles();
     foreach ($D as $id=>$priority) {
         echo "<input type='hidden' class='profiles' id='profile-$id' name='profile-$id' value='$priority'>";
     }
+    \core\Security::secureForm();
   ?>
 </form>
 <?php echo $deco->footer();

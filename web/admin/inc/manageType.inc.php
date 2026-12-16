@@ -23,6 +23,7 @@
 require_once dirname(dirname(dirname(dirname(__FILE__)))) . "/config/_config.php";
 
 $auth = new \web\lib\admin\Authentication();
+$auth->rejectNonAuthenticated();
 $languageInstance = new \core\common\Language();
 $uiElements = new web\lib\admin\UIElements();
 
@@ -109,7 +110,9 @@ foreach ([\core\IdP::TYPE_IDPSP, \core\IdP::TYPE_IDP, \core\IdP::TYPE_SP] as $ty
 echo "<p>";
 printf(_("New type %s"), $radios);
 echo "<p>";
-echo "<button type='submit' name='submitbutton' id='submit' value='" . web\lib\common\FormElements::BUTTON_SAVE . "'>" . _("Save") . "</button></form>";
+echo "<button type='submit' name='submitbutton' id='submit' value='" . web\lib\common\FormElements::BUTTON_SAVE . "'>" . _("Save") . "</button>";
+\core\Security::secureForm();
+echo "</form>";
 
 if (isset($_GET['invitation'])) {
     echo "<div class='ca-summary' style='position:relative;'><table>";
@@ -171,4 +174,5 @@ if (isset($_GET['invitation'])) {
 <form action='inc/manageType.inc.php?inst_id=<?php echo $my_inst->identifier; ?>' method='post' accept-charset='UTF-8'>
     <input type='hidden' name='message_text' value='<?php echo $my_inst->identifier; ?>'>
     <button type='submit' name='submitbutton' class='removeMsgbox' value='<?php echo web\lib\common\FormElements::BUTTON_CLOSE; ?>'><?php echo _("Close"); ?></button>
+    <?php \core\Security::secureForm(); ?>
 </form>

@@ -22,12 +22,14 @@
  */
 require_once dirname(dirname(dirname(__FILE__))) . "/config/_config.php";
 
-$auth = new \web\lib\admin\Authentication();
-$auth->authenticate();
+
 $uiElements = new \web\lib\admin\UIElements();
 $validator = new web\lib\common\InputValidation();
 $deco = new \web\lib\admin\PageDecoration();
 $loggerInstance = new core\common\Logging();
+\core\Security::verifySessionToken();
+$auth = new \web\lib\admin\Authentication();
+$auth->authenticate();
 [$inst, $editMode] = $validator->existingIdPInt(filter_input(INPUT_GET, 'inst_id', FILTER_VALIDATE_INT), $_SESSION['user']);
 
 // this page may have been called for the first time, when the profile does not
@@ -238,6 +240,7 @@ if (isset($_POST['command'])) {
                         echo "<p>" . _("Do you want the system to send this mail anyway?") . "</p>";
                         echo $formtext;
                         echo "<button type='submit' class='delete'>" . _("DO NOT SEND") . "</button>";
+                        \core\Security::secureForm();
                         echo "</form>";
                         echo $formtext;
                         echo "<input type='hidden' name='command' value='" . \web\lib\common\FormElements::BUTTON_SENDINVITATIONMAILBYCAT . "'</>";
@@ -245,6 +248,7 @@ if (isset($_POST['command'])) {
                         echo "<input type='hidden' name='token' value='" . $invitationObject->invitationTokenString . "'</>";
                         echo "<input type='hidden' name='insecureconfirm' value='CONFIRM'/>";
                         echo "<button type='submit'>" . _("Send anyway.") . "</button>";
+                        \core\Security::secureForm();
                         echo "</form>";
                         echo $deco->footer();
                         exit;
@@ -476,6 +480,7 @@ if ($editMode == 'readonly') {
                                 . "onclick='return confirm(\"" . sprintf(_("The device in question will stop functioning with %s. The revocation cannot be undone. Are you sure you want to do this?"), \config\ConfAssistant::CONSORTIUM['display_name']) . "\")'>"
                                 . _("Revoke")
                                 . "</button>"
+                                . \core\Security::secureForm(true)
                                 . "</form>";
                     } else {
                         $bufferText .= $buttonText;
@@ -529,15 +534,17 @@ if ($editMode == 'readonly') {
                                     $formtext
                                     <input type='hidden' value='" . $invitationObject->invitationTokenString . "' name='token'><br/>
                                     <input type='text' name='smsnumber' />
-				<button type='submit' name='command' value='" . \web\lib\common\FormElements::BUTTON_SENDINVITATIONSMS . "'>" . _("Send in SMS...") . "</button>
-                                    </form>
+				<button type='submit' name='command' value='" . \web\lib\common\FormElements::BUTTON_SENDINVITATIONSMS . "'>" . _("Send in SMS...") . "</button>"
+                                    . \core\Security::secureForm(true)
+                                    ."</form>
 				</td></tr>
                                     <tr><td style='vertical-align:bottom;'>" . _("Manual:") . "</td><td>
 				<button type='button' class='clipboardButton admin_only' onclick='clipboardCopy(" . $invitationObject->identifier . ");'>" . _("Copy to Clipboard") . "</button>
                                     <form style='display:inline-block;' method='post' action='inc/displayQRcode.inc.php' onsubmit='popupQRWindow(this); return false;' accept-charset='UTF-8'>
                                     <input type='hidden' value='" . $invitationObject->invitationTokenString . "' name='token'><br/>
-                                      <button type='submit'>" . _("Display QR code") . "</button>
-                                  </form>
+                                      <button type='submit'>" . _("Display QR code") . "</button>"
+                                    . \core\Security::secureForm(true)
+                                  . "</form>
                                         </td></tr>
                                         
                                 </table>
@@ -546,7 +553,8 @@ if ($editMode == 'readonly') {
                             $tokenHtmlBuffer .= "<td>"
                                     . $formtext
                                     . "<input type='hidden' name='invitationtoken' value='" . $invitationObject->invitationTokenString . "'/>"
-                                    . "<button type='submit' name='command' value='" . \web\lib\common\FormElements::BUTTON_REVOKEINVITATION . "' class='delete'>" . _("Revoke") . "</button></form>"
+                                    . "<button type='submit' name='command' value='" . \web\lib\common\FormElements::BUTTON_REVOKEINVITATION . "' class='delete'>" . _("Revoke") . "</button>"
+                                    . \core\Security::secureForm(true)."</form>"
                                     . "</td></tr>";
                             break;
                         case core\SilverbulletInvitation::SB_TOKENSTATUS_EXPIRED:
@@ -565,8 +573,9 @@ if ($editMode == 'readonly') {
                         <span><input type='text' maxlength='19' class='sb-date-picker' name='userexpiry' value='" . $profile->getUserExpiryDate($oneUserId) . "'>&nbsp;(UTC)</span>
                     </div>
                     <input type='hidden' name='userid' value='$oneUserId'/>
-                    <button type='submit' class='admin_only' name='command' value='" . \web\lib\common\FormElements::BUTTON_CHANGEUSEREXPIRY . "'>" . _("Update") . "</button>
-                    </form>
+                    <button type='submit' class='admin_only' name='command' value='" . \web\lib\common\FormElements::BUTTON_CHANGEUSEREXPIRY . "'>" . _("Update") . "</button>"
+                    . \core\Security::secureForm(true)
+                    . "</form>
                 </td>
                 <td>
                     <div class='sb-user-buttons'>";
@@ -582,25 +591,29 @@ if ($editMode == 'readonly') {
                             . ( count($validCerts) > 0 ? "onclick='return confirm(\"" . $deletionText . "\")' " : "" )
                             . ">"
                             . _("Deactivate User")
-                            . "</button>
-                                </form>";
+                            . "</button>"
+                            . \core\Security::secureForm(true)
+                            . "</form>";
                 }
                 ${$outputBuffer} .= "<form method='post' action='inc/userStats.inc.php?inst_id=" . $profile->institution . "&amp;profile_id=" . $profile->identifier . "&amp;user_id=$oneUserId' onsubmit='popupStatsWindow(this); return false;' accept-charset='UTF-8'>
-                    <button type='submit'>" . _("Show Authentication Records") . "</button>
-                </form>";
+                    <button type='submit'>" . _("Show Authentication Records") . "</button>"
+                    . \core\Security::secureForm(true)
+                . "</form>";
                 if (new DateTime() < new DateTime($expiryDate)) { // current user, allow sending new token
                     ${$outputBuffer} .= $formtext . "
                     <input type='hidden' name='userid' value='$oneUserId'/>
                     <button type='submit' name='command' class='admin_only' value='" . \web\lib\common\FormElements::BUTTON_NEWINVITATION . "'>" . _("New Invitation") . "</button>
                     <label>" . _("Activations:") . "
                         <input type='text' name='invitationsquantity' value='5' maxlength='3' style='width: 30px;'/>
-                    </label>
-                    </form>";
+                    </label>"
+                    . \core\Security::secureForm(true)
+                    . "</form>";
                 } elseif (count($profile->getUserAuthRecords($oneUserId, true)) == 0) { // previous user; if there are NO authentication records, allow full deletion - otherwise, need to keep user trace for abuse handling
                     ${$outputBuffer} .= $formtext . "
                     <input type='hidden' name='userid' value='$oneUserId'/>
-                    <button type='submit' class='delete admin_only' name='command' value='" . \web\lib\common\FormElements::BUTTON_DELETE . "'>" . _("Delete User") . "</button>
-                    </form>";
+                    <button type='submit' class='delete admin_only' name='command' value='" . \web\lib\common\FormElements::BUTTON_DELETE . "'>" . _("Delete User") . "</button>"
+                    . \core\Security::secureForm(true)
+                    . "</form>";
                 }
                 ${$outputBuffer} .= "</div>
     </td>
@@ -637,7 +650,8 @@ if ($editMode == 'readonly') {
                     <input type='checkbox' name='acknowledge' value='true'>
                     <label>" . sprintf(_("I have verified that all configured users are still eligible for %s."),\config\ConfAssistant::CONSORTIUM['display_name']) . "</label>
                 </div>
-                <button type='submit' name='command' value='" . \web\lib\common\FormElements::BUTTON_ACKUSERELIGIBILITY . "'>" . _("Save") . "</button></form>";
+                <button type='submit' name='command' value='" . \web\lib\common\FormElements::BUTTON_ACKUSERELIGIBILITY . "'>" . _("Save") . "</button>"
+                            .\core\Security::secureForm(true)."</form>";
                 }
                 ?>
             </div>
@@ -664,6 +678,7 @@ if ($editMode == 'readonly') {
                 </span>
                 <button type="submit" name="command" value="<?php echo \web\lib\common\FormElements::BUTTON_ADDUSER ?>"><?php echo _("Add new user"); ?></button>
             </div>
+            <?php \core\Security::secureForm(); ?>
             </form>
         </div>
         <!--CSV -->
@@ -677,6 +692,7 @@ if ($editMode == 'readonly') {
                     </div>
                     <button type="submit" name="command" value="<?php echo \web\lib\common\FormElements::BUTTON_ADDUSER ?>"><?php echo _("Import users"); ?></button>
                 </div>
+                <?php \core\Security::secureForm(); ?>
                 </form>
             </div>
         </div>
@@ -702,6 +718,7 @@ if ($editMode == 'readonly') {
                             </div>
                             <button type="submit" name="command" value="<?php echo \web\lib\common\FormElements::BUTTON_TERMSOFUSE_ACCEPTED ?>"><?php echo _("Continue"); ?></button>
                             <button class="delete" type="submit" name="command" value="<?php echo \web\lib\common\FormElements::BUTTON_CLOSE ?>"><?php echo _("Abort"); ?></button>
+                            <?php \core\Security::secureForm(); ?>
                             </form>
                         </div>
                     </div>
@@ -716,6 +733,7 @@ if ($editMode == 'readonly') {
         <p>
             <button type='submit' name='submitbutton' value="nomatter"><?php echo sprintf(_("Back to %s page"), $uiElements->nomenclatureIdP); ?></button>
         </p>
+        <?php \core\Security::secureForm(); ?>
     </form>
     <?php
     echo $deco->footer();

@@ -31,8 +31,6 @@ require_once dirname(dirname(dirname(__FILE__))) . "/config/_config.php";
 
 $deco = new \web\lib\admin\PageDecoration();
 $validator = new \web\lib\common\InputValidation();
-$auth = new \web\lib\admin\Authentication();
-$auth->authenticate();
 [$my_inst, $editMode] = $validator->existingIdPInt($_GET['inst_id'], $_SESSION['user']);
 
 $deco->defaultPagePrelude(sprintf(_("%s: Profile ordering"), \config\Master::APPEARANCE['productname'])); 

@@ -30,13 +30,10 @@
 
 <?php
 require_once dirname(dirname(dirname(__FILE__))) . "/config/_config.php";
-
+$auth = new \web\lib\admin\Authentication();
+$auth->rejectNonAuthenticated();
 $deco = new \web\lib\admin\PageDecoration();
 $validator = new \web\lib\common\InputValidation();
-$auth = new \web\lib\admin\Authentication();
-$auth->authenticate();
-
-
 function copyRow($row, $fieldsArray, $table, $dbHandle) {
     $fieldsList = implode(',', array_keys($row));
     foreach ($row as $key => $value) {

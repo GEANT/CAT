@@ -74,6 +74,7 @@ discard_location='overview_user.php';
                 <?php echo _("Discard changes"); ?>
             </button>
         </div>
+        <?php \core\Security::secureForm(); ?>
     </form>
     <?php
     echo $deco->footer();

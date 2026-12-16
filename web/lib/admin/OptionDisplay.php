@@ -70,7 +70,7 @@ class OptionDisplay extends \core\common\Entity
 
     private $htmlDatatypeTexts;
     
-    private $enumPrettyPrints;
+    private $enumPrettyPrints = [];
     /**
      * Which attributes are we talking about?
      * @param array  $options the options of interest

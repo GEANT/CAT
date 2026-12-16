@@ -176,12 +176,14 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                 } 
                 ?>
                 </td></tr>
+                    <?php \core\Security::secureForm(); ?>
                 </form>
             </table>
             <div class='buttongroupprofilebox' style='clear:both;'>
                 <form action='overview_sp_wrapper.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
                     <br/>
                     <button type='submit' name='profile_action' value='edit'><?php echo _("Details"); ?></button>
+                    <?php \core\Security::secureForm(); ?>
                 </form>
                 <?php if ($isradiusready && $deploymentObject->status == \core\AbstractDeployment::ACTIVE && $editMode === 'fullaccess') { ?>
                     <form action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
@@ -205,6 +207,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                                 }
                             }
                         }
+                        \core\Security::secureForm();
                         ?>
                     </form>
                     <?php
@@ -215,6 +218,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                         <button class='delete' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_TERMSOFUSE_NEEDACCEPTANCE; ?>'>
                             <?php echo _("Accept Terms of Use"); ?>
                         </button>
+                        <?php \core\Security::secureForm(); ?>
                     </form>
                 <?php 
                     } else {
@@ -242,6 +246,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                                     }
                                 }
                             }
+                            \core\Security::secureForm();
                             ?>
                         </form>
                 <?php } 
@@ -252,6 +257,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                             <button class='delete needs_confirm' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_REMOVESP; ?>'>
                                 <?php echo _("Remove deployment"); ?>
                             </button>
+                            <?php \core\Security::secureForm(); ?>
                         </form>
                         </div>
                 <?php } ?>
@@ -315,6 +321,7 @@ function radius_ready($dsp) {
                                 <?php echo sprintf(_("Add %s deployment ..."), \config\ConfAssistant::CONSORTIUM['name'] . " " . \core\DeploymentManaged::PRODUCTNAME); ?>
                             </button>
                         </div>
+                        <?php \core\Security::secureForm(); ?>
                     </form>
                     
                     <?php 

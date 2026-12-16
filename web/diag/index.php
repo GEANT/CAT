@@ -65,6 +65,7 @@
                     <td></td>
                 </tr>
             </table>
+            <?php \core\Security::secureForm(); ?>
         </form>
         <h3>IdP contacting SP due to technical problems</h3>
         <form action='contact-sp.php' method='POST'>
@@ -114,6 +115,7 @@
                     <td></td>
                 </tr>
             </table>
+            <?php \core\Security::secureForm(); ?>
         </form>
     </body>
 </html>

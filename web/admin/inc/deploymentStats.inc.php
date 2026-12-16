@@ -14,7 +14,7 @@ require_once dirname(dirname(dirname(dirname(__FILE__)))) . "/config/_config.php
 function copyIcon($target) {
     return '<img class="copy_link" id="'.$target.'" src="../resources/images/icons/Tabler/copy.svg" title="'. _("Copy to clipboard").'" >';
 }
-
+\core\Security::verifySessionToken();
 $auth = new \web\lib\admin\Authentication();
 $auth->authenticate();
 $languageInstance = new \core\common\Language();

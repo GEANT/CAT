@@ -50,7 +50,7 @@ $end = $langInstance->rtl ? "left" : "right";
         $("button.XXX").on("click", function(event) {
             event.preventDefault();
             var url = $(this).parent().attr('action');
-            $.post(url, {submitbutton: <?php echo \web\lib\common\FormElements::BUTTON_TAKECONTROL; ?>}, function(data) {
+            $.post(url, {submitbutton: <?php echo \web\lib\common\FormElements::BUTTON_TAKECONTROL; ?>, post_csrf_token: "<?php echo $_SESSION['csrf_token']; ?>"}, function(data) {
                 location.reload();
             });
         });
@@ -61,7 +61,7 @@ $end = $langInstance->rtl ? "left" : "right";
             $("#spin").show();
             var form = $(this).parent();
             var url = form.attr('action');
-            var info_span = form.find(".token_confirm");            
+            var info_span = form.find(".token_confirm");  
             $.ajax({
               type: "POST",
               url: url,
@@ -298,7 +298,9 @@ $end = $langInstance->rtl ? "left" : "right";
                         <td>
                             <?php
                             if ($blessedUser && \config\Master::DB['INST']['readonly'] === FALSE) {
-                                echo "<div style='white-space: nowrap;'><form method='post' class='popupRedirect' action='inc/manageAdmins.inc.php?inst_id=" . $the_inst->identifier . "' accept-charset='UTF-8'><button type='submit'>" . _("Add/Remove Administrators") . "</button></form></div>";
+                                echo "<div style='white-space: nowrap;'><form method='post' class='popupRedirect' action='inc/manageAdmins.inc.php?inst_id=" . $the_inst->identifier . "' accept-charset='UTF-8'><button type='submit'>" . _("Add/Remove Administrators") . "</button>";
+                                \core\Security::secureForm();
+                                echo "</form></div>";
                             } elseif(in_array($the_inst->identifier, $externalOwned)) { 
                             $helpText = _("You can upgrade your access rights since your mail is listed as this institution administrator in the eduroam database.
                             The extended rights will allow you to invite other administrators to this institution.
@@ -308,6 +310,7 @@ $end = $langInstance->rtl ? "left" : "right";
                     <input type="hidden" name="mailaddr" value="<?php echo $_SESSION['auth_email'];?>"/>
                     <input type="hidden" name="self_registration"/>
                     <button type='submit' name='submitbutton' class='self-service' id='submintbutton_<?php echo $id; ?>' onclick='document.getElementById("spin").style.display = "block"' value='<?php echo \web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Upgrade access"); ?></button><?php print $wizard->displayHelpText($helpText, 'near');?><span style='display: none; font-weight: bold' class='token_confirm' id='token_confirm_<?php echo $id; ?>'><?php echo _("Token sent")?></span>
+                    <?php \core\Security::secureForm(); ?>
                              </form>  
                             <?php
                             }
@@ -318,10 +321,12 @@ $end = $langInstance->rtl ? "left" : "right";
                             <form action='edit_participant_result.php?inst_id=<?php echo $the_inst->identifier; ?>' method='post' accept-charset='UTF-8'>
                                 <input type='hidden' name='message_text' value='<?php echo ( \config\ConfAssistant::CONSORTIUM['selfservice_registration'] === NULL ? sprintf(_("After deleting the %s, you can not recreate it yourself - you need a new invitation token from the %s administrator!"), $uiElements->nomenclatureParticipant, $uiElements->nomenclatureFed) . " " : "" ) . sprintf(_("Do you really want to delete your %s %s?"), $uiElements->nomenclatureParticipant, $the_inst->name); ?>'>
                                 <button class='delete needs_confirm' type='submit' name='submitbutton' value='<?php echo \web\lib\common\FormElements::BUTTON_DELETE; ?>'><?php echo sprintf(_("Delete %s"), $uiElements->nomenclatureParticipant); ?></button>
+                                <?php \core\Security::secureForm(); ?>
                             </form>
                             <form action='edit_participant_result.php?inst_id=<?php echo $the_inst->identifier; ?>' method='post' accept-charset='UTF-8'>
                                 <input type='hidden' name='message_text' value='<?php echo sprintf(_("This action will delete all properties of the %s and start over the configuration from scratch. Do you really want to reset all settings of the %s %s?"), $uiElements->nomenclatureParticipant, $uiElements->nomenclatureParticipant, $the_inst->name); ?>'>
                                 <button class='delete needs_confirm' type='submit' name='submitbutton' value='<?php echo \web\lib\common\FormElements::BUTTON_FLUSH_AND_RESTART; ?>'><?php echo sprintf(_("Reset all %s settings"), $uiElements->nomenclatureParticipant); ?></button>
+                                <?php \core\Security::secureForm(); ?>
                             </form>
 
                         </td>
@@ -380,6 +385,7 @@ $end = $langInstance->rtl ? "left" : "right";
                             echo "</th><td>";
                             echo "<form action='inc/manageAdmins.inc.php?inst_id=$idp->identifier' method='post'>";                            
                             echo "<button type='submit' class='XXX' value='" . \web\lib\common\FormElements::BUTTON_TAKECONTROL . "'>" . _("take control"). "</button><br/>";
+                            \core\Security::secureForm();
                             echo "</form>";
                             echo "</td></tr>";
                             \core\common\Logging::debug_s(4, $idp->identifier, "Admin ".$_SESSION['user']." entitled to manage: ", "\n");
@@ -418,6 +424,7 @@ $end = $langInstance->rtl ? "left" : "right";
                     <input type="hidden" name="mailaddr" value="<?php echo $_SESSION['auth_email'];?>"/>
                     <input type="hidden" name="self_registration"/>
                     <button type='submit' name='submitbutton' class='self-service' id='submintbutton_<?php echo $id; ?>' onclick='document.getElementById("spin").style.display = "block"' value='<?php echo \web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Send token"); ?></button><span style='display: none; font-weight: bold' class='token_confirm' id='token_confirm_<?php echo $id; ?>'><?php echo _("Token sent")?></span>
+                    <?php \core\Security::secureForm(); ?>
                 </form>    
                 </div></td></tr>
  <?php                           
@@ -446,6 +453,7 @@ $end = $langInstance->rtl ? "left" : "right";
                     <input type="hidden" name="country" value="<?php echo $inst[2]; ?>"/>
                     <input type="hidden" name="externals" value="<?php echo "$inst[2]-$inst[0]"; ?>"/>
                 <button type='submit' name='submitbutton' class='self-service' id='submintbutton_<?php echo $id; ?>' value='<?php echo \web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Send token"); ?></button><span style='display: none; font-weight: bold' class='token_confirm' id='token_confirm_<?php echo $id; ?>'><?php echo _("Token sent")?></span>
+                <?php \core\Security::secureForm(); ?>
                 </form>
                 </div></td></tr>   
                    <?php }

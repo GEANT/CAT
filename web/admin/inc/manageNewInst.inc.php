@@ -147,6 +147,7 @@ if (\config\Master::DB['enforce-external-sync']) {
     </table>
     <hr/>
     <button type='submit' class='start_spin' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Send invitation"); ?></button>
+    <?php \core\Security::secureForm(); ?>
 </form>
 <br/>
 

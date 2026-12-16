@@ -54,7 +54,7 @@ class Authentication extends \core\common\Entity {
     /**
      * authenticates a user.
      * 
-     * @return void
+     * @return string the nonce value
      * @throws Exception
      */
     public function authenticate() {
@@ -130,6 +130,7 @@ class Authentication extends \core\common\Entity {
      * @return void
      */
     public function deauthenticate() {
+        session_destroy();
         $as = new \SimpleSAML\Auth\Simple(\config\Master::AUTHENTICATION['ssp-authsource']);
         $servername = htmlspecialchars(strip_tags(filter_input(INPUT_SERVER, 'SERVER_NAME')));
         $scriptself = htmlspecialchars(strip_tags(filter_input(INPUT_SERVER, 'PHP_SELF')));
@@ -146,6 +147,13 @@ class Authentication extends \core\common\Entity {
             'ReturnStateParam' => 'LogoutState',
             'ReturnStateStage' => 'MyLogoutState',
         ]);
+    }
+    
+    public function rejectNonAuthenticated() {
+        $authSimple = new \SimpleSAML\Auth\Simple(\config\Master::AUTHENTICATION['ssp-authsource']);
+        if (!$authSimple->isAuthenticated()) {
+            exit;
+        }        
     }
     
     private function logLoginTime($user) {

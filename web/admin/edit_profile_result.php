@@ -30,8 +30,11 @@ $ui = new \web\lib\admin\UIElements();
 // deletion sets its own header-location  - treat with priority before calling default auth
 
 $loggerInstance = new \core\common\Logging();
+\core\Security::verifySessionToken();
+
 $auth->authenticate();
 $my_inst = $validator->existingIdP($_GET['inst_id'], $_SESSION['user']);
+
 if ($my_inst == false) {
     throw new Exception("Only institution admin is allowed to make changes!");
 }
@@ -357,12 +360,14 @@ if ((int) $_POST['submitbutton'] === web\lib\common\FormElements::BUTTON_SAVE) {
     <br/>
     <form method='post' action='overview_org.php?inst_id=<?php echo $my_inst->identifier; ?>' accept-charset='UTF-8'>
         <button type='submit'><?php echo _("Continue to dashboard"); ?></button>
+        <?php \core\Security::secureForm(); ?>
     </form>
     <?php
     if (count($reloadedProfileNr2->getEapMethodsinOrderOfPreference(1)) > 0) {
         echo "<form method='post' action='overview_installers.php?inst_id=$my_inst->identifier&profile_id=$reloadedProfileNr2->identifier' accept-charset='UTF-8'>
-    <button type='submit'>"._("Continue to Installer Fine-Tuning and Download")."</button>
-</form>";
+    <button type='submit'>"._("Continue to Installer Fine-Tuning and Download")."</button>";
+        \core\Security::secureForm();
+        echo "</form>";
     }
     echo $deco->footer();
     exit();

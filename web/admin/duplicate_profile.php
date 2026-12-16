@@ -70,7 +70,7 @@ echo "<h1>";
     <input type="hidden" name="orig_profile_name" value="<?php echo "$prefill_name"; ?>">
     <input type="hidden" name="profile_id" value="<?php echo $my_profile->identifier ?>">
     <input type="hidden" name="inst_id" value="<?php echo $my_inst->identifier ?>">
-    
+<?php        \core\Security::secureForm(); ?>    
     </form>
 <script nonce="<?php echo \core\Nonce::nonce() ?>">
 $("#cancel").on("click", function(){

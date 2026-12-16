@@ -100,6 +100,7 @@ $end = $langInstance->rtl ? "left" : "right";
     var L_CONF_ERROR = <?php echo \core\common\Entity::L_CONF_ERROR ?>;
     var L_REMARK = <?php echo \core\common\Entity::L_REMARK ?>;
     var ajax_timeout = <?php echo \config\Diagnostics::TIMEOUTS['ajax_radius_tests'] ?>;
+    var post_csrf_token= "<?php echo $_SESSION['csrf_token']; ?>";
     var icons = new Array();
     icons[L_OK] = '../resources/images/icons/Tabler/square-rounded-check-filled-green.svg';
     icons[L_UNKNOWN] = '../resources/images/icons/Tabler/question-mark-filled-blue.svg';
@@ -209,7 +210,7 @@ $end = $langInstance->rtl ? "left" : "right";
         $(function () {
             $("#tabs").tabs();
         });
-        $("#submit_credentials").click(function (event) {
+        $("#submit_credentials").on("click", function (event) {
             event.preventDefault();
             var missing = 0;
             $(".mandatory").each(function (index) {
@@ -471,7 +472,7 @@ $end = $langInstance->rtl ? "left" : "right";
             $.ajax({
                 url: 'save_tests_result.php',
                 type: 'POST',
-                data: {profile_id: <?php echo $profile_id ?>, idp_id: <?php echo $inst_id; ?>, level: global_level},
+                data: {profile_id: <?php echo $profile_id ?>, idp_id: <?php echo $inst_id; ?>, level: global_level, post_csrf_token: post_csrf_token},
                 dataType: 'json'
             });
     }
@@ -566,7 +567,7 @@ foreach (\config\Diagnostics::RADIUSTESTS['UDP-hosts'] as $hostindex => $host) {
 $(\"#src".$hostindex."_img\").attr('src',icon_loading);
 $(\"#src$hostindex\").html('');
 running_ajax_stat++;
-$.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout,  data:{test_type: 'udp', $extraarg realm: realm, src: $hostindex, lang: '".$gui->languageInstance->getLang()."', hostindex: '$hostindex'}, hostindex: '$hostindex', error: error_handler, success: udp, dataType: 'json'}); 
+$.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout,  data:{test_type: 'udp', $extraarg realm: realm, src: $hostindex, lang: '".$gui->languageInstance->getLang()."', hostindex: '$hostindex', post_csrf_token: post_csrf_token}, hostindex: '$hostindex', error: error_handler, success: udp, dataType: 'json'}); 
 ";
 }
 
@@ -774,9 +775,9 @@ $.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout,  data:{te
                             //$rfc6614suite = new \core\diag\RFC6614Tests([$host], $expectedName, $consortiumName);
                             print "
                             running_ajax_dyn++;
-                            $.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout,  data:{test_type: 'capath', realm: realm, src: '$host', lang: '".$gui->languageInstance->getLang()."', hostindex: '$hostindex', expectedname: '$expectedName', ssltest: $ssltest }, hostindex: '$hostindex', error: error_handler, success: capath, dataType: 'json'});
+                            $.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout,  data:{test_type: 'capath', realm: realm, src: '$host', lang: '".$gui->languageInstance->getLang()."', hostindex: '$hostindex', expectedname: '$expectedName', ssltest: $ssltest, post_csrf_token: post_csrf_token}, hostindex: '$hostindex', error: error_handler, success: capath, dataType: 'json'});
                             running_ajax_dyn++;
-                            $.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout, data:{test_type: 'clients', realm: realm, src: '$host', lang: '".$gui->languageInstance->getLang()."', hostindex: '$hostindex', ssltest: $ssltest }, hostindex: '$hostindex', error: error_handler, success: clients, dataType: 'json'});
+                            $.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout, data:{test_type: 'clients', realm: realm, src: '$host', lang: '".$gui->languageInstance->getLang()."', hostindex: '$hostindex', ssltest: $ssltest, post_csrf_token: post_csrf_token }, hostindex: '$hostindex', error: error_handler, success: clients, dataType: 'json'});
                        ";
                         }
                         }
@@ -795,9 +796,10 @@ $.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout,  data:{te
                         foreach ($rfc7585suite->NAPTR_hostname_records as $hostindex => $addr) {
                             $host = ($addr['family'] == "IPv6" ? "[" : "").$addr['IP'].($addr['family'] == "IPv6" ? "]" : "").":".$addr['port'];
                             $expectedName = $addr['hostname'];
+                            $ssltest = 1;
                             print "
                             running_ajax_openroaming++;
-                            $.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout, data:{test_type: 'openroamingcapath', realm: realm, src: '$host', lang: '".$gui->languageInstance->getLang()."', hostindex: '$hostindex', expectedname: '$expectedName', ssltest: $ssltest, protocols: '$protstr' }, hostindex: '$hostindex', openroaming: true, error: error_handler, success: capath, dataType: 'json'});
+                            $.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout, data:{test_type: 'openroamingcapath', realm: realm, src: '$host', lang: '".$gui->languageInstance->getLang()."', hostindex: '$hostindex', expectedname: '$expectedName', ssltest: $ssltest, protocols: '$protstr', post_csrf_token: post_csrf_token}, hostindex: '$hostindex', openroaming: true, error: error_handler, success: capath, dataType: 'json'});
                        ";
                         }
                         echo "}
@@ -1016,7 +1018,9 @@ $.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout,  data:{te
                         <tr><td>"._("Certificate password, if any:")."</td><td><input type='text' id='privkey' name='privkey_pass'/></td></tr>
                         <tr><td>"._("Username, if different from certificate Subject:")."</td><td><input type='text' id='tls_username' name='tls_username'/></td></tr>";
                         }
-                        echo "<tr><td colspan='2'><button id='submit_credentials'>"._("Submit credentials")."</button></td></tr></table></form>";
+                        echo "<tr><td colspan='2'><button id='submit_credentials'>"._("Submit credentials")."</button></td></tr></table>";
+                        \core\Security::secureForm();
+                        echo "</form>";
                         echo "<div id='live_login_results' style='display:none'>";
                         foreach (\config\Diagnostics::RADIUSTESTS['UDP-hosts'] as $hostindex => $host) {
                             print "<hr>";
@@ -1038,8 +1042,9 @@ $.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout,  data:{te
             if (isset($_POST['comefrom'])) {
                 $return = htmlspecialchars_decode($_POST['comefrom']).( $inst_id ? "?inst_id=".$inst_id : "");
                 echo "<form method='post' action='$return' accept-charset='UTF-8'>
-                    <button type='submit' name='submitbutton' value='".web\lib\common\FormElements::BUTTON_CLOSE."'>".sprintf(_("Return to %s administrator area"), core\common\Entity::$nomenclature_idp)."</button>"
-                ."</form>";
+                    <button type='submit' name='submitbutton' value='".web\lib\common\FormElements::BUTTON_CLOSE."'>".sprintf(_("Return to %s administrator area"), core\common\Entity::$nomenclature_idp)."</button>";
+                \core\Security::secureForm();
+                echo "</form>";
             } 
             if ($check_realm !== FALSE) {
                 echo "<script nonce='".\core\Nonce::nonce()."'>

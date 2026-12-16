@@ -25,7 +25,6 @@ require_once dirname(dirname(dirname(dirname(__FILE__)))) . "/config/_config.php
 $auth = new \web\lib\admin\Authentication();
 $languageInstance = new \core\common\Language();
 $uiElements = new web\lib\admin\UIElements();
-
 $auth->authenticate();
 $languageInstance->setTextDomain("web_admin");
 $loggerInstance = new \core\common\Logging();
@@ -207,6 +206,7 @@ if (!$isFedAdmin && $is_admin_with_blessing && !\core\Federation::isFlatAdminStr
                 <form class='popupRedirect' action='inc/manageAdmins.inc.php?inst_id=<?php echo $my_inst->identifier ?>' method='post' accept-charset='UTF-8'>
                     <input type='hidden' name='admin_id' value='<?php echo $oneowner['ID']; ?>'></input>
                     <button type='submit' name='submitbutton' class='delete' value='<?php echo web\lib\common\FormElements::BUTTON_DELETE; ?>'><?php echo _("Delete Administrator") ?></button>
+                    <?php \core\Security::secureForm(); ?>
                 </form>
             </td>
             <?php
@@ -242,6 +242,7 @@ if (count($pending_invites) > 0) {
 <form class='popupRedirect' action='inc/sendinvite.inc.php?inst_id=<?php echo $my_inst->identifier; ?>' accept-charset='UTF-8'>
     <?php echo _("New administrator's email address(es) (comma-separated):"); ?><input type="text" name="mailaddr"/>
     <button type='submit' class='start_spin' id='new_admin_invite' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Invite new administrator"); ?></button>
+    <?php \core\Security::secureForm(); ?>
 </form>
 <br/>
 <?php } ?>
@@ -256,8 +257,9 @@ if ($isFedAdmin) {
 
     if (!$is_admin_himself) {
         echo "<form class='popupRedirect' action='inc/manageAdmins.inc.php?inst_id=$my_inst->identifier' method='post' accept-charset='UTF-8'>
-    <button type='submit' name='submitbutton' value='" . web\lib\common\FormElements::BUTTON_TAKECONTROL . "'>" . sprintf(_("Take control of this %s"), $uiElements->nomenclatureParticipant) . "</button>
-</form>";
+    <button type='submit' name='submitbutton' value='" . web\lib\common\FormElements::BUTTON_TAKECONTROL . "'>" . sprintf(_("Take control of this %s"), $uiElements->nomenclatureParticipant) . "</button>";
+        \core\Security::secureForm();
+    echo "</form>";
     }
 }
 ?>
@@ -265,4 +267,5 @@ if ($isFedAdmin) {
 <form action='inc/manageAdmins.inc.php?inst_id=<?php echo $my_inst->identifier; ?>' method='post' accept-charset='UTF-8'>
     <input type='hidden' name='message_text' value='<?php echo $my_inst->identifier; ?>'>
     <button type='submit' name='submitbutton' class='removeMsgbox' value='<?php echo web\lib\common\FormElements::BUTTON_CLOSE; ?>'><?php echo _("Close"); ?></button>
+    <?php \core\Security::secureForm(); ?>
 </form>

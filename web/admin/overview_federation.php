@@ -200,7 +200,8 @@ $wizard->setMessages();
                         }
                     ?>
                     <tr>
-                        <td colspan='3' style='text-align:right;'><form action='edit_federation.php' method='POST'><input type="hidden" name='fed_id' value='<?php echo strtoupper($thefed->tld); ?>'/><button type="submit"><?php echo $editLabel ?></button></form></td>
+                        <td colspan='3' style='text-align:right;'><form action='edit_federation.php' method='POST'><input type="hidden" name='fed_id' value='<?php echo strtoupper($thefed->tld); ?>'/><button type="submit"><?php echo $editLabel ?></button>
+                            <?php \core\Security::secureForm(); ?></form></td>
                     </tr>
                     <?php
                 }
@@ -260,21 +261,18 @@ $wizard->setMessages();
                     echo "<tr><td>$i</td><td><strong>"._("You")."</td></th>";
                     $i++;
                 }
-                // $fedAdmins is an array of strings
+
                 foreach ($fedAdmins as $admin) {
-                    //if ($admin['user_id'] === $user->userName) {
-                    if ($admin === $user->userName) {
+                    if ($admin['user_id'] === $user->userName) {
                         continue;
                     }
-                    /*
                     preg_match('/^([^:]+):.*!([^!]*)$/', $admin['user_id'], $m);
                     echo "<tr><td>$i</td><td>".$admin['common_name']."</td><td>".$admin['email']
                         ."</td><td>".$m[1]
                         ."</td><td>".$m[2]
-                        ."</td><td>".sha1($admin['user_id'])."</td></tr>\n";
+                        ."</td><td>".sha1($admin['user_id'])
+                        ."</td></tr>\n";
                     $i++;
-                    
-                     */
                 }
 
 ?>
@@ -291,6 +289,7 @@ $wizard->setMessages();
     <form action='overview_certificates.php' method='GET' accept-charset='UTF-8'>
         <button type='submit'><?php echo sprintf(_('RADIUS/TLS Certificate management')); ?></button>
         <input type="hidden" name='fed_id' value='<?php echo strtoupper($thefed->tld); ?>'/>
+        <?php \core\Security::secureForm(); ?>
     </form>
 
     <?php
@@ -369,6 +368,7 @@ $wizard->setMessages();
                         <td><form method='post' action='../diag/action_realmcheck.php' accept-charset='UTF-8'>
                               <input type='hidden' name='comefrom' id='comefrom' value='$link'/>
                               <button id='realmcheck' style='cursor:pointer;' type='submit'>"._("Go!")."</button>
+                                  <?php \core\Nonce::secureForm(); ?>
                             </form>
                         </td>
                     </tr>
@@ -661,6 +661,7 @@ $wizard->setMessages();
                     if ($readonly === FALSE) {
                         echo "<form method='post' class='popupRedirect' action='inc/manageDBLink.inc.php?inst_id=".$idp_instance->identifier."' accept-charset='UTF-8'>";
                         echo "<button type='submit' style='vertical-align:middle'>".$linkIcon."&nbsp;&nbsp;"._("Manage DB Link")."</button>";
+                        \core\Security::secureForm();
                         echo "</form>";
                     }
                     echo "</td>";
@@ -674,6 +675,7 @@ $wizard->setMessages();
                                       <button type='submit' style='vertical-align:middle'>" .$adminIcon."&nbsp;&nbsp;".
                     _("Add/Remove Administrators")."
                                       </button>
+                                      <?php \core\Nonce::secureForm(); ?>
                                   </form>
                                 </div>";
                 }
@@ -684,6 +686,7 @@ $wizard->setMessages();
                                   <form method='post' class='popupRedirect' action='inc/manageType.inc.php?inst_id=".$index."' accept-charset='UTF-8'>
                                       <button type='submit' style='vertical-align:middle; width:8ex'>".$idp_instance->type."
                                       </button>
+                                      <?php \core\Nonce::secureForm(); ?>
                                   </form>
                                 </div>";
                 }
@@ -712,9 +715,10 @@ $wizard->setMessages();
                         if ($readonly === FALSE) {
                             echo "<form method='post' action='overview_federation.php' accept-charset='UTF-8'>
                                 <input type='hidden' name='invitation_id' value='".$oneinvite['token']."'/>
-                                <button class='delete' type='submit' name='submitbutton' value='".web\lib\common\FormElements::BUTTON_DELETE."'>"._("Revoke Invitation")."</button> "
-                           . sprintf(_("(expires %s)"), $oneinvite['expiry'])
-                           . "</form>";
+                                <button class='delete' type='submit' name='submitbutton' value='".web\lib\common\FormElements::BUTTON_DELETE."'>"._("Revoke Invitation")."</button> ";
+                           printf(_("(expires %s)"), $oneinvite['expiry']);
+                           \core\Security::secureForm();
+                           echo "</form>";
                         }
                         echo "      </td>";                          
                         echo "         </tr>";
@@ -732,10 +736,11 @@ $wizard->setMessages();
         ?>
         <hr/>
         <br/>
-        <form method='post' class='popupRedirect' action='inc/manageNewInst.inc_1.php' accept-charset='UTF-8'>
+        <form method='post' class='popupRedirect' action='inc/manageNewInst.inc.php' accept-charset='UTF-8'>
             <button type='submit' class='download'>
                 <?php echo sprintf(_("Register a new %s!"), $uiElements->nomenclatureParticipant); ?>
             </button>
+            <?php \core\Security::secureForm(); ?>
         </form>
         <br/>
         <?php

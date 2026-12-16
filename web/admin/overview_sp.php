@@ -502,6 +502,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                 } 
                 ?>
                 </td></tr>
+                <?php \core\Security::secureForm(); ?>    
                 </form>
             </table>
             <div class='buttongroupprofilebox' style='clear:both;'>
@@ -509,6 +510,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                 <form action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
                     <br/>
                     <button type='submit' name='profile_action' value='edit'><?php echo _("Advanced Configuration"); ?></button>
+                    <?php \core\Security::secureForm(); ?>
                 </form>
                 <?php } ?>
                 
@@ -534,6 +536,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                                 }
                             }
                         }
+                        \core\Security::secureForm();
                         ?>
                     </form>
                 <?php 
@@ -544,6 +547,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                         <button class='delete' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_TERMSOFUSE_NEEDACCEPTANCE; ?>'>
                             <?php echo _("Accept Terms of Use"); ?>
                         </button>
+                        <?php \core\Security::secureForm(); ?>
                     </form>
                 <?php 
                     } else {
@@ -574,6 +578,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                                     }
                                 }
                             }
+                            \core\Security::secureForm();
                             ?>
                         </form>
                 <?php }
@@ -585,6 +590,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                             <button class='delete needs_confirm' type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_REMOVESP; ?>')">
                                 <?php echo _("Remove deployment"); ?>
                             </button>
+                            <?php \core\Security::secureForm(); ?>
                         </form>
                         </div>
                 <?php } ?>
@@ -597,19 +603,22 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                             <button class='turnoffudp needs_confirm' type='submit' name='submitbutton' style='width: 330px;' value='<?php echo web\lib\common\FormElements::BUTTON_TURNOFFUDP; ?>'">
                                 <?php echo _("Disable RADIUS/UDP configuration"); ?>
                             </button>
+                            <?php \core\Security::secureForm(); ?>
                         </form>
                         <form action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
                             <input type='hidden' name='message_text' value='<?php printf(_("Do you really want to remove UDP configuration for this %s deployment? RADIUS over TLS and TLS-PSK will be still available."), core\DeploymentManaged::PRODUCTNAME); ?>'/>
                             <button class='renewsecrets needs_confirm' type='submit' name='submitbutton' style='width: 330px;' value='<?php echo web\lib\common\FormElements::BUTTON_RENEWSECRET; ?>')">
                                 <?php echo _("Renew RADIUS/UDP shared secret"); ?>
                             </button>
+                            <?php \core\Security::secureForm(); ?>
                         </form>
                     <?php 
                     } else { ?>
                         <form action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
                             <button class='turnonudp' type='submit' name='submitbutton' style='width: 330px;' value='<?php echo web\lib\common\FormElements::BUTTON_TURNONUDP; ?>'>
-                                <?php echo _("Enable RADIUS/UDP configuration"); ?>
+                                <?php echo _("Enable RADIUS/UDP configuration"); ?>                              
                             </button>
+                            <?php \core\Security::secureForm(); ?>
                         </form>
                     <?php } ?>
                     <form action='edit_hotspot.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>' method='post' accept-charset='UTF-8'>
@@ -626,6 +635,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
                         <input name='submitbutton' id='submitbuttoncsr' value=''>
                         <input id="upfile" name="upload" type="file" value="upload" />
                     </div>
+                        <?php \core\Security::secureForm(); ?>
                     </form>
                 <?php } ?>
                     </div>
@@ -689,12 +699,15 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $edit
             <div style='display: ruby;'>
             <form style="display: inline;" class="popupRedirect" action="inc/deploymentStats.inc.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>" accept-charset='UTF-8' method='post'>
                 <button type='submit' id='stats-hour' name='stats' value='HOUR'><?php echo _("Last hour"); ?></button>
+                <?php \core\Security::secureForm(); ?>
             </form>
             <form style="display: inline;" class="popupRedirect" action="inc/deploymentStats.inc.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>" accept-charset='UTF-8' method='post'>
                 <button type='submit' id='stats-month' name='stats' value='MONTH'><?php echo _("Last 30 days"); ?></button>
+                <?php \core\Security::secureForm(); ?>
             </form>
             <form style="display: inline;" class="popupRedirect" action="inc/deploymentStats.inc.php?inst_id=<?php echo $deploymentObject->institution; ?>&amp;deployment_id=<?php echo $deploymentObject->identifier; ?>" accept-charset='UTF-8' method='post'>
                 <button type='submit' id='stats-full' name='stats' value='FULL'><?php echo _("Last 6 months"); ?></button>
+                <?php \core\Security::secureForm(); ?>
             </form>
             </div>
             </br>

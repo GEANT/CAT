@@ -30,6 +30,7 @@ $deco->defaultPagePrelude(_("Device Compatibility matrix"));
 \core\Nonce::printJqueryLinks('ui');
 \core\Nonce::printJSsrc("js/popup_redirect.js");
 \core\Nonce::printJSsrc("js/option_expand.js");
+$csrfError = _("Ths action was blocked. One of the reasons could be that your CAT session was terminated.");
 ?>
 <style>
     #download_box {
@@ -124,14 +125,26 @@ $deco->defaultPagePrelude(_("Device Compatibility matrix"));
                     inst_id: instid,
                     profile_id: profileid,
                     optiontype: optiontype,
-                    optionvalue: optionvalue
+                    optionvalue: optionvalue,
+                    post_csrf_token: "<?php echo $_SESSION['csrf_token']; ?>"
                 },
                 statusCode: {
                     200: function(data) {
                         $("#container_box").html(data);
                         $("button.deleteOption").on("click", deleteOption);
                         $(".newoption").on("click", getXML);
+                        $("#submitbutton").show();
                         $("#overlay1").show();
+                    },
+                    400: function() {
+                        $("#container_box").html("<strong><?php echo $csrfError; ?></strong>");
+                        $("#submitbutton").hide();
+                        $("#overlay1").show();
+                    },
+                },
+                error: {
+                    function() {
+                        alert("A problem");
                     }
                 }
             });
@@ -179,6 +192,7 @@ $deco->defaultPagePrelude(_("Device Compatibility matrix"));
             <input type="hidden" id="optionvalue" name="optionvalue" value="">
             <div id="container_box"></div>
             <button type='submit' name='submitbutton' id='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Save data"); ?></button>
+            <?php \core\Security::secureForm(); ?>
         </form>
     </div>
     </div> 
@@ -254,8 +268,9 @@ $deco->defaultPagePrelude(_("Device Compatibility matrix"));
                     }
                     $downloadform .= "<form action='$formAction' method='post' accept-charset='UTF-8'>
                                        <input type='hidden' name='generatedfor', value='admin'>
-                                       <button class='download'>$text</button>
-                                      </form>";
+                                       <button class='download'>$text</button>" .
+                                        \core\Security::secureForm(true).
+                                      "</form>";
                 }
                 $downloadform .= "</span>";
                 // first of all: if redirected, indicate by colour
@@ -343,6 +358,7 @@ $deco->defaultPagePrelude(_("Device Compatibility matrix"));
         <button type='submit' name='submitbutton' value='<?php echo web\lib\common\FormElements::BUTTON_CLOSE; ?>'>
             <?php echo _("Return to dashboard"); ?>
         </button>
+        <?php \core\Security::secureForm(); ?>
     </form>
     <?php
     echo $deco->footer();
