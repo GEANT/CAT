@@ -158,7 +158,7 @@ abstract class EntityWithDBProperties extends \core\common\Entity
      * @param string$omittedOptionName optionally drop attributes with that name
      * @return array of arrays of attributes which were set for this IdP
      */
-    public function getAttributes(string $optionName = NULL, string $omittedOptionName = NULL)
+    public function getAttributes(?string $optionName = NULL, ?string $omittedOptionName = NULL)
     {
         if ($optionName !== NULL) {
             if ($optionName === $omittedOptionName) {

@@ -127,7 +127,7 @@ function copyIcon($target) {
  * @throws Exception
  */
 
-function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg=[], $editMode) {
+function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg, $editMode) {
     // RADIUS status icons
     $depId = $deploymentObject->identifier;
     $radiusMessages = [
