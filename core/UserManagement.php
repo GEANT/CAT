@@ -168,13 +168,15 @@ class UserManagement extends \core\common\Entity
             $fed = new Federation($invitationDetails['country']);
             // find the best name for the entity: C if specified, otherwise English, otherwise whatever
             if ($invitationDetails['external_db_uniquehandle'] != NULL) {
-                $idp = $this->newIdPFromExternal($invitationDetails['external_db_uniquehandle'], $fed, $invitationDetails, $owner);
+                $idp = $this->newIdPFromExternal('TOKEN', $invitationDetails['external_db_uniquehandle'], $fed, $invitationDetails, $owner);
+                common\Logging::writeAudit_s($owner, "NEW", "IdP " . $idp->identifier . " - created from external DB");
             } else {
                 $bestnameguess = $invitationDetails['name'];
                 $idp = new IdP($fed->newIdP('TOKEN', $invitationDetails['invite_fortype'], $owner, $invitationDetails['invite_issuer_level'], $invitationDetails['invite_dest_mail'], $bestnameguess));
                 $idp->addAttribute("general:instname", 'C', $bestnameguess);
+                common\Logging::writeAudit_s($owner, "NEW", "IdP " . $idp->identifier . " - created from token invitation");
             }
-            common\Logging::writeAudit_s($owner, "NEW", "IdP " . $idp->identifier . " - created from invitation");
+            
 
             // in case we have more admins in the queue which were invited to 
             // administer the same inst but haven't redeemed their invitations 
@@ -212,7 +214,7 @@ class UserManagement extends \core\common\Entity
             'invite_issuer_level' => "EDB",
             'invite_dest_mail' => $_SESSION['auth_email'],
         ];
-        $idp = $this->newIdPFromExternal($extId, $fed, $invitationDetails, $owner, $externalinfo);
+        $idp = $this->newIdPFromExternal('SELF', $extId, $fed, $invitationDetails, $owner, $externalinfo);
         common\Logging::writeAudit_s($owner, "NEW", "IdP " . $idp->identifier . " - created from auto-registration of $extId");
         return $idp;
     }
@@ -220,7 +222,7 @@ class UserManagement extends \core\common\Entity
     /*
      * This is the common part of the code for createIdPFromToken and createIdPFromExternal
      */
-    private function newIdPFromExternal($extId, $fed, $invitationDetails, $owner, $externalinfo = [])
+    private function newIdPFromExternal($model, $extId, $fed, $invitationDetails, $owner, $externalinfo = [])
     {
         // see if we had a C language, and if not, pick a good candidate 
         if ($externalinfo == []) {
@@ -229,7 +231,7 @@ class UserManagement extends \core\common\Entity
             $externalinfo = $cat->getExternalDBEntityDetails($extId, $ROid);
         }
         $bestnameguess = $externalinfo['names']['C'] ?? $externalinfo['names']['en'] ?? reset($externalinfo['names']);
-        $idp = new IdP($fed->newIdP('SELF', $invitationDetails['invite_fortype'], $owner, $invitationDetails['invite_issuer_level'], $invitationDetails['invite_dest_mail'], $bestnameguess));
+        $idp = new IdP($fed->newIdP($model, $invitationDetails['invite_fortype'], $owner, $invitationDetails['invite_issuer_level'], $invitationDetails['invite_dest_mail'], $bestnameguess));
         foreach ($externalinfo['names'] as $instlang => $instname) {
             $idp->addAttribute("general:instname", $instlang, $instname);
         }
