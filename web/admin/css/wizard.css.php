@@ -47,6 +47,7 @@ img.wizard_icon {
     width: 70%;
     z-index: 100;
     padding:10px;
+    padding-<?php echo $end ?>: 20px;
     font-size: 12px;
 }
 
