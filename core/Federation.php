@@ -738,22 +738,30 @@ class Federation extends EntityWithDBProperties
     /**
      * returns an array with information about the authorised administrators of the federation
      * 
+     * $param bool $fullView if set to TRUE will return all information about the admins, not just the user identifiers
      * @return array list of the admins of this federation
      */
-    public function listFederationAdmins()
+    public function listFederationAdmins($fullView=false)
     {
         $returnarray = [];
-        $query = "SELECT user_id FROM user_options WHERE option_name = 'user:fedadmin' AND option_value = ?";
-        if (\config\ConfAssistant::CONSORTIUM['name'] == "eduroam" && isset(\config\ConfAssistant::CONSORTIUM['deployment-voodoo']) && \config\ConfAssistant::CONSORTIUM['deployment-voodoo'] == "Operations Team") { // SW: APPROVED
-            $query = "SELECT eptid as user_id FROM view_admin WHERE role = 'fedadmin' AND realm = ?";
-        }
+             if (\config\ConfAssistant::CONSORTIUM['name'] == "eduroam" && isset(\config\ConfAssistant::CONSORTIUM['deployment-voodoo']) && \config\ConfAssistant::CONSORTIUM['deployment-voodoo'] == "Operations Team") { // SW: APPROVED
+                $query = "SELECT * FROM view_admin WHERE role = 'fedadmin' AND realm = ? ORDER BY common_name";
+             } else {
+                 $query = "SELECT * FROM user_options WHERE option_name = 'user:fedadmin' AND option_value = ?";
+             }
         $userHandle = DBConnection::handle("USER"); // we need something from the USER database for a change
         $upperFed = strtoupper($this->tld);
         // SELECT -> resource, not boolean
         $admins = $userHandle->exec($query, "s", $upperFed);
-
-        while ($fedAdminQuery = mysqli_fetch_object(/** @scrutinizer ignore-type */ $admins)) {
-            $returnarray[] = $fedAdminQuery->user_id;
+        while ($fedAdminQuery = mysqli_fetch_array(/** @scrutinizer ignore-type */ $admins)) {
+            if (\config\ConfAssistant::CONSORTIUM['name'] == "eduroam" && isset(\config\ConfAssistant::CONSORTIUM['deployment-voodoo']) && \config\ConfAssistant::CONSORTIUM['deployment-voodoo'] == "Operations Team") { // SW: APPROVED
+                $fedAdminQuery['user_id'] = $fedAdminQuery['eptid'];
+            }
+            if ($fullView) {     
+                $returnarray[] = $fedAdminQuery;
+            } else {
+                $returnarray[] = $fedAdminQuery['user_id'];
+            }
         }
         return $returnarray;
     }
