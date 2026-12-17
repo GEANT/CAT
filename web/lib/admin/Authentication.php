@@ -62,6 +62,7 @@ class Authentication extends \core\common\Entity {
         $loggerInstance = new \core\common\Logging();
         $authSimple = new \SimpleSAML\Auth\Simple(\config\Master::AUTHENTICATION['ssp-authsource']);
         if (!$authSimple->isAuthenticated()) {
+            session_regenerate_id();
             $_SESSION['saveLog'] = true;
         }
         $authSimple->requireAuth();

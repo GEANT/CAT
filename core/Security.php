@@ -70,7 +70,7 @@ final class Security {
         if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             return;
         }
-        if (isset($_SESSION['csrf_token']) && isset($_POST['post_csrf_token']) && ($_SESSION['csrf_token'] === $_POST['post_csrf_token'])) {
+        if (isset($_SESSION['csrf_token']) && isset($_POST['post_csrf_token']) && (hash_equals($_SESSION['csrf_token'], $_POST['post_csrf_token']))) {
             return;
         }
         error_log("verifySessionToken fail");

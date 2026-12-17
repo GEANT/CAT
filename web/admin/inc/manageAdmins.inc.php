@@ -25,6 +25,7 @@ require_once dirname(dirname(dirname(dirname(__FILE__)))) . "/config/_config.php
 $auth = new \web\lib\admin\Authentication();
 $languageInstance = new \core\common\Language();
 $uiElements = new web\lib\admin\UIElements();
+\core\Security::verifySessionToken();
 $auth->authenticate();
 $languageInstance->setTextDomain("web_admin");
 $loggerInstance = new \core\common\Logging();

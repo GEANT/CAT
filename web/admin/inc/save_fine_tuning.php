@@ -22,10 +22,11 @@
 require_once dirname(dirname(dirname(dirname(__FILE__)))) . "/config/_config.php";
 
 $auth = new \web\lib\admin\Authentication();
+\core\Security::verifySessionToken();
 $validator = new \web\lib\common\InputValidation();
 $optionParser = new \web\lib\admin\OptionParser();
 $loggerInstance = new \core\common\Logging();
-
+$auth->rejectNonAuthenticated();
 $auth->authenticate();
 [$my_inst, $editMode] = $validator->existingIdPInt($_POST['inst_id'], $_SESSION['user']);
 $my_profile = $validator->existingProfile($_POST['profile_id'], $my_inst->identifier);

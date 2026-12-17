@@ -21,6 +21,7 @@
 ?>
 <?php
 require_once dirname(dirname(dirname(dirname(__FILE__)))) . "/config/_config.php";
+\core\Security::verifySessionToken();
 $auth = new \web\lib\admin\Authentication();
 $uiElements = new \web\lib\admin\UIElements();
 $auth->authenticate();

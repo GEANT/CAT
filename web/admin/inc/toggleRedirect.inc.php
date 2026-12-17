@@ -22,6 +22,7 @@
 require_once dirname(dirname(dirname(dirname(__FILE__)))) . "/config/_config.php";
 
 $auth = new \web\lib\admin\Authentication();
+\core\Security::verifySessionToken();
 $loggerInstance = new \core\common\Logging();
 $optionParser = new \web\lib\admin\OptionParser();
 $validator = new \web\lib\common\InputValidation();

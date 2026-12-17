@@ -24,7 +24,7 @@ require_once dirname(dirname(dirname(__DIR__))) . "/config/_config.php";
 
 $auth = new \web\lib\admin\Authentication();
 $auth->authenticate();
-
+\core\Security::verifySessionToken();
 $catInstance = new \core\CAT();
 $validator = new \web\lib\common\InputValidation();
 $uiElements = new \web\lib\admin\UIElements();

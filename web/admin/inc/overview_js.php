@@ -26,6 +26,7 @@ var adminMail;
 var adminLabel;
 var parkContainer;
 var idp_id;
+var post_csrf_token= "<?php echo $_SESSION['csrf_token']; ?>";
 
 function invite_admin() {
 pressedButton.removeClass('pressed');
@@ -58,7 +59,7 @@ sendButton = $("<button>");
     parkContainer.append(cancelButton);
     pressedButton.show();
     $.post("inc/sendinvite.inc.php", 
-    {inst: idp_id,  mailaddr: em},
+    {inst: idp_id,  mailaddr: em, post_csrf_token: post_csrf_token},
     function(data) {
     j = $.parseJSON(data);
     if(j.status == 1)
@@ -117,7 +118,7 @@ sendButton = $("<button>");
                 var idp_name = $("#idp_name").val();
 
                 $.post("inc/sendinvite.inc.php", 
-                {name: idp_name,  mailaddr: em, country: c },
+                {name: idp_name,  mailaddr: em, country: c, post_csrf_token: post_csrf_token},
                 function(data) {
                 j = $.parseJSON(data);
                 if(j.status == 1)

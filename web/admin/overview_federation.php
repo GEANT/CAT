@@ -367,9 +367,9 @@ $wizard->setMessages();
                         <td>".sprintf(_("Diagnose reachability and connection parameters of any %s %s"), \config\ConfAssistant::CONSORTIUM['display_name'], $uiElements->nomenclatureIdP)."</td>
                         <td><form method='post' action='../diag/action_realmcheck.php' accept-charset='UTF-8'>
                               <input type='hidden' name='comefrom' id='comefrom' value='$link'/>
-                              <button id='realmcheck' style='cursor:pointer;' type='submit'>"._("Go!")."</button>
-                                  <?php \core\Nonce::secureForm(); ?>
-                            </form>
+                              <button id='realmcheck' style='cursor:pointer;' type='submit'>"._("Go!")."</button>"
+                                 .\core\Security::secureForm(true)
+                            ."</form>
                         </td>
                     </tr>
                     </table>";
@@ -674,9 +674,9 @@ $wizard->setMessages();
                                   <form method='post' class='popupRedirect' action='inc/manageAdmins.inc.php?inst_id=".$index."' accept-charset='UTF-8'>
                                       <button type='submit' style='vertical-align:middle'>" .$adminIcon."&nbsp;&nbsp;".
                     _("Add/Remove Administrators")."
-                                      </button>
-                                      <?php \core\Nonce::secureForm(); ?>
-                                  </form>
+                                      </button>"
+                                      .\core\Security::secureForm(true)
+                                  ."</form>
                                 </div>";
                 }
                 echo "</td>";
@@ -685,9 +685,9 @@ $wizard->setMessages();
                     echo "<div style='white-space: nowrap;'>
                                   <form method='post' class='popupRedirect' action='inc/manageType.inc.php?inst_id=".$index."' accept-charset='UTF-8'>
                                       <button type='submit' style='vertical-align:middle; width:8ex'>".$idp_instance->type."
-                                      </button>
-                                      <?php \core\Nonce::secureForm(); ?>
-                                  </form>
+                                      </button>"
+                                      .\core\Security::secureForm(true)
+                                  ."</form>
                                 </div>";
                 }
                 echo "</td>";

@@ -309,7 +309,7 @@ $end = $langInstance->rtl ? "left" : "right";
                              <form action='inc/sendinvite.inc.php?inst_id=<?php echo $the_inst->identifier; ?>' method='post' class='popupRedirect' accept-charset='UTF-8'>
                     <input type="hidden" name="mailaddr" value="<?php echo $_SESSION['auth_email'];?>"/>
                     <input type="hidden" name="self_registration"/>
-                    <button type='submit' name='submitbutton' class='self-service' id='submintbutton_<?php echo $id; ?>' onclick='document.getElementById("spin").style.display = "block"' value='<?php echo \web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Upgrade access"); ?></button><?php print $wizard->displayHelpText($helpText, 'near');?><span style='display: none; font-weight: bold' class='token_confirm' id='token_confirm_<?php echo $id; ?>'><?php echo _("Token sent")?></span>
+                    <button type='submit' name='submitbutton' class='self-service' id='submintbutton_<?php echo $id; ?>' value='<?php echo \web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Upgrade access"); ?></button><?php print $wizard->displayHelpText($helpText, 'near');?><span style='display: none; font-weight: bold' class='token_confirm' id='token_confirm_<?php echo $id; ?>'><?php echo _("Token sent")?></span>
                     <?php \core\Security::secureForm(); ?>
                              </form>  
                             <?php
@@ -423,7 +423,7 @@ $end = $langInstance->rtl ? "left" : "right";
                 <form class='popupRedirect' action='inc/sendinvite.inc.php?inst_id=<?php echo $id; ?>' method='post' accept-charset='UTF-8'>
                     <input type="hidden" name="mailaddr" value="<?php echo $_SESSION['auth_email'];?>"/>
                     <input type="hidden" name="self_registration"/>
-                    <button type='submit' name='submitbutton' class='self-service' id='submintbutton_<?php echo $id; ?>' onclick='document.getElementById("spin").style.display = "block"' value='<?php echo \web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Send token"); ?></button><span style='display: none; font-weight: bold' class='token_confirm' id='token_confirm_<?php echo $id; ?>'><?php echo _("Token sent")?></span>
+                    <button type='submit' name='submitbutton' class='self-service' id='submintbutton_<?php echo $id; ?>' value='<?php echo \web\lib\common\FormElements::BUTTON_SAVE; ?>'><?php echo _("Send token"); ?></button><span style='display: none; font-weight: bold' class='token_confirm' id='token_confirm_<?php echo $id; ?>'><?php echo _("Token sent")?></span>
                     <?php \core\Security::secureForm(); ?>
                 </form>    
                 </div></td></tr>

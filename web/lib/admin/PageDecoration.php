@@ -223,7 +223,6 @@ class PageDecoration extends \core\common\Entity {
         }
         $retval .= $this->sidebar($advancedControls);
         $retval .= "</div><!--secondrow--><div id='thirdrow'>";
-        $retval .= $_SESSION['csrf_token']."<p>" ;
         \core\common\Entity::outOfThePotatoes();
         return $retval;
     }

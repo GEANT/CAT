@@ -23,6 +23,7 @@
 require_once dirname(dirname(dirname(dirname(__FILE__)))) . "/config/_config.php";
 
 $auth = new \web\lib\admin\Authentication();
+\core\Security::verifySessionToken();
 $auth->rejectNonAuthenticated();
 $languageInstance = new \core\common\Language();
 $uiElements = new web\lib\admin\UIElements();
