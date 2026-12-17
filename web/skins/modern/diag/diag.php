@@ -612,7 +612,7 @@ require dirname(__DIR__) . '/diag/js/diag_js.php';
                         $('#realm_by_select').show();
                         $('#position_info').show();
                         reset_footer();
-                        showInfo(result, title);
+                        showInfo(JSON.stringify({text: result}), title);
                     }  
                 },
                 error: function (error) {
@@ -712,7 +712,7 @@ require dirname(__DIR__) . '/diag/js/diag_js.php';
                         result = result + '<tr><td>' + <?php echo '"' . _("How to contact the user") . '"'; ?> +'</td><td>' + data.cdetails + '</td></tr>';
                     }
                     result = result + '</div>';
-                    showInfo(result, title);
+                    showInfo(JSON.stringify({text: result}), title);
                 }
             },
             error: function (error) {

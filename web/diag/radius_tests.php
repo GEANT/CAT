@@ -47,23 +47,23 @@ function disp_name($eap)
 const VALID_TEST_TYPES = ['udp_login', 'udp', 'capath', 'clients', 'openroamingcapath', 'openroamingclients'];
 
 $frag = 1;
-if (isset($_REQUEST['frag']) && $_REQUEST['frag'] == 0 ) {
+if (isset($_POST['frag']) && $_POST['frag'] == 0 ) {
     $frag = 0;
 }
 $user_cert = '';
-if (isset($_REQUEST['usercert']) && $_REQUEST['usercert'] != '') {
-    $user_cert = $_REQUEST['usercert'];
+if (isset($_POST['usercert']) && $_POST['usercert'] != '') {
+    $user_cert = $_POST['usercert'];
 }
 $user_cert_pass = '';
-if (isset($_REQUEST['usercertpass']) && $_REQUEST['usercertpass'] != '' && is_string($_REQUEST['usercertpass'])) {
-    $user_cert_pass = $validator->noSpecialChars($_REQUEST['usercertpass']);
+if (isset($_POST['usercertpass']) && $_POST['usercertpass'] != '' && is_string($_POST['usercertpass'])) {
+    $user_cert_pass = $validator->noSpecialChars($_POST['usercertpass']);
 }
-if (!isset($_REQUEST['test_type']) || !$_REQUEST['test_type']) {
+if (!isset($_POST['test_type']) || !$_POST['test_type']) {
     throw new Exception("No test type specified!");
 }
 $test_type = 'INVALID'; // will throw Exception if not replaced with correct
 foreach (VALID_TEST_TYPES as $index => $oneType) {
-    if ($_REQUEST['test_type'] == $oneType) {
+    if ($_POST['test_type'] == $oneType) {
         $test_type = VALID_TEST_TYPES[$index]; // from constant -> definitely not user-tainted
     }
 }
@@ -78,8 +78,8 @@ if ($check_realm === FALSE) {
     throw new Exception("Invalid realm was submitted!");
 }
 
-if (isset($_REQUEST['profile_id'])) {
-    $my_profile = $validator->existingProfile($_REQUEST['profile_id']);
+if (isset($_POST['profile_id'])) {
+    $my_profile = $validator->existingProfile($_POST['profile_id']);
     if (!$my_profile instanceof \core\ProfileRADIUS) {
         throw new Exception("RADIUS Tests can only be performed on RADIUS Profiles (d'oh!)");
     }
@@ -87,8 +87,8 @@ if (isset($_REQUEST['profile_id'])) {
 } else {
     $my_profile = NULL;
     $outer = '';
-    if (isset($_REQUEST['outer_user'])) {
-        $outer = $validator->syntaxConformUser($_REQUEST['outer_user']);
+    if (isset($_POST['outer_user'])) {
+        $outer = $validator->syntaxConformUser($_POST['outer_user']);
     }
     $testsuite = new \core\diag\RADIUSTests($check_realm, $outer.'@'.$check_realm);
 }
@@ -107,7 +107,7 @@ if (filter_input(INPUT_GET, 'token')) {
 }
 
 $ssltest = -1;
-if (isset($_REQUEST['ssltest'])) {
+if (isset($_POST['ssltest'])) {
     $ssltest = filter_input(INPUT_GET, 'ssltest', FILTER_SANITIZE_NUMBER_INT) ?? filter_input(INPUT_POST, 'ssltest', FILTER_SANITIZE_NUMBER_INT);
 }
 
@@ -143,20 +143,20 @@ switch ($test_type) {
         $i = 0;
         $returnarray['hostindex'] = $hostindex;
         $eaps = $my_profile->getEapMethodsinOrderOfPreference(1);
-        $user_name = $validator->syntaxConformUser(isset($_REQUEST['username']) && $_REQUEST['username'] ? $_REQUEST['username'] : "");
+        $user_name = $validator->syntaxConformUser(isset($_POST['username']) && $_POST['username'] ? $_POST['username'] : "");
         $user_name = $validator->noSpecialChars($user_name);
-        $outer_user_name = $validator->syntaxConformUser(isset($_REQUEST['outer_username']) && $_REQUEST['outer_username'] ? $_REQUEST['outer_username'] : $user_name);
+        $outer_user_name = $validator->syntaxConformUser(isset($_POST['outer_username']) && $_POST['outer_username'] ? $_POST['outer_username'] : $user_name);
         $outer_user_name = $validator->noSpecialChars($outer_user_name);
         $testsuite->setOuterIdentity($outer_user_name);
         $user_password = '';
-        if (isset($_REQUEST['password']) && is_string($_REQUEST['password'])) {
-            $user_password = $validator->noSpecialChars($_REQUEST['password']);
+        if (isset($_POST['password']) && is_string($_POST['password'])) {
+            $user_password = $validator->noSpecialChars($_POST['password']);
         }
         $returnarray['result'] = [];
         foreach ($eaps as $eap) {
             $run_test = TRUE;
             if ($eap->getIntegerRep() == \core\common\EAP::INTEGER_TLS) {
-                if (!(isset($_REQUEST['privkey_pass']) && isset($_FILES['cert']['tmp_name'])) && !($user_cert && $user_cert_pass)) {
+                if (!(isset($_POST['privkey_pass']) && isset($_FILES['cert']['tmp_name'])) && !($user_cert && $user_cert_pass)) {
                     $testresult = \core\diag\RADIUSTests::RETVAL_INCOMPLETE_DATA;
                     $run_test = FALSE;
                     continue;
@@ -167,7 +167,7 @@ switch ($test_type) {
                         throw new Exception("PKCS12 file has wrong size");
                     }
                     $clientcertdata = file_get_contents($_FILES['cert']['tmp_name']);
-                    $privkey_pass = isset($_REQUEST['privkey_pass']) && $_REQUEST['privkey_pass'] && is_string($_REQUEST['privkey_pass']) ? $_REQUEST['privkey_pass'] : ""; //!!
+                    $privkey_pass = isset($_POST['privkey_pass']) && $_POST['privkey_pass'] && is_string($_POST['privkey_pass']) ? $_POST['privkey_pass'] : ""; //!!
                     $clientcertdata = $validator->Pkcs12($clientcertdata, $privkey_pass);
                 } else {
                     if ($user_cert != '') {
@@ -176,7 +176,7 @@ switch ($test_type) {
                     }
                 }
                 if ($clientcertdata != '') {
-                    if (isset($_REQUEST['tls_username']) && $_REQUEST['tls_username']) {
+                    if (isset($_POST['tls_username']) && $_POST['tls_username']) {
                         $tls_username = $validator->syntaxConformUser(htmlspecialchars(strip_tags(filter_input(INPUT_POST, 'tls_username'))));
                     } else {
                         if (openssl_pkcs12_read($clientcertdata, $certs, $privkey_pass)) {
