@@ -508,11 +508,11 @@ $end = $langInstance->rtl ? "left" : "right";
                 });
             }
             o = o + cert_data + '</table>';
-            fullmsg = '<strong><img style="position: relative; top: 2px;" src="' + icons[v.level] + '"><span style="position: relative; top: -5px; <?php echo $start; ?>: 1em">' + v.eap;
+            fullmsg = '<img style="position: relative; top: 2px;" src="' + icons[v.level] + '"><span style="position: relative; top: -5px; <?php echo $start; ?>: 1em"><strong>' + v.eap + '</strong>';
             if (v.server != 0 && v.time_millisec != undefined) {
-                fullmsg = fullmsg + ' &ndash; <?php printf(_("elapsed time: %sms."), "'+v.time_millisec+'&nbsp;") ?></span></strong><div class="more" style="padding-<?php echo $start; ?>: 40px"><div class="morecontent"><div style="display:none; background: #eee;">' + o + '</div><a href="" class="morelink">' + moretext + '</a></div></div>';
+                fullmsg = fullmsg + ' &ndash; <?php printf(_("elapsed time: %sms."), "'+v.time_millisec+'&nbsp;") ?></span><div class="more" style="padding-<?php echo $start; ?>: 40px"><div class="morecontent"><div style="display:none; background: #eee;">' + o + '</div><a href="" class="morelink">' + moretext + '</a></div></div>';
             } else {
-                fullmsg = fullmsg + ' &ndash; ' + v.message;
+                fullmsg = fullmsg + ' &ndash; ' + v.message + '</span><br>';
             }   
             $("#eap_test" + data.hostindex).append(fullmsg);
         });
@@ -585,8 +585,9 @@ $.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout,  data:{te
         }
           if (caller == 'udp_login') {
             running_ajax_stat--;
-            $("#live_src" + this.hostindex + "_img").attr('src', icons[L_ERROR]);
-            $("#eap_test" + this.hostindex).append('<strong>'+connection_timeout+'</strong>');
+            $("#live_src" + this.hostindex + "_img").hide();
+            //$("#live_src" + this.hostindex + "_img").attr('src', icons[L_ERROR]);
+            $("#eap_test" + this.hostindex).append('<img style="position: relative; top: 2px;" src="' + icons[L_ERROR] + '"><span style="position: relative; top: -5px; left: 1em"><strong>' + connection_timeout + '</strong></span>');
         }
         if (caller == 'clients' || caller == 'capath') {
             if (this.openroaming == true) {
@@ -1025,7 +1026,7 @@ $.ajax({url:'radius_tests.php', method: 'POST', timeout: ajax_timeout,  data:{te
                         foreach (\config\Diagnostics::RADIUSTESTS['UDP-hosts'] as $hostindex => $host) {
                             print "<hr>";
                             printf(_("Testing from: %s"), "<strong>".\config\Diagnostics::RADIUSTESTS['UDP-hosts'][$hostindex]['display_name']."</strong>");
-                            print "<span style='position:relative'><img src='../resources/images/icons/loading51.gif' id='live_src".$hostindex."_img' style='width:24px; position: absolute; $start: 20px; bottom: 0px; '></span>";
+                            print "<span style='position:relative; top: 4px;'><img src='../resources/images/icons/loading51.gif' id='live_src".$hostindex."_img' style='width:24px; position: absolute; $start: 20px; bottom: 0px; '></span>";
                             print "<div id='eap_test$hostindex' class='eap_test_results'></div>";
                         }
                         echo "</div>";
