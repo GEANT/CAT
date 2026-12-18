@@ -324,10 +324,12 @@ class RADIUSTests extends AbstractTest {
         if ($validFrom > $now || $validTo < $now) {
             $returnarray[] = RADIUSTests::CERTPROB_OUTSIDE_VALIDITY_PERIOD;
         }
-        $addCertCrlResult = $this->addCrltoCert($intermediateCa);
+/*        $addCertCrlResult = $this->addCrltoCert($intermediateCa);
         if ($addCertCrlResult !== 0 && $serverCert) {
             $returnarray[] = $addCertCrlResult;
         }
+ * 
+ */
 
         return $returnarray;
     }
