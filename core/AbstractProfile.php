@@ -646,6 +646,9 @@ abstract class AbstractProfile extends EntityWithDBProperties
         $finalarray = [];
         $devlist = \devices\Devices::listDevices($this->identifier);
         foreach ($returnarray as $devId => $count) {
+            if (isset($devlist[$devId]['options']['hidden']) && $devlist[$devId]['options']['hidden'] > 0) {
+                continue;
+            }
             if (isset($devlist[$devId])) {
                 $finalarray[$devlist[$devId]['display']]['current'] = $count;
             }
