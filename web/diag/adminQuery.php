@@ -25,7 +25,6 @@ $languageInstance->setTextDomain("diagnostics");
 $loggerInstance = new \core\common\Logging();
 // only enable this during development - it allows random junk to be logged 
 // without any control!
-// $loggerInstance->debug(4, $_REQUEST);
 $o = new stdClass();
 $data = filter_input(INPUT_GET, 'data');
 if ($data !== FALSE) {
