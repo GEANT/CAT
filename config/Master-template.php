@@ -91,15 +91,6 @@ class Master
 
         ];
         
-        const FUNCTIONALITY_FLAGS = [
-            /**
-             * this is flag allowing to point to the system that only one service
-             * is in operation allowed values are:
-             * NULL, 'MSP' 'MIDP', 'RADIUS'
-             * only NULL and 'MSP' are used at the moment
-             */
-            'SINGLE_SERVICE' => NULL,
-        ];
         /**
          * Various paths.
          * logdir: directory where all logs will be written to (debug and audit logs)
