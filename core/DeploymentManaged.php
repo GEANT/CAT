@@ -824,13 +824,14 @@ class DeploymentManaged extends AbstractDeployment
             return NULL;
         }
         $timeout = 10;
-        curl_setopt($ch, CURLOPT_URL, 'http://'.$host);
+        curl_setopt($ch, CURLOPT_USERAGENT, "CAT-ManagedSP");
+        curl_setopt($ch, CURLOPT_URL, 'http://'.$host.':'.\config\Master::MANAGEDSP['radiusconfigport']);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
         curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
         curl_exec($ch);
         $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
-        if ($http_code == 200) {
+        if ($http_code === 200) {
             return 1;
         }
         return 0;
@@ -892,18 +893,19 @@ class DeploymentManaged extends AbstractDeployment
     public function checkRADIUSHostandConfigDaemon()
     {
         $res = array();
-        if ($this->radius_status_1 == \core\AbstractDeployment::RADIUS_FAILURE) {
-            $res[1] = $this->checkURL(1);
-            if ($res[1]) {
+        //if ($this->radius_status_1 == \core\AbstractDeployment::RADIUS_FAILURE) {
+        $res[1] = $this->checkURL(1);
+	/*
+        if ($res[1]) {
                 $res[1] = $this->testRADIUSHost(1);
-            }
         }
-        if ($this->radius_status_2 == \core\AbstractDeployment::RADIUS_FAILURE) {
-            $res[2] = $this->checkURL(2);
-            if ($res[2]) {
-                $res[2] = $this->testRADIUSHost(2);
-            }
+	 */
+        $res[2] = $this->checkURL(2);
+	/*
+        if ($res[2]) {
+             $res[2] = $this->testRADIUSHost(2);
         }
+	 */
         return $res;
     }
 
@@ -916,6 +918,7 @@ class DeploymentManaged extends AbstractDeployment
      */
     public function setRADIUSconfig($onlyone = 0, $notify = 0, $torevoke = "")
     {
+        $availability = $this->checkRADIUSHostandConfigDaemon(); 
         $toPost = ($onlyone ? array($onlyone => '') : array(1 => '', 2 => ''));
         if ($torevoke != '') {
             $toPostTemplate = 'instid='.$this->institution.'&deploymentid='.$this->identifier.
@@ -952,6 +955,13 @@ class DeploymentManaged extends AbstractDeployment
         $response = array();
         foreach ($toPost as $key => $value) {
             $this->loggerInstance->debug(1, 'toPost ' . $toPost[$key] . "\n");
+	    if ($availability[$key] == 0) {
+		    $requestfile = dirname(dirname(__FILE__))."/var/to_radius/".$key."-".$this->identifier."-".$this->institution."-".
+			    time().".request";
+		    file_put_contents($requestfile, $toPost[$key]);
+                    $response['res['.$key.']'] = 'OK';
+	            continue;
+	    }
             // temporarily one server $response['res[' . $key . ']'] = $this->sendToRADIUS($key, $toPost[$key]);
             /*if ($key == 2) {
                 $response['res[2]'] = 'OK'; 

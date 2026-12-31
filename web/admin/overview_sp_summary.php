@@ -67,7 +67,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg, $editMod
     $radius_status[1] = $deploymentObject->radius_status_2;
     $cacert = file_get_contents(ROOT .  "/config/ManagedSPCerts/eduroamSP-CA.pem");
     $retry = $deploymentObject->checkRADIUSHostandConfigDaemon();
-    $isradiusready = radius_ready($deploymentObject);
+    $isradiusready = true;
     if (is_array($retry)) {
         foreach ($retry as $id => $stat) {
             if ($stat) {
@@ -288,23 +288,6 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg, $editMod
  */
 function displayClassicHotspotPropertyWidget($deploymentObject) {
     
-}
-
-/**
- * checks if both RADIUS servers are ready to accept reconfiguration requests
- * 
- * 
- */
-function radius_ready($dsp) {
-    foreach (array($dsp->host1_v4, $dsp->host2_v4) as $host) {
-        $connection = @fsockopen($host, \config\Master::MANAGEDSP['radiusconfigport']);
-        if (is_resource($connection)) {
-           fclose($connection);
-        } else {
-           return false;
-        }
-    }
-    return true;
 }
 
 ?>

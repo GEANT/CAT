@@ -138,8 +138,10 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg, $editMod
     $radius_status[0] = $deploymentObject->radius_status_1;
     $radius_status[1] = $deploymentObject->radius_status_2;
     $cacert = file_get_contents(ROOT .  "/config/ManagedSPCerts/eduroamSP-CA.pem");
-    $retry = $deploymentObject->checkRADIUSHostandConfigDaemon();
-    $isradiusready = radius_ready($deploymentObject);
+    //$retry = $deploymentObject->checkRADIUSHostandConfigDaemon();
+    //$radiusres = radius_ready($deploymentObject);
+    $isradiusready = true;
+    /*
     if (is_array($retry)) {
         foreach ($retry as $id => $stat) {
             if ($stat) {
@@ -147,6 +149,7 @@ function displayDeploymentPropertyWidget(&$deploymentObject, $errormsg, $editMod
             }
         }
     }    
+    */
     ?>
     <div style='display: table-row_id;'>
         <div class='profilebox' id="profilebox_<?php echo $depId;?>" style='display: table-cell;'>
@@ -771,15 +774,17 @@ function radius_ready($dsp) {
     } else {
         $hosts[] = $dsp->host2_v4;
     }
+    $res = [];
     foreach ($hosts as $host) {
-        $connection = @fsockopen($host, \config\Master::MANAGEDSP['radiusconfigport']);
+        $connection = @fsockopen($host, \config\Master::MANAGEDSP['radiusconfigport'],  $errno, $errstr, 2);
         if (is_resource($connection)) {
            fclose($connection);
+	   $res[] = 1;
         } else {
-           return false;
+           $res[] = 0;
         }
     }
-    return true;
+    return $res;
 }
 
 ?>
