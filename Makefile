@@ -1,4 +1,4 @@
-VERSION = CAT-2.2.3
+VERSION = 2.2.3
 WLANSetEAPUserData = devices/ms/Files/WLANSetEAPUserData
 .PHONY: translation
 
@@ -58,11 +58,11 @@ WLANSetEAPUserData:
 	rm ${WLANSetEAPUserData}/WLANSetEAPUserData-1.1.zip
 
 js_links:
-	php utils/mk_js_links.php web/admin/js
+	php utils/mk_js_links.php $(VERSION) web/admin/js
 
 distribution: all
 	git submodule update --init devices/ms/Files/GEANTLink
 	find . -name \*.po~ -exec rm {} \;
 	find . -name svn-commit.tmp -exec rm {} \;
 	rm -R -f build vendor phpcs.xml NewFolder nbproject .tx config/config-master.php config/config-confassistant.php config/config-diagnostics.php devices/Devices.php .codeclimate.yml .git .github .scrutinizer.yml .gitignore .gitmodules core/simpleSAMLphp core/PHPMailer core/PHPUnit core/GeoIP2
-	tar -cvjf ../$(VERSION).tar.bz2 --show-transformed-names --exclude-vcs --xform 's/^\.\(\/\)/$(VERSION)\1/' .
+	tar -cvjf ../CAT-$(VERSION).tar.bz2 --show-transformed-names --exclude-vcs --xform 's/^\.\(\/\)/CAT-$(VERSION)\1/' .

@@ -25,13 +25,17 @@
  * 
  * @author Tomasz Wolniewicz <twoln@umk.pl>
  */
-require_once dirname(__DIR__)."/config/_config.php";
 
 if (! isset($argv[1])) {
+    echo "No version provided\n";
+    exit(1);
+}
+if (! isset($argv[2])) {
     echo "No directory name provided\n";
     exit(1);
 }
-$directory = $argv[1];
+$catVersion = $argv[1];
+$directory = $argv[2];
 if (!is_dir($directory)) {
     echo "Provided path does not point to a directory\n";
     exit;
@@ -42,7 +46,6 @@ if (!chdir($directory)) {
 }
 
 $files = scandir('.');
-$catVersion = \core\CAT::catVersion();
 
 foreach ($files as $file) {
     $pathInfo = pathinfo($file);
