@@ -93,7 +93,7 @@ class IdPlist extends common\Entity
                     $value = $keyword['value'];
                     $keywords[$keyword['lang']] = $keyword['value'];
                     $keywords[$keyword['lang'].'_7'] =
-                        iconv('UTF-8', 'ASCII//TRANSLIT', $value);
+                        transliterator_transliterate('Any-Latin; Latin-ASCII', $value);
                 }
                 
                 foreach ($options['altnames'] as $keyword) {
@@ -407,7 +407,7 @@ class IdPlist extends common\Entity
             $value = $keyword['value'];
             $keywords[$keyword['lang']] = $keyword['value'];
             $keywords[$keyword['lang'].'_7'] =
-                    iconv('UTF-8', 'ASCII//TRANSLIT', $value);
+                    transliterator_transliterate('Any-Latin; Latin-ASCII', $value);
         }
         $keywords_final = array_unique($keywords);
         if (!empty($keywords_final)) {
