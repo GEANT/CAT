@@ -522,6 +522,9 @@ class UserAPI extends CAT
             }
         }
 // the device has not been specified or not specified correctly, try to detect if from the browser ID
+        if (!isset($_SERVER['HTTP_USER_AGENT'])) {
+            return false;
+        }
         $browser = htmlspecialchars(strip_tags($_SERVER['HTTP_USER_AGENT']), ENT_QUOTES);
         $this->loggerInstance->debug(4, "HTTP_USER_AGENT=$browser\n");
         foreach ($Dev as $devId => $device) {
@@ -534,7 +537,7 @@ class UserAPI extends CAT
             }
         }
         $this->loggerInstance->debug(2, "Unrecognised system: $browser\n");
-        return FALSE;
+        return false;
     }
 
     /**

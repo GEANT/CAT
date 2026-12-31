@@ -93,7 +93,8 @@ class IdP extends EntityWithDBProperties
         $idp = $this->databaseHandle->exec("SELECT inst_id, country,external_db_syncstate, type FROM institution WHERE inst_id = $this->identifier");
         // SELECT -> returns resource, not boolean
         if (!$instQuery = mysqli_fetch_object(/** @scrutinizer ignore-type */ $idp)) {
-            throw new Exception("IdP $this->identifier not found in database!");
+            \core\common\Logging::debug_s(2, "IdP $this->identifier not found in database!; called by ".$_SERVER['REMOTE_ADDR']."\n");
+            exit;
         }
 
         $this->federation = $instQuery->country;

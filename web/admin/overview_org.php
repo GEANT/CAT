@@ -563,6 +563,9 @@ foreach ($or as $optIndex) {
                             if (!isset($count['monthly'])) {
                                 $count['monthly'] = 0;
                             }
+                            if (!isset($count['current'])) {
+                                $count['current'] = 0;
+                            }
                                 echo "<tr><td><strong>$dev</strong></td><td>".$count['current']."</td><td>".$count['monthly']."</td></tr>";
                         }
                         ?>

@@ -440,8 +440,8 @@ abstract class AbstractProfile extends EntityWithDBProperties
         $profile = $this->databaseHandle->exec("SELECT inst_id FROM profile WHERE profile_id = ?", "i", $profileIdRaw);
         // SELECT always yields a resource, never a boolean
         if ($profile->num_rows == 0) {
-            $this->loggerInstance->debug(2, "Profile $profileIdRaw not found in database!\n");
-            throw new Exception("Profile $profileIdRaw not found in database!");
+            \core\common\Logging::debug_s(2, "Profile $profileIdRaw not found in database!; called by ".$_SERVER['REMOTE_ADDR']."\n");
+            exit;
         }
         $this->identifier = $profileIdRaw;
         $profileQuery = mysqli_fetch_object(/** @scrutinizer ignore-type */ $profile);

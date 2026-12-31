@@ -619,9 +619,6 @@ class CAT extends \core\common\Entity
      */
     public static function sessionStart()
     {
-
-
-
         $loggerInstance = new \core\common\Logging();
         if (php_sapi_name() === 'cli') {
             return;
