@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eduroam CAT\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-01 12:55+0200\n"
+"POT-Creation-Date: 2026-12-31 12:20+0100\n"
 "PO-Revision-Date: 2011-10-27 11:00+0000\n"
 "Last-Translator: Raiya Al Rashdi <raiya@omren.om>, 2020,2022-2024\n"
 "Language-Team: Arabic (http://app.transifex.com/eduroam_devel/cat/language/"
@@ -95,297 +95,297 @@ msgid ""
 msgstr ""
 "نجحت التشخيصات الأولية المتعلقة بجزء DNS من OpenRoaming (بما في ذلك DNSSEC)."
 
-#: core/CAT.php:144
+#: core/CAT.php:145
 msgid "Andorra"
 msgstr "أندورا"
 
-#: core/CAT.php:145
+#: core/CAT.php:146
 msgid "Austria"
 msgstr "النمسا"
 
-#: core/CAT.php:146
+#: core/CAT.php:147
 msgid "Belgium"
 msgstr "بلجيكا"
 
-#: core/CAT.php:147
+#: core/CAT.php:148
 msgid "Bulgaria"
 msgstr "بلغاريا"
 
-#: core/CAT.php:148
+#: core/CAT.php:149
 msgid "Cyprus"
 msgstr "قبرص"
 
-#: core/CAT.php:149
+#: core/CAT.php:150
 msgid "Czech Republic"
 msgstr "جمهورية التشيك"
 
-#: core/CAT.php:150
+#: core/CAT.php:151
 msgid "Denmark"
 msgstr "الدنمارك"
 
-#: core/CAT.php:151
+#: core/CAT.php:152
 msgid "Estonia"
 msgstr "استونيا"
 
-#: core/CAT.php:152
+#: core/CAT.php:153
 msgid "Finland"
 msgstr "فنلندا"
 
-#: core/CAT.php:153
+#: core/CAT.php:154
 msgid "France"
 msgstr "فرنسا"
 
-#: core/CAT.php:154
+#: core/CAT.php:155
 msgid "Germany"
 msgstr "ألمانيا"
 
-#: core/CAT.php:155
+#: core/CAT.php:156
 msgid "Greece"
 msgstr "اليونان"
 
-#: core/CAT.php:156
+#: core/CAT.php:157
 msgid "Croatia"
 msgstr "كرواتيا"
 
-#: core/CAT.php:157
+#: core/CAT.php:158
 msgid "Ireland"
 msgstr "أيرلندا"
 
-#: core/CAT.php:158
+#: core/CAT.php:159
 msgid "Iceland"
 msgstr "أيسلندا"
 
-#: core/CAT.php:159
+#: core/CAT.php:160
 msgid "Italy"
 msgstr "إيطاليا"
 
-#: core/CAT.php:160
+#: core/CAT.php:161
 msgid "Hungary"
 msgstr "هنغاريا"
 
-#: core/CAT.php:161
+#: core/CAT.php:162
 msgid "Kosovo"
 msgstr ""
 
-#: core/CAT.php:162
+#: core/CAT.php:163
 msgid "Luxembourg"
 msgstr "لوكسمبورغ"
 
-#: core/CAT.php:163
+#: core/CAT.php:164
 msgid "Latvia"
 msgstr "لاتفيا"
 
-#: core/CAT.php:164
+#: core/CAT.php:165
 msgid "Lithuania"
 msgstr "ليتوانيا"
 
-#: core/CAT.php:165
+#: core/CAT.php:166
 msgid "Macedonia"
 msgstr "مقدونيا"
 
-#: core/CAT.php:166
+#: core/CAT.php:167
 msgid "Serbia"
 msgstr "صربيا"
 
-#: core/CAT.php:167
+#: core/CAT.php:168
 msgid "Netherlands"
 msgstr "هولندا"
 
-#: core/CAT.php:168
+#: core/CAT.php:169
 msgid "Norway"
 msgstr "النرويج"
 
-#: core/CAT.php:169
+#: core/CAT.php:170
 msgid "Poland"
 msgstr "بولندا"
 
-#: core/CAT.php:170
+#: core/CAT.php:171
 msgid "Portugal"
 msgstr "البرتغال"
 
-#: core/CAT.php:171
+#: core/CAT.php:172
 msgid "Romania"
 msgstr "رومانيا"
 
-#: core/CAT.php:172
+#: core/CAT.php:173
 msgid "Slovenia"
 msgstr "سلوفينيا"
 
-#: core/CAT.php:173
+#: core/CAT.php:174
 msgid "Spain"
 msgstr "إسبانيا"
 
-#: core/CAT.php:174
+#: core/CAT.php:175
 msgid "Sweden"
 msgstr "السويد"
 
-#: core/CAT.php:175
+#: core/CAT.php:176
 msgid "Slovakia"
 msgstr "سلوفاكيا"
 
-#: core/CAT.php:176
+#: core/CAT.php:177
 msgid "Switzerland"
 msgstr "سويسرا"
 
-#: core/CAT.php:177
+#: core/CAT.php:178
 msgid "Turkey"
 msgstr "تركيا"
 
-#: core/CAT.php:178 core/CAT.php:380
+#: core/CAT.php:179 core/CAT.php:381
 msgid "United Kingdom"
 msgstr "المملكة المتحدة"
 
-#: core/CAT.php:180
+#: core/CAT.php:181
 msgid "Australia"
 msgstr "أستراليا"
 
-#: core/CAT.php:181
+#: core/CAT.php:182
 msgid "Canada"
 msgstr "كندا"
 
-#: core/CAT.php:182
+#: core/CAT.php:183
 msgid "Israel"
 msgstr "إسرائيل"
 
-#: core/CAT.php:183
+#: core/CAT.php:184
 msgid "Japan"
 msgstr "اليابان"
 
-#: core/CAT.php:184
+#: core/CAT.php:185
 msgid "New Zealand"
 msgstr "نيوزيلاندا"
 
-#: core/CAT.php:185
+#: core/CAT.php:186
 msgid "U.S.A."
 msgstr "الولايات المتحدة الأمريكية"
 
-#: core/CAT.php:186
+#: core/CAT.php:187
 msgid "Brazil"
 msgstr "البرازيل"
 
-#: core/CAT.php:187
+#: core/CAT.php:188
 msgid "Chile"
 msgstr "تشيلي"
 
-#: core/CAT.php:188
+#: core/CAT.php:189
 msgid "Peru"
 msgstr "بيرو"
 
-#: core/CAT.php:189
+#: core/CAT.php:190
 msgid "Venezuela"
 msgstr "فنزويلا"
 
-#: core/CAT.php:190
+#: core/CAT.php:191
 msgid "Default"
 msgstr "إفتراضي"
 
-#: core/CAT.php:191
+#: core/CAT.php:192
 msgid "Armenia"
 msgstr "أرمينيا"
 
-#: core/CAT.php:192
+#: core/CAT.php:193
 msgid "Azerbaijan"
 msgstr "أذربيجان"
 
 #. 'BY' => ['name'=>_("Belarus")],
-#: core/CAT.php:194
+#: core/CAT.php:195
 msgid "Ecuador"
 msgstr "الإكوادور"
 
-#: core/CAT.php:195
+#: core/CAT.php:196
 msgid "Hong Kong"
 msgstr "هونج كونج"
 
-#: core/CAT.php:196
+#: core/CAT.php:197
 msgid "Kenya"
 msgstr "كينيا"
 
-#: core/CAT.php:197
+#: core/CAT.php:198
 msgid "Kyrgyzstan"
 msgstr "قرغيزستان"
 
-#: core/CAT.php:198
+#: core/CAT.php:199
 msgid "Korea"
 msgstr "كوريا"
 
-#: core/CAT.php:199
+#: core/CAT.php:200
 msgid "Kazakhstan"
 msgstr "كازاخستان"
 
-#: core/CAT.php:200
+#: core/CAT.php:201
 msgid "Morocco"
 msgstr "المغرب"
 
-#: core/CAT.php:201
+#: core/CAT.php:202
 msgid "Moldova"
 msgstr "مولدوفا"
 
-#: core/CAT.php:202
+#: core/CAT.php:203
 msgid "Montenegro"
 msgstr "الجبل الأسود"
 
-#: core/CAT.php:203
+#: core/CAT.php:204
 msgid "Macau"
 msgstr "ماكاو"
 
-#: core/CAT.php:204
+#: core/CAT.php:205
 msgid "Malta"
 msgstr "مالطا"
 
 #. 'RU' => ['name'=>_("Russia")],
-#: core/CAT.php:206
+#: core/CAT.php:207
 msgid "Singapore"
 msgstr "سنغافورة"
 
-#: core/CAT.php:207
+#: core/CAT.php:208
 msgid "Thailand"
 msgstr "تايلاند"
 
-#: core/CAT.php:208
+#: core/CAT.php:209
 msgid "Taiwan"
 msgstr "تايوان"
 
-#: core/CAT.php:209
+#: core/CAT.php:210
 msgid "South Africa"
 msgstr "جنوب أفريقيا"
 
-#: core/CAT.php:486 core/IdPlist.php:83
+#: core/CAT.php:487 core/IdPlist.php:83
 msgid "Unnamed Entity"
 msgstr "Entity غير معرف"
 
-#: core/DeploymentManaged.php:765
+#: core/DeploymentManaged.php:777
 msgid "Profile deactivation succeeded"
 msgstr "تم إلغاء تفعيل ملف التعريف بنجاح"
 
-#: core/DeploymentManaged.php:765
+#: core/DeploymentManaged.php:777
 msgid "Profile activation/modification succeeded"
 msgstr "تم تفعيل / تعديل ملف التعريف بنجاح"
 
-#: core/DeploymentManaged.php:767
+#: core/DeploymentManaged.php:779
 msgid "Profile deactivation failed"
 msgstr "فشل إلغاء تفعيل ملف التعريف"
 
-#: core/DeploymentManaged.php:767
+#: core/DeploymentManaged.php:779
 msgid "Profile activation/modification failed"
 msgstr "فشل تفعيل / تعديل ملف التعريف"
 
-#: core/DeploymentManaged.php:771
+#: core/DeploymentManaged.php:783
 msgid "on both RADIUS servers: primary and backup"
 msgstr "على كل من خوادم RADIUS: الأساسي و الاحتياطي"
 
-#: core/DeploymentManaged.php:774
+#: core/DeploymentManaged.php:786
 msgid "on primary RADIUS server"
 msgstr "على خادم RADIUS الأساسي"
 
-#: core/DeploymentManaged.php:776
+#: core/DeploymentManaged.php:788
 msgid "on backup RADIUS server"
 msgstr "على خادم RADIUS الأحتياطي"
 
-#: core/DeploymentManaged.php:784
+#: core/DeploymentManaged.php:796
 msgid "RADIUS profile update problem fixed"
 msgstr "تم إصلاح مشكلة تحديث ملف تعريف RADIUS"
 
-#: core/DeploymentManaged.php:786
+#: core/DeploymentManaged.php:798
 msgid "RADIUS profile update problem"
 msgstr " مشكلة تحديث ملف تعريف RADIUS"
 
@@ -404,13 +404,13 @@ msgid "Sorry, this should not happen - no additional information is available"
 msgstr "عذرًا ، يجب ألا يحدث هذا - لا تتوفر معلومات إضافية"
 
 #. this device has stats, but doesn't exist in current config. We don't even know its display name, so display its raw representation
-#: core/Federation.php:117
+#: core/Federation.php:124
 #, php-format
 msgid "(discontinued) %s"
 msgstr "(منتهي) %s"
 
 #. / IdP and SP
-#: core/Federation.php:346 core/common/OutsideComm.php:288
+#: core/Federation.php:353 core/common/OutsideComm.php:288
 #, php-format
 msgid "%s and %s"
 msgstr "%s و %s"
@@ -423,7 +423,7 @@ msgstr "%s و %s"
 #. /                5. nomenclature for "institution"
 #. /                6. product name (e.g. eduroam CAT);
 #. /                7. product long name (e.g. eduroam Configuration Assistant Tool)
-#: core/Federation.php:361
+#: core/Federation.php:368
 #, php-format
 msgid ""
 "Hi,\n"
@@ -445,7 +445,7 @@ msgstr ""
 #. /                4. federation shortname, e.g. "LU";
 #. /                5. product name (e.g. eduroam CAT);
 #. /                6. product long name (e.g. eduroam Configuration Assistant Tool)
-#: core/Federation.php:387
+#: core/Federation.php:394
 #, php-format
 msgid ""
 "Hi,\n"
@@ -462,12 +462,12 @@ msgid ""
 msgstr ""
 
 #. / organisation
-#: core/Federation.php:409 core/Federation.php:415
+#: core/Federation.php:416 core/Federation.php:422
 #, php-format
 msgid "%s in your federation was created"
 msgstr "%s  تم انشائه في نظام الدخول الموحد الخاص بمؤسستك"
 
-#: core/IdP.php:454
+#: core/IdP.php:455
 #, php-format
 msgid ""
 "Hi,\n"
@@ -490,10 +490,21 @@ msgstr ""
 "\n"
 "%s"
 
-#: core/IdP.php:463
+#: core/IdP.php:464
 #, php-format
 msgid "%s in your federation was deleted"
 msgstr "%s  تم حذفه من نظام الدخول الموحد الخاص بمؤسستك"
+
+#: core/Security.php:79
+msgid ""
+"This action could not be executed. Perhaps you have used a direct link from "
+"outside of CAT or your CAT session has terminated."
+msgstr ""
+
+#: core/Security.php:80
+#, php-format
+msgid "Go to the main %s admin profile page."
+msgstr ""
 
 #: core/SilverbulletInvitation.php:236
 #, php-format
@@ -586,47 +597,47 @@ msgstr "EAP-pwd"
 #. some config elements are displayable. We need some dummies to
 #. translate the common values for them. If a deployment chooses a
 #. different wording, no translation, sorry
-#: core/common/Entity.php:125
+#: core/common/Entity.php:137
 msgid "National Roaming Operator"
 msgstr "مشغل التجوال الوطني"
 
-#: core/common/Entity.php:126
+#: core/common/Entity.php:138
 msgid "identity provider"
 msgstr "مزود هوية"
 
-#: core/common/Entity.php:127
+#: core/common/Entity.php:139
 msgid "organisation"
 msgstr "مؤسسة"
 
-#: core/common/Entity.php:128
+#: core/common/Entity.php:140
 msgid "Identity Provider"
 msgstr "مزود هوية"
 
-#: core/common/Entity.php:129
+#: core/common/Entity.php:141
 msgid "Wi-Fi Hotspot"
 msgstr "نقطة اتصال Wi-Fi"
 
-#: core/common/Entity.php:130
+#: core/common/Entity.php:142
 msgid "Hotspot"
 msgstr "نقطة اتصال "
 
-#: core/common/Entity.php:131
+#: core/common/Entity.php:143
 msgid "Service Provider"
 msgstr "مقدم الخدمة"
 
-#: core/common/Entity.php:132
+#: core/common/Entity.php:144
 msgid "participant"
 msgstr "مشترك"
 
-#: core/common/Entity.php:133
+#: core/common/Entity.php:145
 msgid "Organisation"
 msgstr "مؤسسة"
 
-#: core/common/Entity.php:134
+#: core/common/Entity.php:146
 msgid "organization"
 msgstr "مؤسسة"
 
-#: core/common/Entity.php:135
+#: core/common/Entity.php:147
 msgid "entity"
 msgstr "كيان"
 

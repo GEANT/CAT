@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-01 12:55+0200\n"
+"POT-Creation-Date: 2026-12-31 12:20+0100\n"
 "PO-Revision-Date: 2016-07-15 08:52+0000\n"
 "Last-Translator: Stefan Paetow, 2025\n"
 "Language-Team: Welsh (https://app.transifex.com/eduroam_devel/teams/11799/"
@@ -32,9 +32,9 @@ msgstr "Cwblhawyd"
 msgid "Product is not configured to run this check."
 msgstr "Nid yw'r cynnyrch wedi'i ffurfweddu i redeg y gwiriad hwn."
 
-#: core/diag/AbstractTest.php:348 core/diag/RADIUSTestsUI.php:266
-#: core/diag/RADIUSTestsUI.php:281 web/diag/action_realmcheck.php:684
-#: web/diag/action_realmcheck.php:703
+#: core/diag/AbstractTest.php:348 core/diag/RADIUSTestsUI.php:267
+#: core/diag/RADIUSTestsUI.php:282 web/diag/action_realmcheck.php:701
+#: web/diag/action_realmcheck.php:720
 msgid "This check was skipped."
 msgstr "Hepgorwyd y siec hon."
 
@@ -67,8 +67,8 @@ msgid ""
 "conversation."
 msgstr "Gwrthododd y gweinydd RADIUS y cais dilysu ar ôl sgwrs EAP."
 
-#: core/diag/AbstractTest.php:391 core/diag/RADIUSTestsUI.php:537
-#: web/diag/action_realmcheck.php:135
+#: core/diag/AbstractTest.php:391 core/diag/RADIUSTestsUI.php:549
+#: web/diag/action_realmcheck.php:133
 msgid "Connection refused"
 msgstr "Gwrthodwyd y cysylltiad"
 
@@ -465,12 +465,12 @@ msgstr "MAC cyfeiriad y defnyddiwr terfynol dan sylw:"
 msgid "Additional Comments:"
 msgstr "Sylwadau Ychwanegol:"
 
-#: core/diag/RADIUSTests.php:1380
+#: core/diag/RADIUSTests.php:1416
 #, php-format
 msgid "Connected to %s."
 msgstr "Wedi'i gysylltu â %s."
 
-#: core/diag/RADIUSTests.php:1385 web/diag/radius_tests.php:283
+#: core/diag/RADIUSTests.php:1421 web/diag/radius_tests.php:288
 msgid ""
 "<strong>Test successful</strong>: a bidirectional RADIUS conversation with "
 "multiple round-trips was carried out, and ended in an Access-Reject as "
@@ -480,7 +480,7 @@ msgstr ""
 "deugyfeiriadol gyda nifer o deithiau crwn, a daeth i ben gyda Access-Reject "
 "yn ôl y bwriad."
 
-#: core/diag/RADIUSTests.php:1390
+#: core/diag/RADIUSTests.php:1426
 msgid ""
 "<strong>Test partially successful</strong>: a bidirectional RADIUS "
 "conversation with multiple round-trips was carried out, and ended in an "
@@ -492,97 +492,97 @@ msgstr ""
 "Roedd rhai o briodweddau'r ymgais i cysylltiad yn is-optimaidd; mae'r rhestr "
 "isod."
 
-#: core/diag/RADIUSTestsUI.php:88 web/diag/action_realmcheck.php:138
+#: core/diag/RADIUSTestsUI.php:89 web/diag/action_realmcheck.php:136
 #: web/skins/modern/diag/js/diag_js.php:34
 msgid "All tests passed."
 msgstr "Pob prawf wedi ei basio."
 
-#: core/diag/RADIUSTestsUI.php:89 web/diag/action_realmcheck.php:140
+#: core/diag/RADIUSTestsUI.php:90 web/diag/action_realmcheck.php:138
 #: web/skins/modern/diag/js/diag_js.php:36
 msgid "There were some warnings."
 msgstr "Roedd rhai rhybuddion."
 
-#: core/diag/RADIUSTestsUI.php:90 web/diag/action_realmcheck.php:141
+#: core/diag/RADIUSTestsUI.php:91 web/diag/action_realmcheck.php:139
 #: web/skins/modern/diag/js/diag_js.php:37
 msgid "There were some errors."
 msgstr "Roedd rhai gwallau."
 
-#: core/diag/RADIUSTestsUI.php:91 web/diag/action_realmcheck.php:142
-msgid "There were configuration some errors."
+#: core/diag/RADIUSTestsUI.php:92 web/diag/action_realmcheck.php:140
+msgid "There were some configuration errors."
 msgstr ""
 
-#: core/diag/RADIUSTestsUI.php:92 web/diag/action_realmcheck.php:143
+#: core/diag/RADIUSTestsUI.php:93 web/diag/action_realmcheck.php:141
 #: web/skins/modern/diag/js/diag_js.php:38
 msgid "There were some remarks."
 msgstr "Cafwyd rhai sylwadau."
 
-#: core/diag/RADIUSTestsUI.php:102 web/diag/action_realmcheck.php:117
+#: core/diag/RADIUSTestsUI.php:103 web/diag/action_realmcheck.php:115
 msgid "PASS"
 msgstr "PASIO"
 
-#: core/diag/RADIUSTestsUI.php:103 web/diag/action_realmcheck.php:118
+#: core/diag/RADIUSTestsUI.php:104 web/diag/action_realmcheck.php:116
 msgid "FAIL"
 msgstr "METHU"
 
-#: core/diag/RADIUSTestsUI.php:106 web/diag/action_realmcheck.php:166
+#: core/diag/RADIUSTestsUI.php:107 web/diag/action_realmcheck.php:164
 msgid "Subject:"
 msgstr "Pwnc:"
 
-#: core/diag/RADIUSTestsUI.php:107 web/diag/action_realmcheck.php:167
+#: core/diag/RADIUSTestsUI.php:108 web/diag/action_realmcheck.php:165
 msgid "Issuer:"
 msgstr "Cyhoeddwr:"
 
-#: core/diag/RADIUSTestsUI.php:108 web/diag/action_realmcheck.php:168
+#: core/diag/RADIUSTestsUI.php:109 web/diag/action_realmcheck.php:166
 msgid "Valid from:"
 msgstr "Yn ddilys o:"
 
-#: core/diag/RADIUSTestsUI.php:109 web/diag/action_realmcheck.php:169
+#: core/diag/RADIUSTestsUI.php:110 web/diag/action_realmcheck.php:167
 msgid "Valid to:"
 msgstr "Yn ddilys i:"
 
-#: core/diag/RADIUSTestsUI.php:110 web/diag/action_realmcheck.php:170
+#: core/diag/RADIUSTestsUI.php:111 web/diag/action_realmcheck.php:168
 msgid "Serial number:"
 msgstr "Rhif Serial:"
 
-#: core/diag/RADIUSTestsUI.php:111 web/diag/action_realmcheck.php:171
+#: core/diag/RADIUSTestsUI.php:112 web/diag/action_realmcheck.php:169
 msgid "SHA1 fingerprint:"
 msgstr "Olion bysedd SHA1:"
 
-#: core/diag/RADIUSTestsUI.php:112
+#: core/diag/RADIUSTestsUI.php:113
 msgid "Public key length:"
 msgstr "Hyd yr allwedd gyhoeddus:"
 
-#: core/diag/RADIUSTestsUI.php:113 web/diag/action_realmcheck.php:152
+#: core/diag/RADIUSTestsUI.php:114 web/diag/action_realmcheck.php:150
 msgid "Server certificate"
 msgstr "Tystysgrif gweinydd"
 
-#: core/diag/RADIUSTestsUI.php:114
+#: core/diag/RADIUSTestsUI.php:115
 msgid "Policies:"
 msgstr "Polisïau:"
 
-#: core/diag/RADIUSTestsUI.php:115
+#: core/diag/RADIUSTestsUI.php:116
 msgid "crlDistributionPoint:"
 msgstr "crlDistributionPoint:"
 
-#: core/diag/RADIUSTestsUI.php:116
+#: core/diag/RADIUSTestsUI.php:117
 msgid "authorityInfoAccess:"
 msgstr "authorityInfoAccess:"
 
-#: core/diag/RADIUSTestsUI.php:117
+#: core/diag/RADIUSTestsUI.php:118
 msgid "SubjectAltName:"
 msgstr "SubjectAltName:"
 
-#: core/diag/RADIUSTestsUI.php:231 web/diag/action_realmcheck.php:616
-#: web/diag/action_realmcheck.php:625 web/diag/show_realmcheck.php:135
+#: core/diag/RADIUSTestsUI.php:232 web/diag/action_realmcheck.php:633
+#: web/diag/action_realmcheck.php:642 web/diag/show_realmcheck.php:130
 msgid "Overview"
 msgstr "Trosolwg"
 
-#: core/diag/RADIUSTestsUI.php:233 web/diag/action_realmcheck.php:633
+#: core/diag/RADIUSTestsUI.php:234 web/diag/action_realmcheck.php:650
 msgid "DNS checks"
 msgstr "Gwiriadau DNS"
 
 #. output in friendly words
-#: core/diag/RADIUSTestsUI.php:236 web/diag/action_realmcheck.php:651
+#: core/diag/RADIUSTestsUI.php:237 web/diag/action_realmcheck.php:668
 msgid "Checking NAPTR existence:"
 msgstr "Gwirio bodolaeth NAPTR:"
 
@@ -590,12 +590,12 @@ msgstr "Gwirio bodolaeth NAPTR:"
 #. *
 #. * no NAPTRs for domain; this is not an error, simply means that realm is not doing dynamic discovery for any service
 #.
-#: core/diag/RADIUSTestsUI.php:239 core/diag/RFC7585Tests.php:157
-#: web/diag/action_realmcheck.php:654
+#: core/diag/RADIUSTestsUI.php:240 core/diag/RFC7585Tests.php:157
+#: web/diag/action_realmcheck.php:671
 msgid "This realm has no NAPTR records."
 msgstr "Nid oes gan y parth hon unrhyw cofnodion NAPTR."
 
-#: core/diag/RADIUSTestsUI.php:242 web/diag/action_realmcheck.php:657
+#: core/diag/RADIUSTestsUI.php:243 web/diag/action_realmcheck.php:674
 msgid ""
 "This realm has NAPTR records, but none are related to this roaming "
 "consortium."
@@ -604,61 +604,61 @@ msgstr ""
 "â'r consortiwm crwydro hwn."
 
 #. if none of the possible negative retvals, then we have matching NAPTRs
-#: core/diag/RADIUSTestsUI.php:245 web/diag/action_realmcheck.php:660
+#: core/diag/RADIUSTestsUI.php:246 web/diag/action_realmcheck.php:677
 #, php-format
 msgid "This realm has %d NAPTR records relating to this roaming consortium."
 msgstr ""
 "Mae gan y parth hon %d cofnodion NAPTR yn ymwneud â'r consortiwm crwydro hwn."
 
-#: core/diag/RADIUSTestsUI.php:250 web/diag/action_realmcheck.php:666
+#: core/diag/RADIUSTestsUI.php:251 web/diag/action_realmcheck.php:683
 msgid "Checking NAPTR compliance (flag = S and regex = {empty}):"
 msgstr "Gwirio cydymffurfiad NAPTR (flag = S a regex = {empty}):"
 
-#: core/diag/RADIUSTestsUI.php:256 core/diag/RADIUSTestsUI.php:269
-#: web/diag/action_realmcheck.php:673
+#: core/diag/RADIUSTestsUI.php:257 core/diag/RADIUSTestsUI.php:270
+#: web/diag/action_realmcheck.php:690
 #, php-format
 msgid "At least one NAPTR with invalid content found!"
 msgstr "O leiaf un NAPTR gyda chynnwys annilys wedi'i ganfod!"
 
-#: core/diag/RADIUSTestsUI.php:263 web/diag/action_realmcheck.php:681
+#: core/diag/RADIUSTestsUI.php:264 web/diag/action_realmcheck.php:698
 msgid "Checking SRVs:"
 msgstr "Gwirio SRVs:"
 
 #. print number of successfully retrieved SRV targets
-#: core/diag/RADIUSTestsUI.php:272 web/diag/action_realmcheck.php:691
+#: core/diag/RADIUSTestsUI.php:273 web/diag/action_realmcheck.php:708
 #, php-format
 msgid "%d host names discovered."
 msgstr "Wedi darganfod %d enw gwesteiwr."
 
-#: core/diag/RADIUSTestsUI.php:278 web/diag/action_realmcheck.php:700
+#: core/diag/RADIUSTestsUI.php:279 web/diag/action_realmcheck.php:717
 msgid "Checking IP address resolution:"
 msgstr "Gwirio cydraniad cyfeiriad IP:"
 
-#: core/diag/RADIUSTestsUI.php:284 web/diag/action_realmcheck.php:706
+#: core/diag/RADIUSTestsUI.php:285 web/diag/action_realmcheck.php:723
 #, php-format
 msgid "At least one hostname could not be resolved!"
 msgstr "Nid oedd modd datrys o leiaf un enw gwesteiwr!"
 
 #. print number of successfully retrieved SRV targets
-#: core/diag/RADIUSTestsUI.php:287 web/diag/action_realmcheck.php:709
+#: core/diag/RADIUSTestsUI.php:288 web/diag/action_realmcheck.php:726
 #, php-format
 msgid "%d IP addresses resolved."
 msgstr "%d cyfeiriad IP wedi eu datrys."
 
-#: core/diag/RADIUSTestsUI.php:293 web/diag/action_realmcheck.php:719
+#: core/diag/RADIUSTestsUI.php:294 web/diag/action_realmcheck.php:736
 #, php-format
 msgid "Realm is <strong>%s</strong> "
 msgstr "Parth yw <strong>%s</strong>"
 
-#: core/diag/RADIUSTestsUI.php:296 web/diag/action_realmcheck.php:722
+#: core/diag/RADIUSTestsUI.php:297 web/diag/action_realmcheck.php:739
 msgid "with no DNS errors encountered. Congratulations!"
 msgstr "heb unrhyw wallau DNS dod ar eu traws. Llongyfarchiadau!"
 
-#: core/diag/RADIUSTestsUI.php:298 web/diag/action_realmcheck.php:724
+#: core/diag/RADIUSTestsUI.php:299 web/diag/action_realmcheck.php:741
 msgid "but there were DNS errors! Check them!"
 msgstr "ond roedd gwallau DNS! Gwiriwch nhw!"
 
-#: core/diag/RADIUSTestsUI.php:298 web/diag/action_realmcheck.php:724
+#: core/diag/RADIUSTestsUI.php:299 web/diag/action_realmcheck.php:741
 msgid ""
 "You should re-run the tests after fixing the errors; more errors might be "
 "uncovered at that point. The exact error causes are listed below."
@@ -666,35 +666,35 @@ msgstr ""
 "Dylech ail-redeg y profion ar ôl trwsio'r gwallau; efallai y bydd mwy o "
 "wallau yn dod i'r amlwg bryd hynny. Rhestrir yr union achosion gwallau isod."
 
-#: core/diag/RADIUSTestsUI.php:305 web/diag/action_realmcheck.php:731
+#: core/diag/RADIUSTestsUI.php:306 web/diag/action_realmcheck.php:748
 msgid "Hosts resolution failed!"
 msgstr ""
 
-#: core/diag/RADIUSTestsUI.php:312 web/diag/action_realmcheck.php:644
+#: core/diag/RADIUSTestsUI.php:313 web/diag/action_realmcheck.php:661
 msgid "Dynamic discovery test is not configured"
 msgstr "Nid yw prawf darganfod deinamig wedi'i ffurfweddu"
 
-#: core/diag/RADIUSTestsUI.php:314 web/diag/action_realmcheck.php:617
-#: web/diag/action_realmcheck.php:799 web/diag/show_realmcheck.php:136
+#: core/diag/RADIUSTestsUI.php:315 web/diag/action_realmcheck.php:634
+#: web/diag/action_realmcheck.php:817 web/diag/show_realmcheck.php:131
 msgid "Static connectivity tests"
 msgstr "Profion cysylltedd statig"
 
-#: core/diag/RADIUSTestsUI.php:318 core/diag/RADIUSTestsUI.php:324
-#: web/diag/action_realmcheck.php:440 web/diag/action_realmcheck.php:446
-#: web/diag/action_realmcheck.php:452
+#: core/diag/RADIUSTestsUI.php:319 core/diag/RADIUSTestsUI.php:325
+#: web/diag/action_realmcheck.php:456 web/diag/action_realmcheck.php:462
+#: web/diag/action_realmcheck.php:468
 msgid "See the appropriate tab for details."
 msgstr "Gweler y tab priodol am fanylion."
 
-#: core/diag/RADIUSTestsUI.php:321 web/diag/action_realmcheck.php:618
-#: web/diag/action_realmcheck.php:804 web/diag/show_realmcheck.php:140
+#: core/diag/RADIUSTestsUI.php:322 web/diag/action_realmcheck.php:635
+#: web/diag/action_realmcheck.php:822 web/diag/show_realmcheck.php:135
 msgid "Dynamic connectivity tests"
 msgstr "Profion cysylltedd deinamig"
 
-#: core/diag/RADIUSTestsUI.php:335 web/diag/action_realmcheck.php:824
+#: core/diag/RADIUSTestsUI.php:336 web/diag/action_realmcheck.php:842
 msgid "STATIC connectivity tests"
 msgstr "Profion cysylltedd STATIG"
 
-#: core/diag/RADIUSTestsUI.php:337 web/diag/action_realmcheck.php:826
+#: core/diag/RADIUSTestsUI.php:338 web/diag/action_realmcheck.php:844
 msgid ""
 "This check sends a request for the realm through various entry points of the "
 "roaming consortium infrastructure. The request will contain the 'Operator-"
@@ -710,118 +710,118 @@ msgstr ""
 "gwirioneddol ar gyfer y parth, ni allwn ddilysu'n llwyddiannus - felly'r "
 "canlyniad disgwyliedig yw cael Access-Reject ar ôl mynd trwy sgwrs EAP."
 
-#: core/diag/RADIUSTestsUI.php:343
+#: core/diag/RADIUSTestsUI.php:344
 #, php-format
 msgid "Testing from: <strong>%s"
 msgstr "Profi rhag: <strong>%s"
 
-#: core/diag/RADIUSTestsUI.php:350 web/diag/action_realmcheck.php:173
+#: core/diag/RADIUSTestsUI.php:351 web/diag/action_realmcheck.php:171
 msgid "Connected to undetermined server"
 msgstr "Wedi'i gysylltu â gweinydd amhenderfynedig"
 
-#: core/diag/RADIUSTestsUI.php:350 core/diag/RADIUSTestsUI.php:525
-#: web/diag/action_realmcheck.php:286 web/diag/action_realmcheck.php:404
-#: web/diag/action_realmcheck.php:424 web/diag/action_realmcheck.php:497
+#: core/diag/RADIUSTestsUI.php:351 core/diag/RADIUSTestsUI.php:537
+#: web/diag/action_realmcheck.php:302 web/diag/action_realmcheck.php:420
+#: web/diag/action_realmcheck.php:440 web/diag/action_realmcheck.php:513
 #, php-format
 msgid "elapsed time: %sms."
 msgstr "amser aeth heibio: %s ms."
 
-#: core/diag/RADIUSTestsUI.php:367 web/diag/action_realmcheck.php:415
-#: web/diag/action_realmcheck.php:485
+#: core/diag/RADIUSTestsUI.php:368 web/diag/action_realmcheck.php:431
+#: web/diag/action_realmcheck.php:501
 msgid "Extensions"
 msgstr "Estyniadau"
 
-#: core/diag/RADIUSTestsUI.php:375 web/diag/action_realmcheck.php:416
+#: core/diag/RADIUSTestsUI.php:376 web/diag/action_realmcheck.php:432
 msgid "show server certificate details"
 msgstr "dangos manylion tystysgrif gweinydd"
 
-#: core/diag/RADIUSTestsUI.php:389 web/diag/action_realmcheck.php:904
+#: core/diag/RADIUSTestsUI.php:390 web/diag/action_realmcheck.php:922
 msgid "Checking server handshake..."
 msgstr "Wrthi'n gwirio ysgwyd llaw'r gweinydd..."
 
-#: core/diag/RADIUSTestsUI.php:405 web/diag/action_realmcheck.php:917
+#: core/diag/RADIUSTestsUI.php:406 web/diag/action_realmcheck.php:935
 msgid "supported TLS protocols: "
 msgstr "brotocolau TLS â chymorth:"
 
-#: core/diag/RADIUSTestsUI.php:408 web/diag/action_realmcheck.php:920
+#: core/diag/RADIUSTestsUI.php:409 web/diag/action_realmcheck.php:938
 msgid "not supported: "
 msgstr "heb ei gefnogi:"
 
-#: core/diag/RADIUSTestsUI.php:450 web/diag/action_realmcheck.php:129
-#: web/diag/show_realmcheck.php:63
+#: core/diag/RADIUSTestsUI.php:451 web/diag/action_realmcheck.php:127
+#: web/diag/show_realmcheck.php:58
 msgid "more"
 msgstr "mwy"
 
-#: core/diag/RADIUSTestsUI.php:454 core/diag/RADIUSTestsUI.php:546
+#: core/diag/RADIUSTestsUI.php:458
 msgid "Test failed"
 msgstr "Methodd y prawf"
 
-#: core/diag/RADIUSTestsUI.php:481
-msgid "Client certificate"
-msgstr "Tystysgrif cleient"
-
-#: core/diag/RADIUSTestsUI.php:492 web/diag/action_realmcheck.php:120
-msgid "expected result: "
-msgstr "canlyniad disgwyliedig:"
-
-#: core/diag/RADIUSTestsUI.php:495 web/diag/action_realmcheck.php:283
-msgid "this test was skipped - no appropriate client certificate"
-msgstr "hepgorwyd y prawf hwn - dim tystysgrif cleient briodol"
-
-#: core/diag/RADIUSTestsUI.php:505 web/diag/action_realmcheck.php:121
-msgid "Server accepted this client certificate"
-msgstr "Derbyniodd y gweinydd y tystysgrif cleient hon"
-
-#: core/diag/RADIUSTestsUI.php:508 web/diag/action_realmcheck.php:126
-msgid "You should update your list of accredited CAs"
-msgstr "Dylech ddiweddaru eich rhestr o AT achrededig"
-
-#: core/diag/RADIUSTestsUI.php:510 web/diag/action_realmcheck.php:127
-msgid "Get it from here."
-msgstr "Ei gael oddi yma."
-
-#: core/diag/RADIUSTestsUI.php:512 web/diag/action_realmcheck.php:124
-msgid "Server did not accept this client certificate - reason"
-msgstr "Ni dderbyniodd y gweinydd y tystysgrif cleient hon - rheswm"
-
-#: core/diag/RADIUSTestsUI.php:518 web/diag/action_realmcheck.php:122
-msgid "Server accepted this client certificate, but should not have"
-msgstr "Derbyniodd y gweinydd y tystysgrif cleient hon, ond ni ddylai fod"
-
-#: core/diag/RADIUSTestsUI.php:521 web/diag/action_realmcheck.php:123
-msgid "Server did not accept this client certificate"
-msgstr "Ni dderbyniodd y gweinydd y tystysgrif cleient hon"
-
-#: core/diag/RADIUSTestsUI.php:529 web/diag/action_realmcheck.php:125
-msgid "Rest of tests for this CA skipped"
-msgstr "Hepgor gweddill y profion ar gyfer y AT hwn"
-
-#: core/diag/RADIUSTestsUI.php:558
+#: core/diag/RADIUSTestsUI.php:486
 msgid "These tests were skipped because of previous errors."
 msgstr "Hepgorwyd y profion hyn oherwydd gwallau blaenorol."
 
-#: core/diag/RADIUSTestsUI.php:569 web/diag/action_realmcheck.php:889
+#: core/diag/RADIUSTestsUI.php:493
+msgid "Client certificate"
+msgstr "Tystysgrif cleient"
+
+#: core/diag/RADIUSTestsUI.php:504 web/diag/action_realmcheck.php:118
+msgid "expected result: "
+msgstr "canlyniad disgwyliedig:"
+
+#: core/diag/RADIUSTestsUI.php:507 web/diag/action_realmcheck.php:299
+msgid "this test was skipped - no appropriate client certificate"
+msgstr "hepgorwyd y prawf hwn - dim tystysgrif cleient briodol"
+
+#: core/diag/RADIUSTestsUI.php:517 web/diag/action_realmcheck.php:119
+msgid "Server accepted this client certificate"
+msgstr "Derbyniodd y gweinydd y tystysgrif cleient hon"
+
+#: core/diag/RADIUSTestsUI.php:520 web/diag/action_realmcheck.php:124
+msgid "You should update your list of accredited CAs"
+msgstr "Dylech ddiweddaru eich rhestr o AT achrededig"
+
+#: core/diag/RADIUSTestsUI.php:522 web/diag/action_realmcheck.php:125
+msgid "Get it from here."
+msgstr "Ei gael oddi yma."
+
+#: core/diag/RADIUSTestsUI.php:524 web/diag/action_realmcheck.php:122
+msgid "Server did not accept this client certificate - reason"
+msgstr "Ni dderbyniodd y gweinydd y tystysgrif cleient hon - rheswm"
+
+#: core/diag/RADIUSTestsUI.php:530 web/diag/action_realmcheck.php:120
+msgid "Server accepted this client certificate, but should not have"
+msgstr "Derbyniodd y gweinydd y tystysgrif cleient hon, ond ni ddylai fod"
+
+#: core/diag/RADIUSTestsUI.php:533 web/diag/action_realmcheck.php:121
+msgid "Server did not accept this client certificate"
+msgstr "Ni dderbyniodd y gweinydd y tystysgrif cleient hon"
+
+#: core/diag/RADIUSTestsUI.php:541 web/diag/action_realmcheck.php:123
+msgid "Rest of tests for this CA skipped"
+msgstr "Hepgor gweddill y profion ar gyfer y AT hwn"
+
+#: core/diag/RADIUSTestsUI.php:578 web/diag/action_realmcheck.php:907
 msgid "DYNAMIC connectivity tests"
 msgstr "Profion cysylltedd DEINAMIG"
 
-#: core/diag/RADIUSTestsUI.php:578 web/diag/action_realmcheck.php:903
+#: core/diag/RADIUSTestsUI.php:587 web/diag/action_realmcheck.php:921
 msgid "Some errors were found during the tests, see below"
 msgstr "Canfuwyd rhai gwallau yn ystod y profion, gweler isod"
 
-#: core/diag/RADIUSTestsUI.php:584 web/diag/action_realmcheck.php:903
+#: core/diag/RADIUSTestsUI.php:593 web/diag/action_realmcheck.php:921
 msgid "All tests passed, congratulations!"
 msgstr "Pob prawf wedi pasio, llongyfarchiadau!"
 
-#: core/diag/RADIUSTestsUI.php:586 web/diag/action_realmcheck.php:131
-#: web/diag/action_realmcheck.php:904 web/diag/show_realmcheck.php:61
+#: core/diag/RADIUSTestsUI.php:595 web/diag/action_realmcheck.php:129
+#: web/diag/action_realmcheck.php:922 web/diag/show_realmcheck.php:56
 msgid "Show detailed information for all tests"
 msgstr "Dangos gwybodaeth fanwl ar gyfer pob prawf"
 
-#: core/diag/RADIUSTestsUI.php:590
+#: core/diag/RADIUSTestsUI.php:599
 msgid "Checking if certificates from CAs are accepted..."
 msgstr "Gwirio a yw tystysgrifau gan CAau yn cael eu derbyn..."
 
-#: core/diag/RADIUSTestsUI.php:590 web/diag/action_realmcheck.php:955
+#: core/diag/RADIUSTestsUI.php:599 web/diag/action_realmcheck.php:973
 msgid ""
 "A few client certificates will be tested to check if servers are resistant "
 "to some certificate problems."
@@ -1132,43 +1132,43 @@ msgstr ""
 "ddatrys y broblem hon yn lleol. Byddwch yn amyneddgar a rhowch gynnig arall "
 "arni yn nes ymlaen."
 
-#: web/skins/modern/diag/diag.php:82
+#: web/skins/modern/diag/diag.php:76
 msgid "Diagnostics site"
 msgstr "Safle Diagnosteg"
 
-#: web/skins/modern/diag/diag.php:85
+#: web/skins/modern/diag/diag.php:79
 msgid ""
 "The diagnostics system will do its best to identify and resolve your "
 "problems!"
 msgstr ""
 "Bydd y system diagnosteg yn gwneud ei gorau i nodi a datrys eich problemau!"
 
-#: web/skins/modern/diag/diag.php:85
+#: web/skins/modern/diag/diag.php:79
 msgid ""
 "Please help the system by answering the questions as precisely as possible."
 msgstr "Helpwch y system drwy ateb y cwestiynau mor fanwl gywir â phosibl."
 
-#: web/skins/modern/diag/diag.php:85
+#: web/skins/modern/diag/diag.php:79
 msgid "Are you a"
 msgstr "Ydych chi a"
 
-#: web/skins/modern/diag/diag.php:86
+#: web/skins/modern/diag/diag.php:80
 msgid "end-user"
 msgstr "defnyddiwr terfynol"
 
-#: web/skins/modern/diag/diag.php:86 web/diag/adminQuery.php:152
+#: web/skins/modern/diag/diag.php:80 web/diag/adminQuery.php:137
 msgid "or"
 msgstr "neu"
 
-#: web/skins/modern/diag/diag.php:87
+#: web/skins/modern/diag/diag.php:81
 msgid "eduroam administrator"
 msgstr "gweinyddwr eduroam"
 
-#: web/skins/modern/diag/diag.php:90
+#: web/skins/modern/diag/diag.php:84
 msgid "Tools for End Users"
 msgstr "Offer ar gyfer Defnyddwyr Terfynol"
 
-#: web/skins/modern/diag/diag.php:93
+#: web/skins/modern/diag/diag.php:87
 msgid ""
 "To resolve your problem a real-time diagnostics for your realm must be "
 "performed."
@@ -1176,7 +1176,7 @@ msgstr ""
 "Er mwyn datrys eich broblem rhaid cynnal diagnosteg amser real ar parth eich "
 "maes."
 
-#: web/skins/modern/diag/diag.php:97
+#: web/skins/modern/diag/diag.php:91
 msgid ""
 "The system needs some information on your home institution - issuer of your "
 "account"
@@ -1184,7 +1184,7 @@ msgstr ""
 "Mae angen rhywfaint o wybodaeth ar y system am eich sefydliad cartref - "
 "cyhoeddwr eich cyfrif"
 
-#: web/skins/modern/diag/diag.php:98
+#: web/skins/modern/diag/diag.php:92
 msgid ""
 "What is the realm part of your user account (the part behind the @ of 'your."
 "username@<strong>realm.tld</strong>'):"
@@ -1192,19 +1192,19 @@ msgstr ""
 "Beth yw rhan parth eich cyfrif defnyddiwr (y rhan y tu ôl i @ o 'your."
 "username@<strong>realm.tld</strong>'):"
 
-#: web/skins/modern/diag/diag.php:102
+#: web/skins/modern/diag/diag.php:96
 msgid "alternatively"
 msgstr "fel arall"
 
-#: web/skins/modern/diag/diag.php:103
+#: web/skins/modern/diag/diag.php:97
 msgid "You can select your home institution from the following list"
 msgstr "Gallwch ddewis eich sefydliad cartref o'r rhestr ganlynol"
 
-#: web/skins/modern/diag/diag.php:105
+#: web/skins/modern/diag/diag.php:99
 msgid "Click to select your country/region and organisation"
 msgstr "Cliciwch i ddewis eich gwlad/rhanbarth a'ch sefydliad"
 
-#: web/skins/modern/diag/diag.php:112
+#: web/skins/modern/diag/diag.php:106
 msgid ""
 "Optionally, to improve tests, you can provide information on your current "
 "location"
@@ -1212,71 +1212,71 @@ msgstr ""
 "Yn ddewisol, i wella profion, gallwch ddarparu gwybodaeth am eich lleoliad "
 "presennol"
 
-#: web/skins/modern/diag/diag.php:114
+#: web/skins/modern/diag/diag.php:108
 msgid "Click to select a location in which you have an eduroam problem"
 msgstr "Cliciwch i ddewis lleoliad lle mae gennych broblem eduroam"
 
-#: web/skins/modern/diag/diag.php:121 web/skins/modern/diag/js/diag_js.php:120
+#: web/skins/modern/diag/diag.php:115 web/skins/modern/diag/js/diag_js.php:120
 msgid "Testing realm"
 msgstr "Profi'r parth"
 
-#: web/skins/modern/diag/diag.php:122
+#: web/skins/modern/diag/diag.php:116
 msgid "First stage completed."
 msgstr "Cam cyntaf wedi'i gwblhau."
 
-#: web/skins/modern/diag/diag.php:127
+#: web/skins/modern/diag/diag.php:121
 msgid "To narrow down the problem, please answer the following few questions."
 msgstr "Er mwyn lleihau'r broblem, atebwch yr ychydig gwestiynau canlynol."
 
-#: web/skins/modern/diag/diag.php:132
+#: web/skins/modern/diag/diag.php:126
 msgid "Run tests"
 msgstr "Rhedeg profion"
 
-#: web/skins/modern/diag/diag.php:137
+#: web/skins/modern/diag/diag.php:131
 msgid "Tools for eduroam admins"
 msgstr "Offer ar gyfer gweinyddwyr eduroam"
 
-#: web/skins/modern/diag/diag.php:146
+#: web/skins/modern/diag/diag.php:140
 msgid "What is the nature of the problem?"
 msgstr "Beth yw natur y broblem?"
 
-#: web/skins/modern/diag/diag.php:148
+#: web/skins/modern/diag/diag.php:142
 msgid "I suspect a technical problem at a particular IdP"
 msgstr "Rwy'n amau problem dechnegol mewn CDU penodol"
 
-#: web/skins/modern/diag/diag.php:150
+#: web/skins/modern/diag/diag.php:144
 msgid "I want to report abuse of network resources by a roaming user"
 msgstr ""
 "Rwyf am adrodd am gamddefnydd o adnoddau rhwydwaith gan defnyddiwr crwydro"
 
-#: web/skins/modern/diag/diag.php:152
+#: web/skins/modern/diag/diag.php:146
 msgid "I suspect a technical problem for one of my users at a particular SP"
 msgstr "Rwy'n amau ​​problem dechnegol i un o'm defnyddwyr mewn SP penodol"
 
-#: web/skins/modern/diag/diag.php:160
+#: web/skins/modern/diag/diag.php:154
 msgid ""
 "This service is available only for authenticated users being an institution "
 "administrator."
 msgstr ""
 
-#: web/skins/modern/diag/diag.php:162
+#: web/skins/modern/diag/diag.php:156
 msgid "This service is for authenticated admins only."
 msgstr "Mae'r gwasanaeth hwn ar gyfer gweinyddwyr dilys yn unig."
 
-#: web/skins/modern/diag/diag.php:164
+#: web/skins/modern/diag/diag.php:158
 msgid "eduroam® admin access is needed"
 msgstr "Mae angen mynediad gweinyddol eduroam®"
 
-#: web/skins/modern/diag/diag.php:243 web/skins/modern/diag/diag.php:317
+#: web/skins/modern/diag/diag.php:242 web/skins/modern/diag/diag.php:316
 msgid "Fetching institutions list"
 msgstr "Nôl rhestr sefydliadau"
 
-#: web/skins/modern/diag/diag.php:261 web/skins/modern/diag/diag.php:335
+#: web/skins/modern/diag/diag.php:260 web/skins/modern/diag/diag.php:334
 #: web/skins/modern/diag/js/diag_js.php:49
 msgid "Select institution:"
 msgstr "Dewiswch sefydliad:"
 
-#: web/skins/modern/diag/diag.php:282
+#: web/skins/modern/diag/diag.php:281
 msgid ""
 "The database does not contain the information needed to help you in realm "
 "selection for this country. You have to provide the realm you are interested "
@@ -1286,7 +1286,7 @@ msgstr ""
 "ddewis meysydd ar parth y wlad hon. Mae'n rhaid i chi ddarparu'r parth y mae "
 "gennych ddiddordeb ynddo."
 
-#: web/skins/modern/diag/diag.php:291
+#: web/skins/modern/diag/diag.php:290
 msgid ""
 "Can not search in database. You have to provide the realm you are interested "
 "in."
@@ -1294,157 +1294,157 @@ msgstr ""
 "Methu chwilio yn y cronfa ddata. Mae'n rhaid i chi ddarparu'r parth y mae "
 "gennych ddiddordeb ynddo."
 
-#: web/skins/modern/diag/diag.php:307
+#: web/skins/modern/diag/diag.php:306
 msgid "Check if this realm is registered"
 msgstr "Gwiriwch a yw'r parth hon wedi'i chofrestru"
 
-#: web/skins/modern/diag/diag.php:309 web/diag/adminQuery.php:83
+#: web/skins/modern/diag/diag.php:308 web/diag/adminQuery.php:69
 msgid "Check this realm"
 msgstr "Gwiriwch y parth hon"
 
-#: web/skins/modern/diag/diag.php:358
+#: web/skins/modern/diag/diag.php:357
 msgid "Other location"
 msgstr "Lleoliad arall"
 
-#: web/skins/modern/diag/diag.php:392
+#: web/skins/modern/diag/diag.php:391
 msgid "Fetching realms list"
 msgstr "Nôl rhestr parthau"
 
-#: web/skins/modern/diag/diag.php:405
+#: web/skins/modern/diag/diag.php:404
 msgid "Check realm(s):"
 msgstr "Gwirio parth(au):"
 
-#: web/skins/modern/diag/diag.php:418 web/skins/modern/diag/diag.php:424
+#: web/skins/modern/diag/diag.php:417 web/skins/modern/diag/diag.php:423
 msgid "Realm:"
 msgstr "Parth:"
 
-#: web/skins/modern/diag/diag.php:424
+#: web/skins/modern/diag/diag.php:423
 msgid "no realm found"
 msgstr ""
 
-#: web/skins/modern/diag/diag.php:425
+#: web/skins/modern/diag/diag.php:424
 msgid ""
 "it is not possible to test this institution realms, try to enter a realm in "
 "the field above"
 msgstr ""
 
-#: web/skins/modern/diag/diag.php:484 web/skins/modern/diag/diag.php:545
+#: web/skins/modern/diag/diag.php:483 web/skins/modern/diag/diag.php:544
 msgid "Running realm tests"
 msgstr "Rhedeg profion parth"
 
-#: web/skins/modern/diag/diag.php:593
+#: web/skins/modern/diag/diag.php:592
 msgid "Diagnostics results for selected realms"
 msgstr "Canlyniadau diagnosteg ar gyfer parthau dethol"
 
-#: web/skins/modern/diag/diag.php:594
+#: web/skins/modern/diag/diag.php:593
 msgid "An unknown problem occurred"
 msgstr "Digwyddodd problem anhysbys"
 
-#: web/skins/modern/diag/diag.php:597
+#: web/skins/modern/diag/diag.php:596
 msgid "This test includes checking of the following realm"
 msgstr "Mae'r prawf hwn yn cynnwys gwirio'r parth ganlynol"
 
-#: web/skins/modern/diag/diag.php:599
+#: web/skins/modern/diag/diag.php:598
 msgid "This test includes checking of the following realms"
 msgstr "Mae'r prawf hwn yn cynnwys gwirio'r parthau ganlynol"
 
-#: web/skins/modern/diag/diag.php:609
+#: web/skins/modern/diag/diag.php:608
 msgid "You should report this to"
 msgstr "Dylech adrodd hyn i"
 
-#: web/skins/modern/diag/diag.php:677
+#: web/skins/modern/diag/diag.php:676
 msgid "eduroam admin report submission"
 msgstr "adroddiad eduroam gweinyddol ymostyngiad"
 
-#: web/skins/modern/diag/diag.php:680
+#: web/skins/modern/diag/diag.php:679
 msgid "SP contacting IdP due to technical problems or abuse"
 msgstr "SP yn cysylltu â CDU oherwydd problemau technegol neu gamdriniaeth"
 
-#: web/skins/modern/diag/diag.php:682 web/skins/modern/diag/diag.php:706
+#: web/skins/modern/diag/diag.php:681 web/skins/modern/diag/diag.php:705
 msgid "Reason"
 msgstr "Rheswm"
 
-#: web/skins/modern/diag/diag.php:683 web/skins/modern/diag/diag.php:710
+#: web/skins/modern/diag/diag.php:682 web/skins/modern/diag/diag.php:709
 msgid "Event's timestamp"
 msgstr "Stamp amser digwyddiadau"
 
-#: web/skins/modern/diag/diag.php:684 web/skins/modern/diag/diag.php:711
+#: web/skins/modern/diag/diag.php:683 web/skins/modern/diag/diag.php:710
 msgid "Calling-Station-Id"
 msgstr "Calling-Station-Id"
 
-#: web/skins/modern/diag/diag.php:685 web/skins/modern/diag/diag.php:712
+#: web/skins/modern/diag/diag.php:684 web/skins/modern/diag/diag.php:711
 msgid "Additional description"
 msgstr "Disgrifiad ychwanegol"
 
-#: web/skins/modern/diag/diag.php:686
+#: web/skins/modern/diag/diag.php:685
 msgid "An email to contact the reporter"
 msgstr "E-bost i gysylltu â'r gohebydd"
 
-#: web/skins/modern/diag/diag.php:687
+#: web/skins/modern/diag/diag.php:686
 msgid "Test result"
 msgstr "Canlyniad prawf"
 
-#: web/skins/modern/diag/diag.php:689 web/diag/adminQuery.php:261
+#: web/skins/modern/diag/diag.php:688
 msgid "failure"
 msgstr "methiant"
 
-#: web/skins/modern/diag/diag.php:691 web/diag/adminQuery.php:259
+#: web/skins/modern/diag/diag.php:690
 msgid "success"
 msgstr "llwyddiant"
 
-#: web/skins/modern/diag/diag.php:694
+#: web/skins/modern/diag/diag.php:693
 msgid "Test URL"
 msgstr "Prawf URL"
 
-#: web/skins/modern/diag/diag.php:695
+#: web/skins/modern/diag/diag.php:694
 msgid "Email to IdP administrators "
 msgstr "E-bost at weinyddwyr CDU"
 
-#: web/skins/modern/diag/diag.php:697
+#: web/skins/modern/diag/diag.php:696
 msgid "send successfully"
 msgstr "anfon yn llwyddiannus"
 
-#: web/skins/modern/diag/diag.php:699
+#: web/skins/modern/diag/diag.php:698
 msgid "not sent - failure while sending"
 msgstr "not sent - methiant wrth anfon"
 
-#: web/skins/modern/diag/diag.php:704
+#: web/skins/modern/diag/diag.php:703
 msgid "IdP contacting SP due to technical problems or abuse"
 msgstr "CDU yn cysylltu â SP oherwydd problemau technegol neu gamdriniaeth"
 
-#: web/skins/modern/diag/diag.php:707
+#: web/skins/modern/diag/diag.php:706
 msgid "SP's Operator-Name"
 msgstr "SP Operator-Name"
 
-#: web/skins/modern/diag/diag.php:708
+#: web/skins/modern/diag/diag.php:707
 msgid "User's outer ID"
 msgstr "ID allanol y defnyddiwr"
 
-#: web/skins/modern/diag/diag.php:709
+#: web/skins/modern/diag/diag.php:708
 msgid "IdP email"
 msgstr "E-bost CDU"
 
-#: web/skins/modern/diag/diag.php:713
+#: web/skins/modern/diag/diag.php:712
 msgid "How to contact the user"
 msgstr "Sut i gysylltu â'r defnyddiwr"
 
-#: web/skins/modern/diag/diag.php:744
+#: web/skins/modern/diag/diag.php:743
 msgid "Wrong format of realm"
 msgstr "Fformat anghywir o parth"
 
-#: web/skins/modern/diag/diag.php:758 web/skins/modern/diag/diag.php:780
+#: web/skins/modern/diag/diag.php:757 web/skins/modern/diag/diag.php:779
 msgid "Wrong format of email"
 msgstr "Fformat anghywir o e-bost"
 
-#: web/skins/modern/diag/diag.php:771
+#: web/skins/modern/diag/diag.php:770
 msgid "MAC address is incomplete"
 msgstr "Mae MAC cyfeiriad yn anghyflawn"
 
-#: web/skins/modern/diag/diag.php:789
+#: web/skins/modern/diag/diag.php:788
 msgid "Wrong format of outer ID"
 msgstr "Fformat anghywir o ID allanol"
 
-#: web/skins/modern/diag/diag.php:798
+#: web/skins/modern/diag/diag.php:797
 msgid "Wrong string given as OperatorName"
 msgstr "Llinyn anghywir wedi'i roi fel Operator-Name"
 
@@ -1472,128 +1472,128 @@ msgstr "STATIG"
 msgid "DYNAMIC"
 msgstr "DEINAMIG"
 
-#: web/diag/action_realmcheck.php:119
+#: web/diag/action_realmcheck.php:117
 msgid "Client certificate:"
 msgstr "Tystysgrif cleient:"
 
-#: web/diag/action_realmcheck.php:136
+#: web/diag/action_realmcheck.php:134
 msgid "Connection timeout"
 msgstr "Terfyn amser cysylltiad"
 
-#: web/diag/action_realmcheck.php:139 web/skins/modern/diag/js/diag_js.php:35
+#: web/diag/action_realmcheck.php:137 web/skins/modern/diag/js/diag_js.php:35
 msgid "No RADIUS exchange possible."
 msgstr ""
 
-#: web/diag/action_realmcheck.php:153
+#: web/diag/action_realmcheck.php:151
 msgid "Subject"
 msgstr "Pwnc"
 
-#: web/diag/action_realmcheck.php:154
+#: web/diag/action_realmcheck.php:152
 msgid "Issuer"
 msgstr "Cyhoeddwr"
 
-#: web/diag/action_realmcheck.php:155
+#: web/diag/action_realmcheck.php:153
 msgid "Valid to"
 msgstr "Yn ddilys i"
 
-#: web/diag/action_realmcheck.php:156
+#: web/diag/action_realmcheck.php:154
 msgid "SubjectAltName"
 msgstr "SubjectAltName"
 
-#: web/diag/action_realmcheck.php:157
+#: web/diag/action_realmcheck.php:155
 msgid "Certificate policies"
 msgstr "Polisïau tystysgrif"
 
-#: web/diag/action_realmcheck.php:158
+#: web/diag/action_realmcheck.php:156
 msgid "crlDistributionPoint"
 msgstr "crlDistributionPoint"
 
-#: web/diag/action_realmcheck.php:159
+#: web/diag/action_realmcheck.php:157
 msgid "authorityInfoAccess"
 msgstr "authorityInfoAccess"
 
-#: web/diag/action_realmcheck.php:160 web/diag/action_realmcheck.php:172
+#: web/diag/action_realmcheck.php:158 web/diag/action_realmcheck.php:170
 msgid "Public key length"
 msgstr "Hyd yr allwedd gyhoeddus"
 
-#: web/diag/action_realmcheck.php:161 web/diag/show_realmcheck.php:62
+#: web/diag/action_realmcheck.php:159 web/diag/show_realmcheck.php:57
 msgid "Hide detailed information for all tests"
 msgstr "Cuddio gwybodaeth fanwl ar gyfer pob prawf"
 
-#: web/diag/action_realmcheck.php:226
+#: web/diag/action_realmcheck.php:224
 msgid "Some required input is missing!"
 msgstr "Mae rhywfaint o fewnbwn gofynnol ar goll!"
 
-#: web/diag/action_realmcheck.php:473
+#: web/diag/action_realmcheck.php:489
 msgid "Server certificate details:"
 msgstr "Manylion tystysgrif gweinydd:"
 
-#: web/diag/action_realmcheck.php:611 web/diag/show_realmcheck.php:127
+#: web/diag/action_realmcheck.php:628 web/diag/show_realmcheck.php:122
 #, php-format
 msgid "Realm testing for: %s"
 msgstr "Profi parth ar gyfer: %s"
 
-#: web/diag/action_realmcheck.php:619 web/diag/action_realmcheck.php:810
-#: web/diag/action_realmcheck.php:891
+#: web/diag/action_realmcheck.php:636 web/diag/action_realmcheck.php:828
+#: web/diag/action_realmcheck.php:909
 msgid "OpenRoaming connectivity tests"
 msgstr "Profion cysylltedd OpenRoaming"
 
-#: web/diag/action_realmcheck.php:620
+#: web/diag/action_realmcheck.php:637
 msgid "Live login tests"
 msgstr "Profion mewngofnodi byw"
 
-#: web/diag/action_realmcheck.php:639
+#: web/diag/action_realmcheck.php:656
 msgid "OpenRoaming DNS checks"
 msgstr "Gwiriadau DNS OpenRoaming"
 
-#: web/diag/action_realmcheck.php:646
+#: web/diag/action_realmcheck.php:663
 msgid "OpenRoaming connectivity test is not configured"
 msgstr "Nid yw prawf cysylltedd OpenRoaming wedi'i ffurfweddu"
 
-#: web/diag/action_realmcheck.php:670
+#: web/diag/action_realmcheck.php:687
 msgid "No issues found."
 msgstr "Ni chanfuwyd unrhyw faterion."
 
-#: web/diag/action_realmcheck.php:687
+#: web/diag/action_realmcheck.php:704
 #, php-format
 msgid "At least one SRV with invalid content found!"
 msgstr ""
 
-#: web/diag/action_realmcheck.php:821 web/diag/show_realmcheck.php:152
+#: web/diag/action_realmcheck.php:839 web/diag/show_realmcheck.php:147
 msgid "Repeat static connectivity tests"
 msgstr "Ailadrodd profion cysylltedd statig"
 
-#: web/diag/action_realmcheck.php:830 web/diag/action_realmcheck.php:1008
+#: web/diag/action_realmcheck.php:848 web/diag/action_realmcheck.php:1028
 #, php-format
 msgid "Testing from: %s"
 msgstr "Profi o: %s"
 
-#: web/diag/action_realmcheck.php:835 web/diag/action_realmcheck.php:928
-#: web/diag/action_realmcheck.php:945
+#: web/diag/action_realmcheck.php:853 web/diag/action_realmcheck.php:946
+#: web/diag/action_realmcheck.php:963
 msgid "testing..."
 msgstr "profi..."
 
-#: web/diag/action_realmcheck.php:873 web/diag/show_realmcheck.php:163
+#: web/diag/action_realmcheck.php:891 web/diag/show_realmcheck.php:158
 msgid "Repeat dynamic connectivity tests"
 msgstr "Ailadrodd profion cysylltedd deinamig"
 
-#: web/diag/action_realmcheck.php:875
+#: web/diag/action_realmcheck.php:893
 msgid "Repeat OpenRoaming connectivity tests"
 msgstr "Ailadrodd profion cysylltedd OpenRoaming"
 
-#: web/diag/action_realmcheck.php:948
+#: web/diag/action_realmcheck.php:966
 msgid "not implemented yet"
 msgstr "heb ei weithredu eto"
 
-#: web/diag/action_realmcheck.php:955
+#: web/diag/action_realmcheck.php:973
 msgid "Checking if certificates from  CAs are accepted..."
 msgstr "Gwirio a yw tystysgrifau gan AT yn cael eu derbyn..."
 
-#: web/diag/action_realmcheck.php:969
+#: web/diag/action_realmcheck.php:987
 msgid "Live login test"
 msgstr "Prawf mewngofnodi byw"
 
-#: web/diag/action_realmcheck.php:982
+#: web/diag/action_realmcheck.php:1000
 msgid ""
 "If you enter an existing login credential here, you can test the actual "
 "authentication from various checkpoints all over the world."
@@ -1601,7 +1601,7 @@ msgstr ""
 "Os rhowch fanylion mewngofnodi defnyddiwr presennol yma, gallwch chi brofi'r "
 "dilysiad gwirioneddol o wahanol bwyntiau gwirio ledled y byd."
 
-#: web/diag/action_realmcheck.php:983
+#: web/diag/action_realmcheck.php:1001
 msgid ""
 "The test will use all EAP types you have set in your profile information to "
 "check whether the right CAs and server names are used, and of course whether "
@@ -1615,7 +1615,7 @@ msgstr ""
 "mewn gwirionedd. Os ydych wedi gosod ID allanol dienw, bydd y prawf yn "
 "defnyddio hynny."
 
-#: web/diag/action_realmcheck.php:984
+#: web/diag/action_realmcheck.php:1002
 msgid ""
 "Note: the tool purposefully does not offer you to save these credentials, "
 "and they will never be saved in any way on the server side. Please use only "
@@ -1628,56 +1628,56 @@ msgstr ""
 "strong> yn unig yma; cyfrifon prawf parhaol ddilys yn y gwyllt yn cael eu "
 "hystyried yn niweidiol!"
 
-#: web/diag/action_realmcheck.php:992
+#: web/diag/action_realmcheck.php:1010
 msgid "Password-based EAP types"
 msgstr "Mathau EAP sy'n seiliedig ar gyfrinair"
 
-#: web/diag/action_realmcheck.php:993
+#: web/diag/action_realmcheck.php:1011
 msgid "Real (inner) username:"
 msgstr "Enw defnyddiwr go iawn (mewnol):"
 
-#: web/diag/action_realmcheck.php:994
+#: web/diag/action_realmcheck.php:1012
 msgid "Anonymous outer ID (optional):"
 msgstr "ID allanol dienw (dewisol):"
 
-#: web/diag/action_realmcheck.php:995
+#: web/diag/action_realmcheck.php:1013
 msgid "Password:"
 msgstr "Cyfrinair:"
 
-#: web/diag/action_realmcheck.php:999
+#: web/diag/action_realmcheck.php:1017
 msgid "Certificate-based EAP types"
 msgstr "Mathau EAP seiliedig ar tystysgrif"
 
-#: web/diag/action_realmcheck.php:1000
+#: web/diag/action_realmcheck.php:1018
 msgid "Certificate file (.p12 or .pfx):"
 msgstr "Ffeil tystysgrif (.p12 neu .pfx):"
 
-#: web/diag/action_realmcheck.php:1001
+#: web/diag/action_realmcheck.php:1019
 msgid "Certificate password, if any:"
 msgstr "Cyfrinair tystysgrif, os o gwbl:"
 
-#: web/diag/action_realmcheck.php:1002
+#: web/diag/action_realmcheck.php:1020
 msgid "Username, if different from certificate Subject:"
 msgstr "Enw defnyddiwr, os yw'n wahanol i destun y tystysgrif:"
 
-#: web/diag/action_realmcheck.php:1004
+#: web/diag/action_realmcheck.php:1022
 msgid "Submit credentials"
 msgstr "Cyflwyno manylion mewngofnodi mynediad"
 
-#: web/diag/action_realmcheck.php:1026
+#: web/diag/action_realmcheck.php:1046
 #, php-format
 msgid "Return to %s administrator area"
 msgstr "Dychwelyd i ardal gweinyddwr %s"
 
-#: web/diag/adminQuery.php:35
+#: web/diag/adminQuery.php:34
 msgid "I suspect a Technical Problem with the IdP"
 msgstr "Rwy'n amau ​​Problem Dechnegol gyda'r CDU"
 
-#: web/diag/adminQuery.php:36
+#: web/diag/adminQuery.php:35
 msgid "A user from this IdP has allegedly infringed copyrights"
 msgstr "Honnir bod defnyddiwr o'r CDU hwn wedi torri hawlfreintiau"
 
-#: web/diag/adminQuery.php:37
+#: web/diag/adminQuery.php:36
 msgid ""
 "A user from this IdP has conducted malicious network operations (spam, "
 "DDoS, ...)"
@@ -1685,84 +1685,84 @@ msgstr ""
 "Mae defnyddiwr o'r CDU hwn wedi cynnal gweithrediadau rhwydwaith maleisus "
 "(spam, DDoS, ...)"
 
-#: web/diag/adminQuery.php:40
+#: web/diag/adminQuery.php:39
 msgid ""
 "User claims connectivity problems but has been authenticated successfully"
 msgstr ""
 "Mae'r defnyddiwr yn honni bod ganddo broblemau cysylltedd ond mae wedi'i "
 "ddilysu'n llwyddiannus"
 
-#: web/diag/adminQuery.php:41
+#: web/diag/adminQuery.php:40
 msgid "User claims that mandatory open port is not open"
 msgstr "Defnyddiwr yn honni nad yw porthladd agored gorfodol ar agor"
 
-#: web/diag/adminQuery.php:75 web/diag/adminQuery.php:131
+#: web/diag/adminQuery.php:61 web/diag/adminQuery.php:116
 msgid "Select your problem"
 msgstr "Dewiswch eich broblem"
 
-#: web/diag/adminQuery.php:79
+#: web/diag/adminQuery.php:65
 msgid "What is the realm of the IdP in question?"
 msgstr "Beth yw parth y CDU dan sylw?"
 
-#: web/diag/adminQuery.php:89
+#: web/diag/adminQuery.php:75
 msgid "Do you prefer to use a specific outer identity for diagnostics test?"
 msgstr ""
 "A yw'n well gennych ddefnyddio hunaniaeth allanol benodol ar gyfer prawf "
 "diagnostig?"
 
-#: web/diag/adminQuery.php:93 web/diag/adminQuery.php:160
+#: web/diag/adminQuery.php:79 web/diag/adminQuery.php:145
 msgid "What is the authentication timestamp of the user session in question?"
 msgstr "Beth yw stamp amser dilysu'r sesiwn defnyddiwr dan sylw?"
 
-#: web/diag/adminQuery.php:99 web/diag/adminQuery.php:167
+#: web/diag/adminQuery.php:85 web/diag/adminQuery.php:152
 msgid "What is the MAC address of the user session in question?"
 msgstr "Beth yw MAC cyfeiriad y sesiwn defnyddiwr dan sylw?"
 
-#: web/diag/adminQuery.php:103
+#: web/diag/adminQuery.php:89
 msgid "Additional comments"
 msgstr "Sylwadau ychwanegol"
 
-#: web/diag/adminQuery.php:107
+#: web/diag/adminQuery.php:93
 msgid "Please specify an email address on which the IdP can contact you"
 msgstr "Nodwch cyfeiriad e-bost y gall y CDU gysylltu â chi arno"
 
-#: web/diag/adminQuery.php:115 web/diag/adminQuery.php:183
+#: web/diag/adminQuery.php:101 web/diag/adminQuery.php:168
 msgid "Now you can send your query"
 msgstr "Nawr gallwch chi anfon eich ymholiad"
 
-#: web/diag/adminQuery.php:116 web/diag/adminQuery.php:184
+#: web/diag/adminQuery.php:102 web/diag/adminQuery.php:169
 msgid "Send"
 msgstr "Anfon"
 
-#: web/diag/adminQuery.php:135
+#: web/diag/adminQuery.php:120
 msgid "Identify the SP by one of following means"
 msgstr "Nodwch y SP trwy un o'r dulliau canlynol"
 
-#: web/diag/adminQuery.php:139
+#: web/diag/adminQuery.php:124
 msgid "SP Operator-Name attribute"
 msgstr "Priodoledd SP Operator-Name"
 
-#: web/diag/adminQuery.php:143
+#: web/diag/adminQuery.php:128
 msgid "Select the SP manually:"
 msgstr "Dewiswch y SP â llaw:"
 
-#: web/diag/adminQuery.php:146
+#: web/diag/adminQuery.php:131
 msgid "click to select country and organisation"
 msgstr "cliciwch i ddewis gwlad a sefydliad"
 
-#: web/diag/adminQuery.php:152
+#: web/diag/adminQuery.php:137
 msgid "at least describe the SP location"
 msgstr "o leiaf disgrifiwch lleoliad SP"
 
-#: web/diag/adminQuery.php:156
+#: web/diag/adminQuery.php:141
 msgid "What is the outer ID of the user session in question?"
 msgstr "Beth yw ID allanol y sesiwn defnyddiwr dan sylw?"
 
-#: web/diag/adminQuery.php:171
+#: web/diag/adminQuery.php:156
 msgid "Additional comments about the problem"
 msgstr "Sylwadau ychwanegol am y broblem"
 
-#: web/diag/adminQuery.php:175
+#: web/diag/adminQuery.php:160
 msgid ""
 "Do you have any contact details by which the user wishes to be contacted by "
 "the SP?"
@@ -1770,51 +1770,11 @@ msgstr ""
 "A oes gennych unrhyw fanylion cyswllt y mae'r defnyddiwr yn dymuno i'r SP "
 "gysylltu â hwy?"
 
-#: web/diag/adminQuery.php:179
+#: web/diag/adminQuery.php:164
 msgid "Please specify an email address on which the SP can contact you"
 msgstr "Nodwch cyfeiriad e-bost y gall SP gysylltu â chi arno"
 
-#: web/diag/adminQuery.php:253
-msgid "Suspected a technical problem with the IdP"
-msgstr "Amau problem dechnegol gyda'r CDU"
-
-#: web/diag/adminQuery.php:254
-msgid "We suspect a technical problem with the IdP handling the realm"
-msgstr "Rydym yn amau ​​problem dechnegol gyda'r CDU yn ymdrin â'r parth"
-
-#: web/diag/adminQuery.php:256
-msgid "The CAT diagnostic test was run for this realm during reporting.\n"
-msgstr "Cynhaliwyd y prawf diagnostig CAT ar gyfer y parth hwn wrth adrodd.\n"
-
-#: web/diag/adminQuery.php:257
-msgid "The overall result was "
-msgstr "Y canlyniad cyffredinol oedd"
-
-#: web/diag/adminQuery.php:263
-msgid "To see details go to "
-msgstr "I weld y manylion ewch i"
-
-#: web/diag/adminQuery.php:265
-msgid "The reported problem details are as follows"
-msgstr "Mae manylion y broblem a adroddwyd fel a ganlyn"
-
-#: web/diag/adminQuery.php:266
-msgid "timestamp"
-msgstr "stamp amser"
-
-#: web/diag/adminQuery.php:267
-msgid "client MAC address"
-msgstr "MAC cyfeiriad cleient"
-
-#: web/diag/adminQuery.php:269
-msgid "additional comments"
-msgstr "sylwadau ychwanegol"
-
-#: web/diag/adminQuery.php:271
-msgid "You can contact the incident reporter at"
-msgstr "Gallwch gysylltu â gohebydd y digwyddiad yn"
-
-#: web/diag/radius_tests.php:32 web/diag/radius_tests.php:33
+#: web/diag/radius_tests.php:30 web/diag/radius_tests.php:31
 msgid ""
 "Some properties of the connection attempt were sub-optimal; the list is "
 "below."
@@ -1822,27 +1782,27 @@ msgstr ""
 "Roedd rhai o briodweddau'r ymgais i cysylltiad yn is-optimaidd; mae'r rhestr "
 "isod."
 
-#: web/diag/radius_tests.php:34
+#: web/diag/radius_tests.php:32
 msgid "Some connection errors were observed; the list is below."
 msgstr ""
 
-#: web/diag/radius_tests.php:35
+#: web/diag/radius_tests.php:33
 msgid "Some configuration errors were observed; the list is below."
 msgstr "Gwelwyd rhai gwallau cyfluniad; mae'r rhestr isod."
 
-#: web/diag/radius_tests.php:218
+#: web/diag/radius_tests.php:223
 msgid "<strong>Test successful.</strong>"
 msgstr "<strong>Prawf yn llwyddiannus.</strong>"
 
-#: web/diag/radius_tests.php:222
+#: web/diag/radius_tests.php:227
 msgid "<strong>Test partially successful</strong>: authentication succeeded."
 msgstr "<strong>Prawf yn rhannol lwyddiannus</strong>: llwyddodd y dilysu."
 
-#: web/diag/radius_tests.php:225
+#: web/diag/radius_tests.php:230
 msgid "<strong>Test FAILED</strong>: authentication succeeded."
 msgstr "<strong>Prawf METHU</strong>: dilysu wedi llwyddo."
 
-#: web/diag/radius_tests.php:230
+#: web/diag/radius_tests.php:235
 msgid ""
 "<strong>Test FAILED</strong>: the request was rejected. The most likely "
 "cause is that you have misspelt the Username and/or the Password."
@@ -1850,11 +1810,11 @@ msgstr ""
 "<strong>METHU y Prawf</strong>: gwrthodwyd y cais. Yr achos mwyaf tebygol yw "
 "eich bod wedi camsillafu'r Enw Defnyddiwr a/neu'r Cyfrinair."
 
-#: web/diag/radius_tests.php:235
+#: web/diag/radius_tests.php:240
 msgid "This method cannot be tested"
 msgstr "Ni ellir profi'r dull hwn"
 
-#: web/diag/radius_tests.php:239
+#: web/diag/radius_tests.php:244
 msgid ""
 "<strong>Test FAILED</strong>: the request was rejected immediately, without "
 "EAP conversation. Either you have misspelt the Username or there is "
@@ -1864,7 +1824,7 @@ msgstr ""
 "Naill ai rydych wedi camsillafu'r Enw Defnyddiwr neu mae rhywbeth difrifol "
 "o'i le ar eich gweinydd."
 
-#: web/diag/radius_tests.php:245 web/diag/radius_tests.php:294
+#: web/diag/radius_tests.php:250 web/diag/radius_tests.php:299
 #, php-format
 msgid ""
 "<strong>Test FAILED</strong>: no reply from the RADIUS server after %d "
@@ -1873,7 +1833,7 @@ msgstr ""
 "<strong>METHU Prawf</strong>: dim ateb gan y gweinydd RADIUS ar ôl %d "
 "eiliad. Naill ai mae'r gweinydd cyfrifol i lawr, neu mae'r llwybr wedi torri!"
 
-#: web/diag/radius_tests.php:250 web/diag/radius_tests.php:298
+#: web/diag/radius_tests.php:255 web/diag/radius_tests.php:303
 #, php-format
 msgid ""
 "<strong>Test FAILED</strong>: there was a bidirectional RADIUS conversation, "
@@ -1882,15 +1842,15 @@ msgstr ""
 "<strong>Prawf METHU</strong>: cafwyd sgwrs RADIUS deugyfeiriadol, ond ni "
 "orffennodd ar ôl %d eiliad!"
 
-#: web/diag/radius_tests.php:255
+#: web/diag/radius_tests.php:260
 msgid "<strong>Test not executed</strong>: insufficient data provided!"
 msgstr ""
 
-#: web/diag/radius_tests.php:260
+#: web/diag/radius_tests.php:265
 msgid "<strong>Test FAILED</strong>"
 msgstr "METHU Prawf"
 
-#: web/diag/radius_tests.php:281
+#: web/diag/radius_tests.php:286
 msgid ""
 "<strong>Test partially successful</strong>: a bidirectional RADIUS "
 "conversation with multiple round-trips was carried out, and ended in an "
@@ -1900,7 +1860,7 @@ msgstr ""
 "deugyfeiriadol gyda nifer o deithiau crwn, a daeth i ben gyda Access-Reject "
 "fel y cynlluniwyd."
 
-#: web/diag/radius_tests.php:287
+#: web/diag/radius_tests.php:292
 msgid ""
 "<strong>Test FAILED</strong>: the request was rejected immediately, without "
 "EAP conversation. This is not necessarily an error: if the RADIUS server "
@@ -1917,20 +1877,20 @@ msgstr ""
 "achos arall, mae'n ymddangos bod y gweinydd wedi'i gam-gyflunio neu nid oes "
 "modd ei gyrraedd."
 
-#: web/diag/radius_tests.php:302
+#: web/diag/radius_tests.php:307
 msgid "unhandled error"
 msgstr "gwall heb ei drin"
 
-#: web/diag/radius_tests.php:327 web/diag/radius_tests.php:395
+#: web/diag/radius_tests.php:332 web/diag/radius_tests.php:398
 msgid "<strong>ERROR</strong>: connectivity problem!"
 msgstr "<strong>GWALL</strong>: problem cysylltedd!"
 
-#: web/diag/radius_tests.php:339
+#: web/diag/radius_tests.php:343
 #, php-format
 msgid "elapsed time: %d"
 msgstr "amser aeth heibio: %d"
 
-#: web/diag/radius_tests.php:341
+#: web/diag/radius_tests.php:345
 msgid ""
 "<strong>ERROR</strong>: the server presented a certificate which is from an "
 "unknown authority!"
@@ -1938,7 +1898,7 @@ msgstr ""
 "<strong>GWALL</strong>: cyflwynodd y gweinydd tystysgrif gan awdurdod "
 "anhysbys!"
 
-#: web/diag/radius_tests.php:351
+#: web/diag/radius_tests.php:355
 msgid ""
 "<strong>WARNING</strong>: the server name as discovered in the SRV record "
 "does not match any name in the server certificate!"
@@ -1946,19 +1906,19 @@ msgstr ""
 "<strong>RHYBUDD</strong>: nid yw enw'r gweinydd fel y'i darganfuwyd yn y "
 "cofnod SRV yn cyfateb i unrhyw enw yn tystysgrif y gweinydd!"
 
-#: web/diag/show_realmcheck.php:131
+#: web/diag/show_realmcheck.php:126
 msgid "Tests timestamp: "
 msgstr "Stamp amser profion:"
 
-#: web/diag/show_realmcheck.php:146
+#: web/diag/show_realmcheck.php:141
 msgid "Repeat connectivity tests"
 msgstr "Ailadrodd profion cysylltedd"
 
-#: web/diag/show_realmcheck.php:175
+#: web/diag/show_realmcheck.php:170
 msgid "Token missing, no data can be presented"
 msgstr "Tocyn ar goll, ni ellir cyflwyno data"
 
-#: web/diag/show_realmcheck.php:177
+#: web/diag/show_realmcheck.php:172
 msgid ""
 "The token given in the request does not exists, no data can be presented"
 msgstr "Nid yw'r tocyn a roddir yn y cais yn bodoli, ni ellir cyflwyno data"
@@ -2090,3 +2050,34 @@ msgstr "Gweler manylion"
 #: web/skins/modern/diag/js/diag_js.php:440
 msgid "If you want to report your problem, fill fields below."
 msgstr "Os ydych am roi gwybod am eich problem, llenwch y meysydd isod."
+
+#~ msgid "Suspected a technical problem with the IdP"
+#~ msgstr "Amau problem dechnegol gyda'r CDU"
+
+#~ msgid "We suspect a technical problem with the IdP handling the realm"
+#~ msgstr "Rydym yn amau ​​problem dechnegol gyda'r CDU yn ymdrin â'r parth"
+
+#~ msgid "The CAT diagnostic test was run for this realm during reporting.\n"
+#~ msgstr ""
+#~ "Cynhaliwyd y prawf diagnostig CAT ar gyfer y parth hwn wrth adrodd.\n"
+
+#~ msgid "The overall result was "
+#~ msgstr "Y canlyniad cyffredinol oedd"
+
+#~ msgid "To see details go to "
+#~ msgstr "I weld y manylion ewch i"
+
+#~ msgid "The reported problem details are as follows"
+#~ msgstr "Mae manylion y broblem a adroddwyd fel a ganlyn"
+
+#~ msgid "timestamp"
+#~ msgstr "stamp amser"
+
+#~ msgid "client MAC address"
+#~ msgstr "MAC cyfeiriad cleient"
+
+#~ msgid "additional comments"
+#~ msgstr "sylwadau ychwanegol"
+
+#~ msgid "You can contact the incident reporter at"
+#~ msgstr "Gallwch gysylltu â gohebydd y digwyddiad yn"

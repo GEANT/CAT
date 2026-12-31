@@ -5,12 +5,12 @@
 # Translators:
 # martins <ms@uakom.sk>, 2013,2015-2016
 # martins <ms@uakom.sk>, 2012-2013
-#: web/lib/admin/Authentication.php:91 web/lib/admin/UIElements.php:185
+#: web/lib/admin/Authentication.php:92 web/lib/admin/UIElements.php:778
 msgid ""
 msgstr ""
 "Project-Id-Version: eduroam CAT\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-01 12:55+0200\n"
+"POT-Creation-Date: 2026-12-31 12:20+0100\n"
 "PO-Revision-Date: 2011-10-27 10:29+0000\n"
 "Last-Translator: martins <ms@uakom.sk>, 2013,2015-2016\n"
 "Language-Team: Slovak (Slovakia) (http://app.transifex.com/eduroam_devel/cat/"
@@ -80,23 +80,23 @@ msgstr ""
 "vaším profilom</a>."
 
 #. / product name (eduroam CAT), then term used for "federation", then actual name of federation.
-#: web/admin/action_generate_zone.php:41
+#: web/admin/action_generate_zone.php:37
 #, php-format
 msgid "%s: RADIUS/TLS superglue zone management"
 msgstr ""
 
 #. / nomenclature for federation, then actual federation name
-#: web/admin/action_generate_zone.php:56
+#: web/admin/action_generate_zone.php:51
 msgid "DNS NAPTR certificate management"
 msgstr ""
 
-#: web/admin/action_generate_zone.php:66
+#: web/admin/action_generate_zone.php:61
 msgid ""
 "You do not have the necessary privileges to request NAPTR superglue zones."
 msgstr ""
 
 #. / product name (eduroam CAT), then term used for "federation", then actual name of federation.
-#: web/admin/action_req_certificate.php:44
+#: web/admin/action_req_certificate.php:40
 #: web/admin/overview_certificates.php:42
 #: web/admin/overview_radsec_readiness.php:46
 #, php-format
@@ -104,196 +104,196 @@ msgid "%s: RADIUS/TLS certificate management for %s"
 msgstr ""
 
 #. / nomenclature for federation, then actual federation name
-#: web/admin/action_req_certificate.php:57
-#: web/admin/overview_certificates.php:58
-#: web/admin/overview_radsec_readiness.php:61
+#: web/admin/action_req_certificate.php:52
+#: web/admin/overview_certificates.php:57
+#: web/admin/overview_radsec_readiness.php:60
 #, php-format
 msgid "RADIUS/TLS certificate management for %s"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:66
-#: web/admin/overview_certificates.php:67
+#: web/admin/action_req_certificate.php:61
+#: web/admin/overview_certificates.php:66
 #: web/admin/overview_radsec_readiness.php:42
 msgid ""
 "You do not have the necessary privileges to request server certificates."
 msgstr ""
 
-#: web/admin/action_req_certificate.php:95
+#: web/admin/action_req_certificate.php:90
 msgid ""
 "Submitted Certificate Signing Request contains subject field that does not "
 "follow the expected pattern."
 msgstr ""
 
-#: web/admin/action_req_certificate.php:96
+#: web/admin/action_req_certificate.php:91
 msgid ""
 "Submitted Certificate Signing Request is broken - unable to extract the "
 "public key from CSR"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:97
+#: web/admin/action_req_certificate.php:92
 msgid "An error occurred while processing request by the eduPKI site"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:98
+#: web/admin/action_req_certificate.php:93
 msgid "See CSR generation rules below."
 msgstr ""
 
-#: web/admin/action_req_certificate.php:104
-#: web/admin/action_req_certificate.php:274
+#: web/admin/action_req_certificate.php:99
+#: web/admin/action_req_certificate.php:269
 msgid "Reason"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:108
+#: web/admin/action_req_certificate.php:103
 msgid "Your subject is:"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:236
+#: web/admin/action_req_certificate.php:231
 msgid "Requesting a certificate with the following properties"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:238
+#: web/admin/action_req_certificate.php:233
 msgid "Policy OIDs: "
 msgstr ""
 
-#: web/admin/action_req_certificate.php:239
+#: web/admin/action_req_certificate.php:234
 msgid "Distinguished Name: "
 msgstr ""
 
-#: web/admin/action_req_certificate.php:242
+#: web/admin/action_req_certificate.php:237
 msgid "Organization field adjusted"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:245
+#: web/admin/action_req_certificate.php:240
 msgid "truncated to 64 chars"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:248
+#: web/admin/action_req_certificate.php:243
 msgid "commas escaped"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:254
+#: web/admin/action_req_certificate.php:249
 msgid "subjectAltName:DNS : "
 msgstr ""
 
-#: web/admin/action_req_certificate.php:255
+#: web/admin/action_req_certificate.php:250
 msgid "Requester Contact Details: "
 msgstr ""
 
-#: web/admin/action_req_certificate.php:270
+#: web/admin/action_req_certificate.php:265
 msgid "The certificate was requested."
 msgstr ""
 
-#: web/admin/action_req_certificate.php:284
+#: web/admin/action_req_certificate.php:279
 msgid "Back to Certificate Overview"
 msgstr ""
 
 #. if we did not get a SAVE button, display UI for a fresh request instead
-#: web/admin/action_req_certificate.php:293
+#: web/admin/action_req_certificate.php:288
 msgid "1. Certificate Holder Details"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:300
+#: web/admin/action_req_certificate.php:295
 #, php-format
 msgid "None of your %s servers has complete information in the database."
 msgstr ""
 
-#: web/admin/action_req_certificate.php:300
-#: web/admin/action_req_certificate.php:442
+#: web/admin/action_req_certificate.php:295
+#: web/admin/action_req_certificate.php:437
 #, php-format
 msgid ""
 "At least the DNS names of TLS servers and a role-based contact mail address "
 "are required."
 msgstr ""
 
-#: web/admin/action_req_certificate.php:308
-#: web/admin/action_req_certificate.php:317
+#: web/admin/action_req_certificate.php:303
+#: web/admin/action_req_certificate.php:312
 #, php-format
 msgid "Certificate for %s"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:320
-#: web/admin/action_req_certificate.php:406
-#: web/admin/overview_radsec_readiness.php:106
+#: web/admin/action_req_certificate.php:315
+#: web/admin/action_req_certificate.php:401
+#: web/admin/overview_radsec_readiness.php:105
 msgid "---PLEASE CHOOSE---"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:374
+#: web/admin/action_req_certificate.php:369
 msgid "organizational level certificate"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:384
-#: web/admin/action_req_certificate.php:425
+#: web/admin/action_req_certificate.php:379
+#: web/admin/action_req_certificate.php:420
 msgid "NRO level certificate"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:404
+#: web/admin/action_req_certificate.php:399
 #, php-format
 msgid "Certificate for %s "
 msgstr ""
 
-#: web/admin/action_req_certificate.php:418
+#: web/admin/action_req_certificate.php:413
 msgid "You have to choose institution for which you want to apply!"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:423
+#: web/admin/action_req_certificate.php:418
 msgid "According to the above settings you will receive"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:442
+#: web/admin/action_req_certificate.php:437
 #, php-format
 msgid ""
 "<strong>No organisation inside your %s has complete information in the "
 "database</strong>. "
 msgstr ""
 
-#: web/admin/action_req_certificate.php:447
+#: web/admin/action_req_certificate.php:442
 msgid "Can't you find an institution on the select list above?"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:448
+#: web/admin/action_req_certificate.php:443
 msgid ""
 "Most likely we do not have required data on this institution in the eduroam "
 "database."
 msgstr ""
 
-#: web/admin/action_req_certificate.php:453
+#: web/admin/action_req_certificate.php:448
 msgid "On this page"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:455
+#: web/admin/action_req_certificate.php:450
 msgid "you can check what information is in the database"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:458
+#: web/admin/action_req_certificate.php:453
 msgid "2. CSR generation"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:461
+#: web/admin/action_req_certificate.php:456
 #, php-format
 msgid ""
 "The CSR subject field has to start with <b>%s</b>  and follow the pattern "
 "given in the example."
 msgstr ""
 
-#: web/admin/action_req_certificate.php:463
+#: web/admin/action_req_certificate.php:458
 msgid ""
 "One way to generate an acceptable certificate request is via this openssl "
 "one-liner:"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:467
+#: web/admin/action_req_certificate.php:462
 msgid "3. Submission"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:468
+#: web/admin/action_req_certificate.php:463
 msgid "Please paste your CSR here:"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:469
+#: web/admin/action_req_certificate.php:464
 msgid "Send request"
 msgstr ""
 
-#: web/admin/action_req_certificate.php:477
+#: web/admin/action_req_certificate.php:473
 msgid "Back to Overview Page"
 msgstr ""
 
@@ -302,8 +302,8 @@ msgstr ""
 msgid "%s: Profile duplication (Step 1)"
 msgstr ""
 
-#: web/admin/duplicate_profile.php:43 web/admin/duplicate_profile_result.php:97
-#: web/admin/sort_profiles.php:84 web/admin/sort_profiles_result.php:40
+#: web/admin/duplicate_profile.php:43 web/admin/duplicate_profile_result.php:94
+#: web/admin/sort_profiles.php:81 web/admin/sort_profiles_result.php:43
 msgid "No write access to this IdP"
 msgstr ""
 
@@ -325,16 +325,16 @@ msgstr ""
 msgid "Create duplicate"
 msgstr ""
 
-#: web/admin/duplicate_profile.php:69 web/admin/sort_profiles.php:125
+#: web/admin/duplicate_profile.php:69 web/admin/sort_profiles.php:122
 msgid "Cancel"
 msgstr ""
 
-#: web/admin/duplicate_profile_result.php:93
+#: web/admin/duplicate_profile_result.php:90
 #, php-format
 msgid "%s: Profile duplication (Step 2)"
 msgstr ""
 
-#: web/admin/duplicate_profile_result.php:141
+#: web/admin/duplicate_profile_result.php:138
 #, php-format
 msgid "Copied %s to %s"
 msgstr ""
@@ -422,10 +422,10 @@ msgstr ""
 #. *
 #.
 #. $reloadedProfileNr2->setOpenRoamingReadinessInfo($resultLevel);
-#: web/admin/duplicate_profile_result.php:143
-#: web/admin/edit_federation_result.php:61
-#: web/admin/edit_participant_result.php:174
-#: web/admin/edit_profile_result.php:359 web/admin/sort_profiles_result.php:61
+#: web/admin/duplicate_profile_result.php:142
+#: web/admin/edit_federation_result.php:62
+#: web/admin/edit_participant_result.php:181
+#: web/admin/edit_profile_result.php:362 web/admin/sort_profiles_result.php:63
 msgid "Continue to dashboard"
 msgstr "Pokračovať na hlavnú stránku"
 
@@ -436,7 +436,7 @@ msgid "%s: Editing %s '%s'"
 msgstr ""
 
 #. / nomenclature for federation, then actual federation name
-#: web/admin/edit_federation.php:74 web/admin/edit_participant.php:92
+#: web/admin/edit_federation.php:74 web/admin/edit_participant.php:95
 #, php-format
 msgid "Editing %s information for '%s'"
 msgstr ""
@@ -446,151 +446,151 @@ msgstr ""
 msgid "%s Properties"
 msgstr ""
 
-#: web/admin/edit_federation.php:82 web/admin/edit_hotspot.php:317
-#: web/admin/edit_participant.php:102 web/admin/edit_silverbullet.php:347
-#: web/admin/edit_user.php:45 web/admin/overview_federation.php:89
-#: web/admin/overview_federation.php:169 web/admin/overview_user.php:152
+#: web/admin/edit_federation.php:82 web/admin/edit_hotspot.php:318
+#: web/admin/edit_participant.php:105 web/admin/edit_silverbullet.php:347
+#: web/admin/edit_user.php:48 web/admin/overview_federation.php:95
+#: web/admin/overview_federation.php:176 web/admin/overview_user.php:161
 msgid "Property Type"
 msgstr ""
 
-#: web/admin/edit_federation.php:83 web/admin/edit_hotspot.php:318
-#: web/admin/edit_participant.php:103 web/admin/edit_user.php:46
-#: web/admin/overview_federation.php:90 web/admin/overview_federation.php:170
-#: web/admin/overview_user.php:153
+#: web/admin/edit_federation.php:83 web/admin/edit_hotspot.php:319
+#: web/admin/edit_participant.php:106 web/admin/edit_user.php:49
+#: web/admin/overview_federation.php:96 web/admin/overview_federation.php:177
+#: web/admin/overview_user.php:162
 msgid "Language if applicable"
 msgstr ""
 
-#: web/admin/edit_federation.php:84 web/admin/edit_hotspot.php:319
-#: web/admin/edit_participant.php:104 web/admin/edit_silverbullet.php:348
-#: web/admin/edit_user.php:47 web/admin/overview_federation.php:91
-#: web/admin/overview_federation.php:171 web/admin/overview_user.php:154
+#: web/admin/edit_federation.php:84 web/admin/edit_hotspot.php:320
+#: web/admin/edit_participant.php:107 web/admin/edit_silverbullet.php:348
+#: web/admin/edit_user.php:50 web/admin/overview_federation.php:97
+#: web/admin/overview_federation.php:178 web/admin/overview_user.php:163
 msgid "Property Value"
 msgstr ""
 
-#: web/admin/edit_federation.php:87 web/admin/edit_participant.php:108
+#: web/admin/edit_federation.php:87 web/admin/edit_participant.php:111
 #: web/lib/admin/UIElements.php:311
 msgid "Country:"
 msgstr "Krajina:"
 
-#: web/admin/edit_federation.php:110 web/admin/edit_participant.php:136
-#: web/admin/edit_participant.php:148 web/admin/edit_participant.php:159
-#: web/admin/edit_profile.php:197 web/admin/edit_profile.php:471
-#: web/admin/edit_user.php:63
+#: web/admin/edit_federation.php:110 web/admin/edit_participant.php:139
+#: web/admin/edit_participant.php:151 web/admin/edit_participant.php:161
+#: web/admin/edit_profile.php:240 web/admin/edit_profile.php:463
+#: web/admin/edit_user.php:66 web/admin/inc/load_fine_tuning.php:105
 msgid "Add new option"
 msgstr "Pridať novú možnosť"
 
-#: web/admin/edit_federation.php:115 web/admin/edit_hotspot.php:386
-#: web/admin/edit_participant.php:170 web/admin/edit_profile.php:484
-#: web/admin/edit_user.php:68 web/admin/overview_installers.php:181
+#: web/admin/edit_federation.php:115 web/admin/edit_hotspot.php:387
+#: web/admin/edit_participant.php:173 web/admin/edit_profile.php:476
+#: web/admin/edit_user.php:71 web/admin/overview_installers.php:194
 msgid "Save data"
 msgstr "Uložiť dáta"
 
-#: web/admin/edit_federation.php:116 web/admin/edit_hotspot.php:387
-#: web/admin/edit_participant.php:165 web/admin/edit_profile.php:482
-#: web/admin/edit_user.php:71
+#: web/admin/edit_federation.php:116 web/admin/edit_hotspot.php:388
+#: web/admin/edit_participant.php:168 web/admin/edit_profile.php:474
+#: web/admin/edit_user.php:74
 msgid "Discard changes"
 msgstr "Zahodiť zmeny"
 
-#: web/admin/edit_federation.php:118 web/admin/edit_hotspot.php:389
-#: web/admin/edit_participant.php:162 web/admin/edit_profile.php:479
-#: web/admin/overview_sp.php:512
+#: web/admin/edit_federation.php:118 web/admin/edit_hotspot.php:390
+#: web/admin/edit_participant.php:165 web/admin/edit_profile.php:471
+#: web/admin/overview_sp.php:557
 msgid "Return"
 msgstr ""
 
 #. / first productname (eduroam CAT), then nomenclature for 'federation'
-#: web/admin/edit_federation_result.php:39
+#: web/admin/edit_federation_result.php:40
 #, php-format
 msgid "%s: %s Customisation (submission completed)"
 msgstr ""
 
-#: web/admin/edit_federation_result.php:49
+#: web/admin/edit_federation_result.php:50
 #, php-format
 msgid "Submitted attributes for %s '%s'"
 msgstr ""
 
-#: web/admin/edit_hotspot.php:48
+#: web/admin/edit_hotspot.php:49
 msgid "Not sufficient access rights for this page"
 msgstr ""
 
 #. terms of use popup, going interactive
-#: web/admin/edit_hotspot.php:76
+#: web/admin/edit_hotspot.php:78
 #, php-format
 msgid "%s: %s Terms of Use"
 msgstr ""
 
-#: web/admin/edit_hotspot.php:85
+#: web/admin/edit_hotspot.php:87
 msgid "Terms of Use Acceptance"
 msgstr ""
 
 #. Appending terms of use popup
-#: web/admin/edit_hotspot.php:93 web/admin/edit_silverbullet.php:698
+#: web/admin/edit_hotspot.php:95 web/admin/edit_silverbullet.php:710
 #, php-format
 msgid "%s - Terms of Use"
 msgstr ""
 
-#: web/admin/edit_hotspot.php:100 web/admin/edit_silverbullet.php:705
+#: web/admin/edit_hotspot.php:102 web/admin/edit_silverbullet.php:717
 msgid "I have read and agree to the terms."
 msgstr ""
 
-#: web/admin/edit_hotspot.php:102 web/admin/edit_silverbullet.php:707
+#: web/admin/edit_hotspot.php:104 web/admin/edit_silverbullet.php:719
 msgid "Continue"
 msgstr "Pokračovať"
 
-#: web/admin/edit_hotspot.php:103 web/admin/edit_silverbullet.php:708
+#: web/admin/edit_hotspot.php:105 web/admin/edit_silverbullet.php:720
 msgid "Abort"
 msgstr ""
 
-#: web/admin/edit_hotspot.php:276
+#: web/admin/edit_hotspot.php:278
 #, php-format
 msgid "%s: Enrollment Wizard (Step 3)"
 msgstr ""
 
-#: web/admin/edit_hotspot.php:292
+#: web/admin/edit_hotspot.php:293
 #, php-format
 msgid "Editing %s deployment"
 msgstr ""
 
-#: web/admin/edit_hotspot.php:307
+#: web/admin/edit_hotspot.php:308
 msgid "Options for this deployment"
 msgstr ""
 
-#: web/admin/edit_hotspot.php:325
+#: web/admin/edit_hotspot.php:326
 msgid "Custom  Hotspot Name:"
 msgstr ""
 
-#: web/admin/edit_hotspot.php:336
+#: web/admin/edit_hotspot.php:337
 msgid "Custom Operator-Name:"
 msgstr ""
 
-#: web/admin/edit_hotspot.php:347
+#: web/admin/edit_hotspot.php:348
 #, php-format
 msgid "VLAN tag for guests:"
 msgstr ""
 
-#: web/admin/edit_hotspot.php:347 web/admin/edit_hotspot.php:363
+#: web/admin/edit_hotspot.php:348 web/admin/edit_hotspot.php:364
 msgid "(unset with '0')"
 msgstr ""
 
-#: web/admin/edit_hotspot.php:363
+#: web/admin/edit_hotspot.php:364
 #, php-format
 msgid "VLAN tag for own users%s:"
 msgstr ""
 
-#: web/admin/edit_hotspot.php:380
+#: web/admin/edit_hotspot.php:381
 msgid "Add new option (a realm for own users)"
 msgstr ""
 
-#: web/admin/edit_hotspot.php:398
+#: web/admin/edit_hotspot.php:402
 msgid "VLAN tag for own users not set, realm setting will be not used."
 msgstr ""
 
-#: web/admin/edit_hotspot.php:399
+#: web/admin/edit_hotspot.php:403
 msgid ""
 "A realm to be considered own users is not set, VLAN tag setting will be not "
 "used."
 msgstr ""
 
-#: web/admin/edit_hotspot.php:400
+#: web/admin/edit_hotspot.php:404
 msgid "Do you want to save this data after all?"
 msgstr ""
 
@@ -599,17 +599,17 @@ msgstr ""
 msgid "%s: %s enrollment wizard (step 2)"
 msgstr ""
 
-#: web/admin/edit_participant.php:90
+#: web/admin/edit_participant.php:93
 #, php-format
 msgid "Step 2: General Information about your %s"
 msgstr ""
 
-#: web/admin/edit_participant.php:97
+#: web/admin/edit_participant.php:100
 #, php-format
 msgid "%s general properties"
 msgstr ""
 
-#: web/admin/edit_participant.php:124
+#: web/admin/edit_participant.php:127
 #, php-format
 msgid ""
 "Hello, newcomer. The %s is new to us. This wizard will ask you several "
@@ -618,19 +618,19 @@ msgid ""
 "fill out as many fields as possible for the benefit of your end users."
 msgstr ""
 
-#: web/admin/edit_participant.php:131
+#: web/admin/edit_participant.php:134
 msgid "General Information"
 msgstr "Všeobecné informácie"
 
-#: web/admin/edit_participant.php:143 web/lib/admin/UIElements.php:326
+#: web/admin/edit_participant.php:146 web/lib/admin/UIElements.php:326
 msgid "Media Properties"
 msgstr "Sieťové prenosové médiá"
 
-#: web/admin/edit_participant.php:154
+#: web/admin/edit_participant.php:156
 msgid "Helpdesk Details for all users"
 msgstr "Informácie o technickej podpore"
 
-#: web/admin/edit_participant.php:168
+#: web/admin/edit_participant.php:171
 #, php-format
 msgid ""
 "When you are sure that everything is correct, please click on %sContinue ..."
@@ -640,24 +640,24 @@ msgstr ""
 "%sPokračovať ...%s"
 
 #. send a notification/alert mail to someone we know is in charge
-#: web/admin/edit_participant_result.php:36
-#: web/admin/edit_profile_result.php:218
+#: web/admin/edit_participant_result.php:38
+#: web/admin/edit_profile_result.php:221
 msgid "To whom it may concern,"
 msgstr ""
 
-#: web/admin/edit_participant_result.php:37
-#: web/admin/edit_profile_result.php:233
+#: web/admin/edit_participant_result.php:39
+#: web/admin/edit_profile_result.php:236
 msgid ""
 "This mail is merely a cross-check because these changes can be security-"
 "relevant. If the change was expected, you do not need to take any action."
 msgstr ""
 
-#: web/admin/edit_participant_result.php:38
-#: web/admin/edit_profile_result.php:234
+#: web/admin/edit_participant_result.php:40
+#: web/admin/edit_profile_result.php:237
 msgid "Greetings, "
 msgstr ""
 
-#: web/admin/edit_participant_result.php:56
+#: web/admin/edit_participant_result.php:58
 #, php-format
 msgid ""
 "the %s %s / %s / (previously known as) '%s' has deleted all properties and "
@@ -666,62 +666,62 @@ msgid ""
 "another mail if and when the name change happens."
 msgstr ""
 
-#: web/admin/edit_participant_result.php:62
-#: web/admin/edit_participant_result.php:109
-#: web/admin/edit_profile_result.php:242
+#: web/admin/edit_participant_result.php:64
+#: web/admin/edit_participant_result.php:111
+#: web/admin/edit_profile_result.php:245
 #, php-format
 msgid "%s: Significant Changes made to %s"
 msgstr ""
 
-#: web/admin/edit_participant_result.php:70
+#: web/admin/edit_participant_result.php:72
 #, php-format
 msgid "%s: IdP enrollment wizard (step 2 completed)"
 msgstr "%s: Registrácia nového poskytovateľa identít (krok 2 ukončený)"
 
-#: web/admin/edit_participant_result.php:77
+#: web/admin/edit_participant_result.php:79
 #, php-format
 msgid "Submitted attributes for IdP '%s'"
 msgstr "Uložené atribúty pre poskytovateľa identity '%s'"
 
 #. send a notification/alert mail to someone we know is in charge
 #. / were made to the *Identity Provider* *LU* / integer number of IdP / (previously known as) Name
-#: web/admin/edit_participant_result.php:98
+#: web/admin/edit_participant_result.php:100
 #, php-format
 msgid ""
 "significant changes were made to the %s %s / %s / (previously known as) '%s'."
 msgstr ""
 
-#: web/admin/edit_participant_result.php:100
+#: web/admin/edit_participant_result.php:102
 #, php-format
 msgid "The %s has changed its name. The details are below:"
 msgstr ""
 
-#: web/admin/edit_participant_result.php:119
-#: web/admin/edit_participant_result.php:124
+#: web/admin/edit_participant_result.php:121
+#: web/admin/edit_participant_result.php:126
 msgid "(WPA2/AES)"
 msgstr "(WPA2/AES)"
 
-#: web/admin/edit_participant_result.php:135
+#: web/admin/edit_participant_result.php:138
 #, php-format
 msgid "Your installers will configure the following SSIDs: <strong>%s</strong>"
 msgstr ""
 "Vaše inštalačné programy nastavia nasledujúce SSID: <strong>%s</strong>"
 
-#: web/admin/edit_participant_result.php:135
+#: web/admin/edit_participant_result.php:138
 msgid "SSIDs configured"
 msgstr "SSID nastavené"
 
-#: web/admin/edit_participant_result.php:139
+#: web/admin/edit_participant_result.php:142
 #, php-format
 msgid "Your installers will configure wired interfaces."
 msgstr ""
 "Vaše inštalačné programy nastavia parametre pripojenia do pevnej siete."
 
-#: web/admin/edit_participant_result.php:139
+#: web/admin/edit_participant_result.php:142
 msgid "Wired configured"
 msgstr "Pripojenie do pevnej siete nakonfigurované"
 
-#: web/admin/edit_participant_result.php:142
+#: web/admin/edit_participant_result.php:145
 msgid ""
 "We cannot generate installers because neither wireless SSIDs nor wired "
 "interfaces have been selected as a target!"
@@ -730,12 +730,12 @@ msgstr ""
 "žiadne pripojenie do bezdrôtová siete a zároveň ani podpora pripojenia do "
 "pevnej siete."
 
-#: web/admin/edit_participant_result.php:162
+#: web/admin/edit_participant_result.php:165
 #, php-format
 msgid "Continue to %s properties"
 msgstr ""
 
-#: web/admin/edit_participant_result.php:165
+#: web/admin/edit_participant_result.php:170
 #, php-format
 msgid ""
 "You did not submit an e-mail address. This is required for %s. Please go to "
@@ -743,38 +743,39 @@ msgid ""
 "mail address."
 msgstr ""
 
-#: web/admin/edit_participant_result.php:165
+#: web/admin/edit_participant_result.php:170
 msgid "No support e-mail!"
 msgstr ""
 
-#: web/admin/edit_participant_result.php:170
+#: web/admin/edit_participant_result.php:175
 msgid "Continue to RADIUS/EAP profile definition"
 msgstr ""
 
-#: web/admin/edit_profile.php:35
+#. \core\Nonce::verifySessionToken();
+#: web/admin/edit_profile.php:37
 #, php-format
 msgid "%s: IdP Enrollment Wizard (Step 3)"
 msgstr "%s: Registrácia nového poskytovateľa identity (krok 3)"
 
-#: web/admin/edit_profile.php:164
+#: web/admin/edit_profile.php:207
 msgid "Step 3: Defining a user group profile"
 msgstr "Krok 3: Definícia profilu pre skupinu používateľov"
 
-#: web/admin/edit_profile.php:167
+#: web/admin/edit_profile.php:210
 #, php-format
 msgid "Edit profile '%s' ..."
 msgstr "Upraviť profil '%s' ..."
 
-#: web/admin/edit_profile.php:169
+#: web/admin/edit_profile.php:212
 #, php-format
 msgid "View profile '%s' ..."
 msgstr ""
 
-#: web/admin/edit_profile.php:184
+#: web/admin/edit_profile.php:227
 msgid "General Profile properties"
 msgstr "Všeobecná charakteristika profilu"
 
-#: web/admin/edit_profile.php:188
+#: web/admin/edit_profile.php:231
 msgid ""
 "We will now define a profile for your user group(s).  You can add as many "
 "profiles as you like by choosing the appropriate button on the end of the "
@@ -786,83 +787,83 @@ msgstr ""
 "končí registrácia vášho poskytovateľa identity a následne budete "
 "presmerovaný na hlávnú stránku pre správu IdP."
 
-#: web/admin/edit_profile.php:191
+#: web/admin/edit_profile.php:234
 msgid "Profile Name and RADIUS realm"
 msgstr "Názov profilu a RADIUS doména"
 
-#: web/admin/edit_profile.php:199
+#: web/admin/edit_profile.php:242
 msgid "Basic Realm Information"
 msgstr ""
 
-#: web/admin/edit_profile.php:201 web/admin/edit_profile.php:209
+#: web/admin/edit_profile.php:244 web/admin/edit_profile.php:252
 msgid "Realm:"
 msgstr "Doména:"
 
-#: web/admin/edit_profile.php:202
+#: web/admin/edit_profile.php:245
 msgid "Realm input field"
 msgstr ""
 
-#: web/admin/edit_profile.php:244
+#: web/admin/edit_profile.php:260
 msgid "Realm Options"
 msgstr ""
 
-#: web/admin/edit_profile.php:254
+#: web/admin/edit_profile.php:270
 msgid "Username Handling Options"
 msgstr ""
 
-#: web/admin/edit_profile.php:256
+#: web/admin/edit_profile.php:272
 msgid "Option name"
 msgstr ""
 
-#: web/admin/edit_profile.php:257
+#: web/admin/edit_profile.php:273
 msgid "Option checkbox"
 msgstr ""
 
-#: web/admin/edit_profile.php:260
+#: web/admin/edit_profile.php:276
 msgid "Outer Identity Handling"
 msgstr ""
 
-#: web/admin/edit_profile.php:266
+#: web/admin/edit_profile.php:282
 msgid "Enable Anonymous Outer Identity:"
 msgstr "Povoliť anonymnú vonkajšiu identitu:"
 
-#: web/admin/edit_profile.php:284
+#: web/admin/edit_profile.php:294
 msgid "Use special Outer Identity for realm checks:"
 msgstr ""
 
-#: web/admin/edit_profile.php:299
+#: web/admin/edit_profile.php:303
 msgid "Inner Identity (Username) Handling"
 msgstr ""
 
-#: web/admin/edit_profile.php:305
+#: web/admin/edit_profile.php:309
 msgid "Enforce realm suffix in username"
 msgstr ""
 
-#: web/admin/edit_profile.php:323
+#: web/admin/edit_profile.php:319
 msgid "Enforce exact realm in username"
 msgstr ""
 
-#: web/admin/edit_profile.php:333
+#: web/admin/edit_profile.php:329
 msgid "Installer Download Location"
 msgstr "Stiahnutie inštalačného programu"
 
-#: web/admin/edit_profile.php:341
+#: web/admin/edit_profile.php:337
 msgid "Redirect end users to own web page:"
 msgstr "Presmerovať koncových používateľov na vlastnú web stránku:"
 
-#: web/admin/edit_profile.php:354
+#: web/admin/edit_profile.php:345
 msgid "Supported EAP types"
 msgstr "Podporované metódy EAP:"
 
-#: web/admin/edit_profile.php:378 web/admin/sort_profiles.php:97
+#: web/admin/edit_profile.php:369 web/admin/sort_profiles.php:94
 msgid "EAP type support"
 msgstr ""
 
-#: web/admin/edit_profile.php:381
+#: web/admin/edit_profile.php:372
 msgid "Supported EAP types for this profile"
 msgstr "Zoznam podporovaných metód EAP pre tento profil"
 
-#: web/admin/edit_profile.php:395
+#: web/admin/edit_profile.php:386
 msgid ""
 "Use \"drag &amp; drop\" to mark an EAP method and move it to the supported "
 "(green) area. Prioritisation is done automatically, depending on where you "
@@ -873,23 +874,23 @@ msgstr ""
 "priradená automaticky v závislosti od miesta, na ktorom označenú metódu "
 "\"pustíte\"."
 
-#: web/admin/edit_profile.php:403
+#: web/admin/edit_profile.php:394
 msgid "Unsupported EAP types"
 msgstr "Nepodporované metódy EAP"
 
-#: web/admin/edit_profile.php:456
+#: web/admin/edit_profile.php:447
 msgid "Helpdesk Details for this profile"
 msgstr "Technická podpora pre tento profil"
 
-#: web/admin/edit_profile.php:457
+#: web/admin/edit_profile.php:448
 msgid "EAP Details for this profile"
 msgstr "Podrobnosti ohľadom EAP pre tento profil"
 
-#: web/admin/edit_profile.php:458
+#: web/admin/edit_profile.php:449
 msgid "Media Properties for this profile"
 msgstr "Charekteristiky prenosového média pre tento profil"
 
-#: web/admin/edit_profile.php:466
+#: web/admin/edit_profile.php:458
 #, php-format
 msgid ""
 "The option %s is already defined IdP-wide. If you set it here on profile "
@@ -914,7 +915,7 @@ msgstr[3] ""
 "úrovni profilu, prepíšete tým platnosť všeobecných nastavení v rámci tohto "
 "profilu."
 
-#: web/admin/edit_profile.php:476
+#: web/admin/edit_profile.php:468
 msgid ""
 "When you are sure that everything is correct, please click on 'Save data' "
 "and you will be taken to your IdP Dashboard page."
@@ -922,40 +923,40 @@ msgstr ""
 "Ak ste si istý, že všetky informácie sú správne, kliknite prosím na tlačítko "
 "\"Uložiť údaje\" a budete presmerovaný na hlavnú stránku."
 
-#: web/admin/edit_profile_result.php:53
+#: web/admin/edit_profile_result.php:56
 #, php-format
 msgid "%s: Edit Profile - Result"
 msgstr ""
 
-#: web/admin/edit_profile_result.php:57
+#: web/admin/edit_profile_result.php:60
 #, php-format
 msgid "%s: Profile wizard (step 3 completed)"
 msgstr "%s: Generovanie profilu (krok 3 ukončený)"
 
-#: web/admin/edit_profile_result.php:97
+#: web/admin/edit_profile_result.php:100
 msgid "Submitted attributes for this profile"
 msgstr "Atribúty zadané v tomto profile"
 
-#: web/admin/edit_profile_result.php:103 web/admin/edit_user_result.php:77
+#: web/admin/edit_profile_result.php:106 web/admin/edit_user_result.php:88
 msgid "Overall Result"
 msgstr ""
 
-#: web/admin/edit_profile_result.php:104 web/admin/edit_user_result.php:78
-#: web/admin/overview_sp_summary.php:183
+#: web/admin/edit_profile_result.php:107 web/admin/edit_user_result.php:89
+#: web/admin/overview_sp_summary.php:185
 msgid "Details"
 msgstr ""
 
-#: web/admin/edit_profile_result.php:111
+#: web/admin/edit_profile_result.php:114
 #, php-format
 msgid "Realm: <strong>%s</strong>"
 msgstr "Doména: <strong>%s</strong>"
 
-#: web/admin/edit_profile_result.php:118
+#: web/admin/edit_profile_result.php:121
 msgid "Anonymous Outer Identities cannot be turned on: realm is missing!"
 msgstr ""
 "Anonymnú vonkajšiu identitu nie je možné nastaviť: chýba informácia o doméne!"
 
-#: web/admin/edit_profile_result.php:121
+#: web/admin/edit_profile_result.php:124
 #, php-format
 msgid ""
 "Anonymous Identity support is <strong>%s</strong>, the anonymous outer "
@@ -964,21 +965,21 @@ msgstr ""
 "Použitie anonymnej identity je <strong>%s</strong>, podoba anonymnej "
 "vonkajšej identity je <strong>%s</strong>"
 
-#: web/admin/edit_profile_result.php:121 web/admin/edit_profile_result.php:136
+#: web/admin/edit_profile_result.php:124 web/admin/edit_profile_result.php:139
 msgid "ON"
 msgstr "ZAPNUTÉ"
 
-#: web/admin/edit_profile_result.php:125
+#: web/admin/edit_profile_result.php:128
 #, php-format
 msgid "Anonymous Identity support is <strong>%s</strong>"
 msgstr "Použitie anonymnej vonkajšej identity je <strong>%s</strong>"
 
-#: web/admin/edit_profile_result.php:125
+#: web/admin/edit_profile_result.php:128
 msgid "OFF"
 msgstr "VYPNUTÉ"
 
 #. no anon outer ID, and no realm suffix verification? Bad idea!
-#: web/admin/edit_profile_result.php:127
+#: web/admin/edit_profile_result.php:130
 msgid ""
 "Without Anonymous Identity, the actual username will be used as outer "
 "identity and be the basis for request routing. For that to work, the "
@@ -989,76 +990,76 @@ msgid ""
 "suffix in username'!"
 msgstr ""
 
-#: web/admin/edit_profile_result.php:133
+#: web/admin/edit_profile_result.php:136
 msgid "Realm check username cannot be configured: realm is missing!"
 msgstr ""
 
-#: web/admin/edit_profile_result.php:136
+#: web/admin/edit_profile_result.php:139
 #, php-format
 msgid ""
 "Special username for realm check is <strong>%s</strong>, the value is "
 "<strong>%s</strong>"
 msgstr ""
 
-#: web/admin/edit_profile_result.php:140
+#: web/admin/edit_profile_result.php:143
 msgid "No special username for realm checks is configured."
 msgstr ""
 
-#: web/admin/edit_profile_result.php:148
+#: web/admin/edit_profile_result.php:151
 #, php-format
 msgid "The realm portion MUST be exactly '...@%s'."
 msgstr ""
 
-#: web/admin/edit_profile_result.php:150
+#: web/admin/edit_profile_result.php:153
 #, php-format
 msgid ""
 "The realm portion MUST end with '%s' but sub-realms of it are allowed (i.e. "
 "'user@%s' and 'user@<...>.%s' are both acceptable)."
 msgstr ""
 
-#: web/admin/edit_profile_result.php:153
+#: web/admin/edit_profile_result.php:156
 msgid ""
 "Where possible, supplicants will verify that username inputs contain a "
 "syntactically correct realm."
 msgstr ""
 
-#: web/admin/edit_profile_result.php:161
+#: web/admin/edit_profile_result.php:164
 msgid "Redirection can't be activated - you did not specify a target location!"
 msgstr "Presmerovanie nebolo možné vytvoriť - nezadali ste cieľovú adresu!"
 
-#: web/admin/edit_profile_result.php:163
+#: web/admin/edit_profile_result.php:166
 msgid ""
 "Redirection can't be activated - the target needs to be a complete URL "
 "starting with http:// or https:// !"
 msgstr ""
 
-#: web/admin/edit_profile_result.php:175
+#: web/admin/edit_profile_result.php:178
 #, php-format
 msgid ""
 "Redirection set to <strong>%s</strong>, but will be ignored due to existing "
 "device-level redirect."
 msgstr ""
 
-#: web/admin/edit_profile_result.php:177
+#: web/admin/edit_profile_result.php:180
 #, php-format
 msgid "Redirection set to <strong>%s</strong>"
 msgstr ""
 
-#: web/admin/edit_profile_result.php:181
+#: web/admin/edit_profile_result.php:184
 msgid "Redirection is <strong>OFF</strong>"
 msgstr "Presmerovanie je <strong>VYPNUTÉ</strong>"
 
-#: web/admin/edit_profile_result.php:199
+#: web/admin/edit_profile_result.php:202
 msgid "Supported EAP Type: "
 msgstr "Podporovaná metóda EAP:"
 
-#: web/admin/edit_profile_result.php:207
+#: web/admin/edit_profile_result.php:210
 #, php-format
 msgid ""
 "Supported EAP Type: <strong>%s</strong> is missing required information %s !"
 msgstr "Podporovanej metóde EAP <strong>%s</strong> chýbajú dôležité údaje %s!"
 
-#: web/admin/edit_profile_result.php:207
+#: web/admin/edit_profile_result.php:210
 msgid ""
 "The EAP type was added to the profile, but you need to complete the missing "
 "information before we can produce installers for you."
@@ -1067,14 +1068,14 @@ msgstr ""
 "vytvoriť až vo chvíli, keď doplníte chýbaju údaje."
 
 #. / were made to the *Identity Provider* *LU* / integer number of IdP / (previously known as) Name
-#: web/admin/edit_profile_result.php:220
+#: web/admin/edit_profile_result.php:223
 #, php-format
 msgid ""
 "significant changes were made to a RADIUS deployment profile of the %s %s / "
 "%s / '%s'."
 msgstr ""
 
-#: web/admin/edit_profile_result.php:222
+#: web/admin/edit_profile_result.php:225
 msgid ""
 "WARNING! A new trusted root CA was added, and it has the exact same name as "
 "a previously existing root CA. This may (but does not necessarily) mean that "
@@ -1082,25 +1083,25 @@ msgid ""
 "genuine one. The details are below:"
 msgstr ""
 
-#: web/admin/edit_profile_result.php:226
+#: web/admin/edit_profile_result.php:229
 msgid "A new trusted root CA was added. The details are below:"
 msgstr ""
 
-#: web/admin/edit_profile_result.php:230
+#: web/admin/edit_profile_result.php:233
 msgid ""
 "A new acceptable server name for the authentication server was added. The "
 "details are below:"
 msgstr ""
 
-#: web/admin/edit_profile_result.php:364
+#: web/admin/edit_profile_result.php:368
 msgid "Continue to Installer Fine-Tuning and Download"
 msgstr "Pokračovať k inštalačným programom (podrobné nastavenia a stiahnutie)"
 
-#: web/admin/edit_silverbullet.php:235
+#: web/admin/edit_silverbullet.php:237
 msgid "Insecure mail domain!"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:236
+#: web/admin/edit_silverbullet.php:238
 #, php-format
 msgid ""
 "The mail domain of the mail address <strong>%s</strong> is not secure: some "
@@ -1108,25 +1109,25 @@ msgid ""
 "consistent support for STARTTLS)."
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:237
+#: web/admin/edit_silverbullet.php:239
 msgid ""
 "The invitation would need to be sent in cleartext across the internet, and "
 "can possibly be read and abused by anyone in transit."
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:238
+#: web/admin/edit_silverbullet.php:240
 msgid "Do you want the system to send this mail anyway?"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:240
+#: web/admin/edit_silverbullet.php:242
 msgid "DO NOT SEND"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:247
+#: web/admin/edit_silverbullet.php:250
 msgid "Send anyway."
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:298
+#: web/admin/edit_silverbullet.php:302
 #, php-format
 msgid "Managing %s users"
 msgstr ""
@@ -1199,7 +1200,7 @@ msgstr ""
 
 #. / this should not be translated as "Username"
 #: web/admin/edit_silverbullet.php:397 web/admin/edit_silverbullet.php:404
-#: web/admin/overview_federation.php:230 web/admin/inc/manageAdmins.inc.php:174
+#: web/admin/overview_federation.php:238 web/admin/inc/manageAdmins.inc.php:174
 msgid "User"
 msgstr "Používateľ"
 
@@ -1259,11 +1260,11 @@ msgid ""
 "be undone. Are you sure you want to do this?"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:481 web/admin/edit_silverbullet.php:553
+#: web/admin/edit_silverbullet.php:481 web/admin/edit_silverbullet.php:556
 msgid "Revoke"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:505
+#: web/admin/edit_silverbullet.php:506
 #, php-format
 msgid "(show %d revoked certificate)"
 msgid_plural "(show %d revoked certificates)"
@@ -1272,7 +1273,7 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: web/admin/edit_silverbullet.php:508
+#: web/admin/edit_silverbullet.php:509
 #, php-format
 msgid "(show %d expired certificate)"
 msgid_plural "(show %d expired certificates)"
@@ -1281,61 +1282,61 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: web/admin/edit_silverbullet.php:522
+#: web/admin/edit_silverbullet.php:523
 #, php-format
 msgid "The invitation token %s is ready for sending! Choose how to send it:"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:524
+#: web/admin/edit_silverbullet.php:525
 msgid "E-Mail:"
 msgstr "E-mail:"
 
-#: web/admin/edit_silverbullet.php:528
+#: web/admin/edit_silverbullet.php:529
 msgid "Local mail client"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:529
+#: web/admin/edit_silverbullet.php:530
 msgid "Send with CAT"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:532
+#: web/admin/edit_silverbullet.php:533
 msgid "SMS:"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:536
+#: web/admin/edit_silverbullet.php:537
 msgid "Send in SMS..."
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:539
+#: web/admin/edit_silverbullet.php:541
 msgid "Manual:"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:540
+#: web/admin/edit_silverbullet.php:542
 msgid "Copy to Clipboard"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:543
+#: web/admin/edit_silverbullet.php:545
 msgid "Display QR code"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:549
+#: web/admin/edit_silverbullet.php:552
 msgid "Expiry Date:"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:549
+#: web/admin/edit_silverbullet.php:552
 msgid "Activations remaining:"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:549
+#: web/admin/edit_silverbullet.php:552
 #, php-format
 msgid "%d of %d"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:572
+#: web/admin/edit_silverbullet.php:576
 msgid "Update"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:579
+#: web/admin/edit_silverbullet.php:584
 #, php-format
 msgid ""
 "All of the currently active devices will stop functioning with %s. This "
@@ -1344,38 +1345,38 @@ msgid ""
 "to do this?"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:588
+#: web/admin/edit_silverbullet.php:593
 msgid "Deactivate User"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:593
+#: web/admin/edit_silverbullet.php:599
 msgid "Show Authentication Records"
 msgstr ""
 
 #. current user, allow sending new token
-#: web/admin/edit_silverbullet.php:598
+#: web/admin/edit_silverbullet.php:605
 msgid "New Invitation"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:599
+#: web/admin/edit_silverbullet.php:606
 msgid "Activations:"
 msgstr ""
 
 #. previous user; if there are NO authentication records, allow full deletion - otherwise, need to keep user trace for abuse handling
-#: web/admin/edit_silverbullet.php:606
+#: web/admin/edit_silverbullet.php:614
 msgid "Delete User"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:622
+#: web/admin/edit_silverbullet.php:631
 msgid "Current Users"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:625
+#: web/admin/edit_silverbullet.php:634
 msgid "Previous Users"
 msgstr ""
 
 #. false because this restriction is currently not in effect and thus no UI is needed for it.
-#: web/admin/edit_silverbullet.php:634
+#: web/admin/edit_silverbullet.php:643
 #, php-format
 msgid ""
 "You need to acknowledge that the created accounts are still valid within the "
@@ -1385,53 +1386,53 @@ msgid ""
 "doing this."
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:642
+#: web/admin/edit_silverbullet.php:651
 #, php-format
 msgid "I have verified that all configured users are still eligible for %s."
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:644 web/admin/inc/manageType.inc.php:112
+#: web/admin/edit_silverbullet.php:653 web/admin/inc/manageType.inc.php:114
 msgid "Save"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:654 web/admin/edit_silverbullet.php:669
+#: web/admin/edit_silverbullet.php:664 web/admin/edit_silverbullet.php:679
 msgid "Add new user"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:657
+#: web/admin/edit_silverbullet.php:667
 msgid "Import users from CSV file"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:664
+#: web/admin/edit_silverbullet.php:674
 msgid ""
 "Please enter a username of your choice and user expiry date to create a new "
 "user:"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:678
+#: web/admin/edit_silverbullet.php:689
 msgid ""
 "Comma separated values should be provided in CSV file: username, expiration "
 "date in the form yyyy-mm-dd, number of tokens (optional):"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:682
+#: web/admin/edit_silverbullet.php:693
 msgid "Import users"
 msgstr ""
 
-#: web/admin/edit_silverbullet.php:721
+#: web/admin/edit_silverbullet.php:734
 #, php-format
 msgid "Back to %s page"
 msgstr ""
 
-#: web/admin/edit_user.php:27 web/admin/edit_user.php:36
+#: web/admin/edit_user.php:27 web/admin/edit_user.php:39
 msgid "Editing User Attributes"
 msgstr "Editácia používateľa"
 
-#: web/admin/edit_user.php:40
+#: web/admin/edit_user.php:43
 msgid "Current User Attributes"
 msgstr "Aktuálne atribúty používateľa"
 
-#: web/admin/edit_user.php:55
+#: web/admin/edit_user.php:58
 msgid "Your attributes"
 msgstr "Vaše osobné údaje"
 
@@ -1451,11 +1452,11 @@ msgstr ""
 msgid "Submitted attributes"
 msgstr "Zadané atribúty"
 
-#: web/admin/edit_user_result.php:72
+#: web/admin/edit_user_result.php:83
 msgid "Submitted attributes for this user"
 msgstr ""
 
-#: web/admin/edit_user_result.php:88
+#: web/admin/edit_user_result.php:99
 msgid "Continue to user overview page"
 msgstr "Prejsť na prehľad informácii o používateľovi"
 
@@ -1472,28 +1473,28 @@ msgstr ""
 "Vaše úplné odhlásenie zo všetkých relácií nie je možné. Pokiaľ chete mať "
 "istotu, že ste úplne odhlásený, musíte zavrieť váš webový prehliadač."
 
-#: web/admin/overview_certificates.php:80
+#: web/admin/overview_certificates.php:79
 #, php-format
 msgid "Certificate Information for %s %s"
 msgstr ""
 
-#: web/admin/overview_certificates.php:87
+#: web/admin/overview_certificates.php:86
 msgid "Request Serial"
 msgstr ""
 
-#: web/admin/overview_certificates.php:87
+#: web/admin/overview_certificates.php:86
 msgid "Distinguished Name"
 msgstr ""
 
-#: web/admin/overview_certificates.php:87
+#: web/admin/overview_certificates.php:86
 msgid "Expiry"
 msgstr ""
 
-#: web/admin/overview_certificates.php:87 web/admin/overview_installers.php:148
+#: web/admin/overview_certificates.php:86 web/admin/overview_installers.php:161
 msgid "Download"
 msgstr "Stiahnuť"
 
-#: web/admin/overview_certificates.php:97
+#: web/admin/overview_certificates.php:96
 msgid "Display"
 msgstr ""
 
@@ -1501,7 +1502,7 @@ msgstr ""
 msgid "Request new Certificate"
 msgstr ""
 
-#: web/admin/overview_certificates.php:115
+#: web/admin/overview_certificates.php:116
 #, php-format
 msgid ""
 "You can not request certificates because there is no server information for "
@@ -1532,7 +1533,10 @@ msgid "Only instututions with wired support"
 msgstr ""
 
 #: web/admin/overview_federation.php:50
-msgid "Only institutions with some certificate problems"
+#, php-format
+msgid ""
+"Only institutions with certificate problems<ul><li>warning - less than %d "
+"days of validity<li>error - less than %d days of validity</ul>"
 msgstr ""
 
 #: web/admin/overview_federation.php:51
@@ -1548,7 +1552,7 @@ msgid "Only institutions with OpenRoaming support"
 msgstr ""
 
 #: web/admin/overview_federation.php:54
-msgid "Only institutions with no admins"
+msgid "Only institutions with none or inactive admins"
 msgstr ""
 
 #: web/admin/overview_federation.php:55
@@ -1560,91 +1564,132 @@ msgstr ""
 msgid "%s: %s Management"
 msgstr ""
 
-#: web/admin/overview_federation.php:68 web/admin/overview_federation.php:236
+#: web/admin/overview_federation.php:71 web/admin/overview_federation.php:244
 msgid "Show downloads"
 msgstr ""
 
-#: web/admin/overview_federation.php:69
+#: web/admin/overview_federation.php:72
 msgid "Hide downloads"
 msgstr ""
 
-#: web/admin/overview_federation.php:82 web/admin/overview_org.php:417
+#: web/admin/overview_federation.php:88 web/admin/overview_org.php:428
 #, php-format
 msgid "%s Overview"
 msgstr ""
 
-#: web/admin/overview_federation.php:85 web/admin/overview_user.php:146
+#: web/admin/overview_federation.php:91 web/admin/overview_user.php:155
 msgid "Your Personal Information"
 msgstr "Vaše osobné údaje"
 
-#: web/admin/overview_federation.php:96 web/admin/overview_user.php:160
+#: web/admin/overview_federation.php:102 web/admin/overview_user.php:169
 msgid "Unique Identifier"
 msgstr "Jedinečný identifikátor"
 
-#: web/admin/overview_federation.php:101 web/admin/overview_user.php:165
+#: web/admin/overview_federation.php:107 web/admin/overview_user.php:174
 msgid "click to display"
 msgstr "kliknutím zobrazíte"
 
-#: web/admin/overview_federation.php:124
+#: web/admin/overview_federation.php:130
 msgid "Select a different federation"
 msgstr ""
 
-#: web/admin/overview_federation.php:126
+#: web/admin/overview_federation.php:132
 msgid "select from below"
 msgstr ""
 
-#: web/admin/overview_federation.php:145
+#: web/admin/overview_federation.php:151
 #, php-format
 msgid "You are not a %s manager."
 msgstr ""
 
-#: web/admin/overview_federation.php:164
+#: web/admin/overview_federation.php:171
 #, php-format
 msgid "%s Properties: %s"
 msgstr ""
 
-#: web/admin/overview_federation.php:176 web/admin/inc/manageNewInst.inc.php:75
+#: web/admin/overview_federation.php:183 web/admin/inc/manageNewInst.inc.php:76
 msgid "Country"
 msgstr "Krajina"
 
-#: web/admin/overview_federation.php:190 web/admin/overview_org.php:410
-#: web/admin/overview_sp_wrapper.php:57
+#: web/admin/overview_federation.php:197 web/admin/overview_org.php:421
+#: web/admin/overview_sp_wrapper.php:56
 msgid "Edit ..."
 msgstr ""
 
-#: web/admin/overview_federation.php:192 web/admin/overview_org.php:407
-#: web/admin/overview_sp_wrapper.php:54
+#: web/admin/overview_federation.php:199 web/admin/overview_org.php:418
+#: web/admin/overview_sp_wrapper.php:53
 msgid "View ..."
 msgstr ""
 
-#: web/admin/overview_federation.php:206
+#: web/admin/overview_federation.php:214
 #, php-format
 msgid "%s Statistics: %s"
 msgstr ""
 
-#: web/admin/overview_federation.php:212
+#: web/admin/overview_federation.php:220
 msgid "IdPs Total"
 msgstr "Spolu IdP"
 
-#: web/admin/overview_federation.php:213
+#: web/admin/overview_federation.php:221
 msgid "Public Download"
 msgstr "Publikovaný IdP"
 
-#: web/admin/overview_federation.php:225
+#: web/admin/overview_federation.php:233
 msgid "Downloads"
 msgstr "Stiahnutia"
 
-#: web/admin/overview_federation.php:226
+#: web/admin/overview_federation.php:234
 msgid "Admin"
 msgstr "Správca"
 
-#: web/admin/overview_federation.php:244
+#. SW: APPROVED
+#: web/admin/overview_federation.php:249
+#, fuzzy
+msgid "List of federation administrators"
+msgstr "Pozvať nového správcu"
+
+#: web/admin/overview_federation.php:254
+#: web/admin/overview_radsec_readiness.php:183
+#: web/admin/inc/manageNewInst.inc.php:74
+#: web/admin/inc/manageNewInst.inc.php:108
+msgid "Name"
+msgstr "Názov"
+
+#: web/admin/overview_federation.php:255
+msgid "mail"
+msgstr ""
+
+#: web/admin/overview_federation.php:256
+msgid "Id type"
+msgstr ""
+
+#: web/admin/overview_federation.php:257
+msgid "Login IdP"
+msgstr ""
+
+#: web/admin/overview_federation.php:258
+msgid "SHA1 of the identifier"
+msgstr ""
+
+#: web/admin/overview_federation.php:261
+msgid "You"
+msgstr ""
+
+#: web/admin/overview_federation.php:281
+msgid "Hide admins"
+msgstr ""
+
+#: web/admin/overview_federation.php:283
+msgid "Show NRO admins"
+msgstr ""
+
+#: web/admin/overview_federation.php:290
 #, php-format
 msgid "RADIUS/TLS Certificate management"
 msgstr ""
 
-#: web/admin/overview_federation.php:269 web/admin/inc/manageAdmins.inc.php:116
-#: web/admin/inc/manageType.inc.php:125
+#: web/admin/overview_federation.php:316 web/admin/inc/manageAdmins.inc.php:116
+#: web/admin/inc/manageType.inc.php:129
 msgid "It was sent with transport security (encryption)."
 msgid_plural "They were sent with transport security (encryption)."
 msgstr[0] ""
@@ -1652,8 +1697,8 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: web/admin/overview_federation.php:272 web/admin/inc/manageAdmins.inc.php:119
-#: web/admin/inc/manageType.inc.php:128
+#: web/admin/overview_federation.php:319 web/admin/inc/manageAdmins.inc.php:119
+#: web/admin/inc/manageType.inc.php:132
 msgid "It was sent in clear text (no encryption)."
 msgid_plural "They were sent in clear text (no encryption)."
 msgstr[0] ""
@@ -1661,15 +1706,15 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: web/admin/overview_federation.php:275 web/admin/inc/manageAdmins.inc.php:122
-#: web/admin/inc/manageType.inc.php:131
+#: web/admin/overview_federation.php:322 web/admin/inc/manageAdmins.inc.php:122
+#: web/admin/inc/manageType.inc.php:135
 msgid ""
 "A subset of the mails were sent with transport encryption, the rest in clear "
 "text."
 msgstr ""
 
-#: web/admin/overview_federation.php:280 web/admin/inc/manageAdmins.inc.php:127
-#: web/admin/inc/manageType.inc.php:136
+#: web/admin/overview_federation.php:327 web/admin/inc/manageAdmins.inc.php:127
+#: web/admin/inc/manageType.inc.php:140
 msgid "The invitation email was sent successfully."
 msgid_plural "All invitation emails were sent successfully."
 msgstr[0] ""
@@ -1677,23 +1722,23 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: web/admin/overview_federation.php:280 web/admin/inc/manageAdmins.inc.php:127
-#: web/admin/inc/manageType.inc.php:136
+#: web/admin/overview_federation.php:327 web/admin/inc/manageAdmins.inc.php:127
+#: web/admin/inc/manageType.inc.php:140
 msgid "Sent successfully."
 msgstr ""
 
-#: web/admin/overview_federation.php:283 web/admin/inc/manageAdmins.inc.php:130
-#: web/admin/inc/manageType.inc.php:139
+#: web/admin/overview_federation.php:330 web/admin/inc/manageAdmins.inc.php:130
+#: web/admin/inc/manageType.inc.php:143
 msgid "No invitation email could be sent!"
 msgstr ""
 
-#: web/admin/overview_federation.php:283 web/admin/inc/manageAdmins.inc.php:130
-#: web/admin/inc/manageType.inc.php:139
+#: web/admin/overview_federation.php:330 web/admin/inc/manageAdmins.inc.php:130
+#: web/admin/inc/manageType.inc.php:143
 msgid "Sending failure!"
 msgstr ""
 
-#: web/admin/overview_federation.php:289 web/admin/inc/manageAdmins.inc.php:136
-#: web/admin/inc/manageType.inc.php:145
+#: web/admin/overview_federation.php:336 web/admin/inc/manageAdmins.inc.php:136
+#: web/admin/inc/manageType.inc.php:149
 msgid "The successful one was sent with transport security (encryption)."
 msgid_plural ""
 "The successful ones were sent with transport security (encryption)."
@@ -1702,8 +1747,8 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: web/admin/overview_federation.php:292 web/admin/inc/manageAdmins.inc.php:139
-#: web/admin/inc/manageType.inc.php:148
+#: web/admin/overview_federation.php:339 web/admin/inc/manageAdmins.inc.php:139
+#: web/admin/inc/manageType.inc.php:152
 msgid "The successful one was sent in clear text (no encryption)."
 msgid_plural "The successful ones were sent in clear text (no encryption)."
 msgstr[0] ""
@@ -1711,148 +1756,153 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: web/admin/overview_federation.php:295 web/admin/inc/manageAdmins.inc.php:142
-#: web/admin/inc/manageType.inc.php:151
+#: web/admin/overview_federation.php:342 web/admin/inc/manageAdmins.inc.php:142
+#: web/admin/inc/manageType.inc.php:155
 msgid ""
 "A subset of the successfully sent mails were sent with transport encryption, "
 "the rest in clear text."
 msgstr ""
 
-#: web/admin/overview_federation.php:300 web/admin/inc/manageAdmins.inc.php:147
-#: web/admin/inc/manageType.inc.php:156
+#: web/admin/overview_federation.php:347 web/admin/inc/manageAdmins.inc.php:147
+#: web/admin/inc/manageType.inc.php:160
 #, php-format
 msgid ""
 "Some invitation emails were sent successfully (%s in total), the others "
 "failed."
 msgstr ""
 
-#: web/admin/overview_federation.php:300 web/admin/inc/manageAdmins.inc.php:147
-#: web/admin/inc/manageType.inc.php:156
+#: web/admin/overview_federation.php:347 web/admin/inc/manageAdmins.inc.php:147
+#: web/admin/inc/manageType.inc.php:160
 msgid "Partial success."
 msgstr ""
 
-#: web/admin/overview_federation.php:303 web/admin/inc/manageAdmins.inc.php:150
-#: web/admin/inc/manageType.inc.php:159
+#: web/admin/overview_federation.php:350 web/admin/inc/manageAdmins.inc.php:150
+#: web/admin/inc/manageType.inc.php:163
 msgid "The invitation email address was malformed, no invitation was sent!"
 msgstr ""
 
-#: web/admin/overview_federation.php:306 web/admin/inc/manageAdmins.inc.php:153
-#: web/admin/inc/manageType.inc.php:162
+#: web/admin/overview_federation.php:353 web/admin/inc/manageAdmins.inc.php:153
+#: web/admin/inc/manageType.inc.php:166
 msgid "Error: unknown result code of invitation!?!"
 msgstr "Chyba: neznámy stav pozvánky!?!"
 
-#: web/admin/overview_federation.php:306 web/admin/inc/manageAdmins.inc.php:153
-#: web/admin/inc/manageType.inc.php:162
+#: web/admin/overview_federation.php:353 web/admin/inc/manageAdmins.inc.php:153
+#: web/admin/inc/manageType.inc.php:166
 msgid "Unknown result!"
 msgstr "Výsledok neznámy!"
 
-#: web/admin/overview_federation.php:320
+#: web/admin/overview_federation.php:367
 #, php-format
 msgid "Diagnose reachability and connection parameters of any %s %s"
 msgstr ""
 
-#: web/admin/overview_federation.php:323 web/admin/overview_user.php:335
+#: web/admin/overview_federation.php:370 web/admin/overview_user.php:353
 msgid "Go!"
 msgstr "Poďme!"
 
-#: web/admin/overview_federation.php:330
+#: web/admin/overview_federation.php:378
 #, php-format
 msgid "Need help? Refer to the <a href='%s'>%s manual</a>"
 msgstr ""
 
-#: web/admin/overview_federation.php:336
+#: web/admin/overview_federation.php:384
 msgid "Participant Details"
 msgstr ""
 
-#: web/admin/overview_federation.php:347
+#: web/admin/overview_federation.php:395
 #, php-format
 msgid "The following %s are in your %s %s:"
 msgstr ""
 
-#: web/admin/overview_federation.php:350 web/admin/overview_user.php:219
-#: web/admin/inc/manageDBLink.inc.php:162 web/lib/admin/UIElements.php:145
+#: web/admin/overview_federation.php:398 web/admin/overview_user.php:230
+#: web/admin/inc/manageDBLink.inc.php:166 web/lib/admin/UIElements.php:145
 #, php-format
 msgid "%s Name"
 msgstr ""
 
-#: web/admin/overview_federation.php:350
+#: web/admin/overview_federation.php:398
 msgid "showing <span class='idp_count'>XXX</span>"
 msgstr ""
 
-#: web/admin/overview_federation.php:352
+#: web/admin/overview_federation.php:400
 msgid "Status"
 msgstr "Stav"
 
-#: web/admin/overview_federation.php:353
+#: web/admin/overview_federation.php:401
 msgid "Priv."
 msgstr ""
 
-#: web/admin/overview_federation.php:354
+#: web/admin/overview_federation.php:402
 msgid "Tests"
 msgstr ""
 
-#: web/admin/overview_federation.php:356
+#: web/admin/overview_federation.php:404
 msgid "Cert"
 msgstr ""
 
-#: web/admin/overview_federation.php:357
+#: web/admin/overview_federation.php:405
 msgid "Wired"
 msgstr ""
 
-#: web/admin/overview_federation.php:362
+#: web/admin/overview_federation.php:410
 msgid "MSP"
 msgstr ""
 
-#: web/admin/overview_federation.php:365
+#: web/admin/overview_federation.php:413
 #, php-format
 msgid "%s Database Link Status"
 msgstr ""
 
-#: web/admin/overview_federation.php:372
+#: web/admin/overview_federation.php:420
 msgid "Administrator Management"
 msgstr "Nastavenie správcov"
 
-#: web/admin/overview_federation.php:378
-#: web/admin/overview_radsec_readiness.php:186
-#: web/admin/inc/manageNewInst.inc.php:74
+#: web/admin/overview_federation.php:426
+#: web/admin/overview_radsec_readiness.php:185
+#: web/admin/inc/manageNewInst.inc.php:75
 msgid "Type"
 msgstr ""
 
-#: web/admin/overview_federation.php:386
+#: web/admin/overview_federation.php:434
 msgid "Quick search:"
 msgstr ""
 
-#: web/admin/overview_federation.php:582
+#: web/admin/overview_federation.php:612
+#, php-format
+msgid "Some of the admins have not been seen for at least %d days"
+msgstr ""
+
+#: web/admin/overview_federation.php:638
 msgid "manage"
 msgstr ""
 
-#: web/admin/overview_federation.php:582
+#: web/admin/overview_federation.php:638
 msgid "view"
 msgstr ""
 
-#: web/admin/overview_federation.php:607
+#: web/admin/overview_federation.php:663
 msgid "Manage DB Link"
 msgstr "Spravovať databázové prepojenie"
 
-#: web/admin/overview_federation.php:619 web/admin/overview_user.php:290
+#: web/admin/overview_federation.php:676 web/admin/overview_user.php:301
 msgid "Add/Remove Administrators"
 msgstr "Pridať/Odobrať správcov"
 
-#: web/admin/overview_federation.php:642
+#: web/admin/overview_federation.php:701
 #, php-format
 msgid "Pending invitations in the %s:"
 msgstr ""
 
-#: web/admin/overview_federation.php:659
+#: web/admin/overview_federation.php:718
 msgid "Revoke Invitation"
 msgstr "Zrušiť pozvánku"
 
-#: web/admin/overview_federation.php:660 web/admin/inc/manageAdmins.inc.php:233
+#: web/admin/overview_federation.php:719 web/admin/inc/manageAdmins.inc.php:235
 #, php-format
 msgid "(expires %s)"
 msgstr ""
 
-#: web/admin/overview_federation.php:682
+#: web/admin/overview_federation.php:741
 #, php-format
 msgid "Register a new %s!"
 msgstr ""
@@ -1861,17 +1911,23 @@ msgstr ""
 msgid "Device Compatibility matrix"
 msgstr "Matica kompatibility"
 
-#: web/admin/overview_installers.php:104 web/admin/overview_sp.php:87
+#: web/admin/overview_installers.php:33
+msgid ""
+"Ths action was blocked. One of the reasons could be that your CAT session "
+"was terminated."
+msgstr ""
+
+#: web/admin/overview_installers.php:105 web/admin/overview_sp.php:88
 msgid "Copied!"
 msgstr ""
 
-#: web/admin/overview_installers.php:146
+#: web/admin/overview_installers.php:159
 msgid ""
 "Click the download button to download the installer or the clipboard copy "
 "icon to save the link."
 msgstr ""
 
-#: web/admin/overview_installers.php:149
+#: web/admin/overview_installers.php:162
 msgid "Copy link to clipboard"
 msgstr ""
 
@@ -1886,74 +1942,74 @@ msgstr ""
 #. //        echo $optionDisplay->prefilledOptionTable("eap-specific", $my_inst->federation);
 #. *
 #.
-#: web/admin/overview_installers.php:200
+#: web/admin/overview_installers.php:214
 #, php-format
 msgid "Device compatibility matrix for %s of %s "
 msgstr ""
 
-#: web/admin/overview_installers.php:206 web/admin/overview_org.php:543
+#: web/admin/overview_installers.php:220 web/admin/overview_org.php:559
 msgid "Device"
 msgstr "Zariadenie"
 
-#: web/admin/overview_installers.php:212
+#: web/admin/overview_installers.php:226
 msgid "EAP-Type-specific options..."
 msgstr "Nastavenie metódy EAP..."
 
-#: web/admin/overview_installers.php:232
+#: web/admin/overview_installers.php:246
 msgid "Device-specific options..."
 msgstr "Nastavenie zariadenia..."
 
-#: web/admin/overview_installers.php:240
+#: web/admin/overview_installers.php:254
 #, php-format
 msgid "%s<br/>Installer"
 msgstr ""
 
-#: web/admin/overview_installers.php:242
+#: web/admin/overview_installers.php:256
 #, php-format
 msgid "%s + OpenRoaming<br/>Installer"
 msgstr ""
 
-#: web/admin/overview_installers.php:322
+#: web/admin/overview_installers.php:337
 msgid "Legend:"
 msgstr "Legenda:"
 
-#: web/admin/overview_installers.php:326
+#: web/admin/overview_installers.php:341
 msgid "Colour"
 msgstr ""
 
-#: web/admin/overview_installers.php:326
+#: web/admin/overview_installers.php:341
 msgid "Meaning"
 msgstr ""
 
-#: web/admin/overview_installers.php:327
+#: web/admin/overview_installers.php:342
 msgid "redirection is set"
 msgstr "presmerovanie je nastavené"
 
-#: web/admin/overview_installers.php:328
+#: web/admin/overview_installers.php:343
 msgid "will be offered on download site"
 msgstr "bude k dispozícii na stiahnutie na verejnej stránke CAT"
 
-#: web/admin/overview_installers.php:329
+#: web/admin/overview_installers.php:344
 msgid "configured, but not preferred EAP type"
 msgstr "nakonfigurovaná, ale nie preferovaná metóda EAP"
 
-#: web/admin/overview_installers.php:330
+#: web/admin/overview_installers.php:345
 msgid "incomplete configuration"
 msgstr "nekompletná konfigurácia"
 
-#: web/admin/overview_installers.php:331
+#: web/admin/overview_installers.php:346
 msgid "not supported by CAT"
 msgstr "nie je podporovaný v CAT"
 
-#: web/admin/overview_installers.php:335
+#: web/admin/overview_installers.php:350
 msgid "Footnotes:"
 msgstr "Poznámky pod čiarou:"
 
-#: web/admin/overview_installers.php:344
+#: web/admin/overview_installers.php:359
 msgid "Return to dashboard"
 msgstr "Návrat na hlavnú stránku"
 
-#: web/admin/overview_org.php:44 web/admin/overview_org.php:110
+#: web/admin/overview_org.php:44 web/admin/overview_org.php:111
 msgid "Information needed!"
 msgstr "Nedostatok informácií!"
 
@@ -1971,35 +2027,35 @@ msgstr ""
 msgid "Manage User Base"
 msgstr ""
 
-#: web/admin/overview_org.php:87
+#: web/admin/overview_org.php:88
 #, php-format
 msgid "Profile: %s"
 msgstr "Profil: %s"
 
-#: web/admin/overview_org.php:100
+#: web/admin/overview_org.php:101
 msgid "<strong>EAP Types</strong> (in order of preference):"
 msgstr "<strong>Metódy EAP</strong> (v poradí podľa preferencie):"
 
-#: web/admin/overview_org.php:107 web/lib/admin/UIElements.php:522
+#: web/admin/overview_org.php:108 web/lib/admin/UIElements.php:522
 #: web/lib/admin/UIElements.php:526
 msgid "OK"
 msgstr "OK"
 
-#: web/admin/overview_org.php:137
+#: web/admin/overview_org.php:138
 msgid "Option override on profile level is in effect."
 msgstr "Na úrovni profilu sú zmenené všeobecne platné nastavenia."
 
-#: web/admin/overview_org.php:141
+#: web/admin/overview_org.php:142
 msgid "The information in this profile is incomplete."
 msgstr "Informácie v tomto profile sú neúplné."
 
-#: web/admin/overview_org.php:145
+#: web/admin/overview_org.php:146
 msgid "This profile is shown on the user download interface."
 msgstr ""
 "Tento profil je zaradený v ponuke pre koncových používateľov na verejných "
 "stránkach CAT."
 
-#: web/admin/overview_org.php:148
+#: web/admin/overview_org.php:149
 #, php-format
 msgid ""
 "This profile is NOT shown on the user download interface, even though we "
@@ -2011,167 +2067,161 @@ msgstr ""
 "zobrazenie. Profil je možné aktivovať pridaním atribútu \"%s\" a zaškrtnutím "
 "príslušného políčka."
 
-#: web/admin/overview_org.php:152
+#: web/admin/overview_org.php:153
 msgid "Profile redirected"
 msgstr ""
 
-#: web/admin/overview_org.php:220
+#: web/admin/overview_org.php:221
 msgid "The realm can only be checked if you configure the realm!"
 msgstr ""
 "Doména može byť skontrolovaná iba vtedy, keď ju v profile nakonfigurujete!"
 
-#: web/admin/overview_org.php:221
+#: web/admin/overview_org.php:222
 msgid "Check realm reachability"
 msgstr "Skontrolovať dostupnosť domény"
 
-#: web/admin/overview_org.php:228
+#: web/admin/overview_org.php:230
 msgid "You have not fully configured any supported EAP types!"
 msgstr "Nemáte kompletne nakonfigurovanú žiadnu metódu EAP!"
 
-#: web/admin/overview_org.php:229
+#: web/admin/overview_org.php:231
 msgid "Installer Fine-Tuning and Download"
 msgstr "Inštalačné programy: podrobné nastavenia a stiahnutie"
 
-#: web/admin/overview_org.php:233
+#: web/admin/overview_org.php:236
 msgid "Verify OpenRoaming settings"
 msgstr ""
 
-#: web/admin/overview_org.php:239
+#: web/admin/overview_org.php:242
 msgid "View"
 msgstr ""
 
-#: web/admin/overview_org.php:242
+#: web/admin/overview_org.php:245
 msgid "Edit"
 msgstr "Upraviť"
 
-#: web/admin/overview_org.php:252
+#: web/admin/overview_org.php:256
 #, php-format
 msgid "Do you really want to delete the profile %s?"
 msgstr "Ste si istý, že chcete odstrániť profil %s?"
 
-#: web/admin/overview_org.php:253
+#: web/admin/overview_org.php:258
 msgid "Delete"
 msgstr "Odstrániť"
 
-#: web/admin/overview_org.php:258
+#: web/admin/overview_org.php:264
 msgid "Duplicate this profile"
 msgstr ""
 
-#: web/admin/overview_org.php:303 web/admin/overview_sp_wrapper.php:39
+#: web/admin/overview_org.php:310 web/admin/overview_sp_wrapper.php:39
 #, php-format
 msgid "%s: %s Dashboard"
 msgstr ""
 
-#: web/admin/overview_org.php:421
+#: web/admin/overview_org.php:432
 #, php-format
 msgid "%s general settings"
 msgstr ""
 
-#: web/admin/overview_org.php:446 web/admin/overview_sp.php:728
-#: web/admin/overview_sp_summary.php:302
+#: web/admin/overview_org.php:458 web/admin/overview_sp.php:786
+#: web/admin/overview_sp_summary.php:311
 #, php-format
 msgid "%s: %s Deployment Details"
 msgstr ""
 
-#: web/admin/overview_org.php:471
+#: web/admin/overview_org.php:483
 #, php-format
 msgid "Add %s profile ..."
 msgstr ""
 
-#: web/admin/overview_org.php:486
+#: web/admin/overview_org.php:499
 msgid "New RADIUS/EAP profile (manual setup) ..."
 msgstr ""
 
-#: web/admin/overview_org.php:493
+#: web/admin/overview_org.php:507
 msgid "New RADIUS/EAP profile (autodetect server details) ..."
 msgstr ""
 
-#: web/admin/overview_org.php:506
+#: web/admin/overview_org.php:521
 msgid "Change the order of profiles"
 msgstr ""
 
 #. no profiles yet.
-#: web/admin/overview_org.php:512
+#: web/admin/overview_org.php:528
 #, php-format
 msgid "There are not yet any profiles for your %s."
 msgstr ""
 
-#: web/admin/overview_org.php:538
+#: web/admin/overview_org.php:554
 msgid "User Downloads"
 msgstr "Počet stiahnutí "
 
-#: web/admin/overview_org.php:543
+#: web/admin/overview_org.php:559
 msgid "global"
 msgstr ""
 
-#: web/admin/overview_org.php:543
+#: web/admin/overview_org.php:559
 msgid "this month"
 msgstr ""
 
-#: web/admin/overview_radsec_readiness.php:70
+#: web/admin/overview_radsec_readiness.php:69
 msgid "You do not have the necessary privileges to this page."
 msgstr ""
 
-#: web/admin/overview_radsec_readiness.php:87
+#: web/admin/overview_radsec_readiness.php:86
 #, php-format
 msgid "eduroam DB status for %s %s"
 msgstr ""
 
-#: web/admin/overview_radsec_readiness.php:89
+#: web/admin/overview_radsec_readiness.php:88
 msgid ""
 "Below you can select an institution and check what information on this "
 "institution is present in the eduroam database."
 msgstr ""
 
-#: web/admin/overview_radsec_readiness.php:91
+#: web/admin/overview_radsec_readiness.php:90
 msgid ""
 "In the 'Servers' column we show TLS servers names provided for this "
 "institution (it means servers having the type 1 - RADIUS over TLS)."
 msgstr ""
 
-#: web/admin/overview_radsec_readiness.php:93
+#: web/admin/overview_radsec_readiness.php:92
 msgid ""
 "In the 'Contact data' column we show all contacts having type 1, i.e. any "
 "service contact, other contacts are omitted."
 msgstr ""
 
-#: web/admin/overview_radsec_readiness.php:95
+#: web/admin/overview_radsec_readiness.php:94
 msgid "In the 'Timestamp' column we show last update time."
 msgstr ""
 
-#: web/admin/overview_radsec_readiness.php:97
+#: web/admin/overview_radsec_readiness.php:96
 #, php-format
 msgid ""
 "To check eduroam database specification see <a href='%s'>this document</a>."
 msgstr ""
 
-#: web/admin/overview_radsec_readiness.php:99
+#: web/admin/overview_radsec_readiness.php:98
 msgid ""
 "If you cannot find your institution on this list it means that this "
 "institution is not present in your upstream data."
 msgstr ""
 
-#: web/admin/overview_radsec_readiness.php:113
-#: web/admin/overview_radsec_readiness.php:117
-#: web/admin/overview_radsec_readiness.php:143
+#: web/admin/overview_radsec_readiness.php:112
+#: web/admin/overview_radsec_readiness.php:116
+#: web/admin/overview_radsec_readiness.php:142
 msgid "no data"
 msgstr ""
 
-#: web/admin/overview_radsec_readiness.php:184
-#: web/admin/inc/manageNewInst.inc.php:73
-#: web/admin/inc/manageNewInst.inc.php:107
-msgid "Name"
-msgstr "Názov"
-
-#: web/admin/overview_radsec_readiness.php:189
+#: web/admin/overview_radsec_readiness.php:188
 msgid "Servers"
 msgstr ""
 
-#: web/admin/overview_radsec_readiness.php:192
+#: web/admin/overview_radsec_readiness.php:191
 msgid "Contact data"
 msgstr ""
 
-#: web/admin/overview_radsec_readiness.php:195
+#: web/admin/overview_radsec_readiness.php:194
 #: web/admin/inc/userStats.inc.php:41
 msgid "Timestamp"
 msgstr ""
@@ -2184,434 +2234,457 @@ msgstr ""
 msgid "The provided file can not be uploaded."
 msgstr ""
 
-#: web/admin/overview_sp.php:60
+#: web/admin/overview_sp.php:64
 #, php-format
 msgid ""
 "Do you really want to replace TLS credentials for this deployment? The "
 "current TLS credentials will be revoked in 4 hours."
 msgstr ""
 
-#: web/admin/overview_sp.php:81 web/admin/overview_sp.php:98
+#: web/admin/overview_sp.php:82 web/admin/overview_sp.php:120
+#: web/admin/inc/deploymentStats.inc.php:15
 msgid "Copy to clipboard"
 msgstr ""
 
-#: web/admin/overview_sp.php:112 web/admin/overview_sp_summary.php:62
+#: web/admin/overview_sp.php:134 web/admin/overview_sp_summary.php:62
 msgid "Successfully set profile"
 msgstr ""
 
-#: web/admin/overview_sp.php:113 web/admin/overview_sp_summary.php:63
+#: web/admin/overview_sp.php:135 web/admin/overview_sp_summary.php:63
 msgid "Some problem occurred during profile update"
 msgstr ""
 
-#: web/admin/overview_sp.php:142 web/admin/overview_sp_summary.php:92
+#: web/admin/overview_sp.php:164 web/admin/overview_sp_summary.php:93
 msgid "inactive"
 msgstr ""
 
-#: web/admin/overview_sp.php:142 web/admin/overview_sp_summary.php:92
+#: web/admin/overview_sp.php:164 web/admin/overview_sp_summary.php:93
 msgid "active"
 msgstr ""
 
-#: web/admin/overview_sp.php:145 web/admin/overview_sp_summary.php:95
+#: web/admin/overview_sp.php:167 web/admin/overview_sp_summary.php:96
 msgid "Deployment Details"
 msgstr ""
 
-#: web/admin/overview_sp.php:153 web/admin/overview_sp.php:234
+#: web/admin/overview_sp.php:175 web/admin/overview_sp.php:264
 msgid "Your primary RADIUS server"
 msgstr ""
 
-#: web/admin/overview_sp.php:158 web/admin/overview_sp.php:190
-#: web/admin/overview_sp.php:244 web/admin/overview_sp.php:281
+#: web/admin/overview_sp.php:180 web/admin/overview_sp.php:216
+#: web/admin/overview_sp.php:274 web/admin/overview_sp.php:315
 #, php-format
 msgid "IPv4: %s"
 msgstr ""
 
-#: web/admin/overview_sp.php:165 web/admin/overview_sp.php:197
-#: web/admin/overview_sp.php:251 web/admin/overview_sp.php:288
+#: web/admin/overview_sp.php:183 web/admin/overview_sp.php:219
+#: web/admin/overview_sp.php:277 web/admin/overview_sp.php:318
+#, fuzzy
+msgid "IPv4: not supported"
+msgstr "nie je podporovaný v CAT"
+
+#: web/admin/overview_sp.php:189 web/admin/overview_sp.php:225
+#: web/admin/overview_sp.php:283 web/admin/overview_sp.php:324
 #, php-format
 msgid "IPv6: %s"
 msgstr ""
 
-#: web/admin/overview_sp.php:169 web/admin/overview_sp.php:201
-#: web/admin/overview_sp.php:255 web/admin/overview_sp.php:292
+#: web/admin/overview_sp.php:192
+#, fuzzy
+msgid "IPv6: not supported<br>"
+msgstr "nie je podporovaný v CAT"
+
+#: web/admin/overview_sp.php:195 web/admin/overview_sp.php:231
+#: web/admin/overview_sp.php:289 web/admin/overview_sp.php:330
 #, php-format
 msgid "port: %s"
 msgstr ""
 
-#: web/admin/overview_sp.php:185 web/admin/overview_sp.php:271
+#: web/admin/overview_sp.php:211 web/admin/overview_sp.php:305
 msgid "Your secondary RADIUS server"
 msgstr ""
 
-#: web/admin/overview_sp.php:216 web/admin/overview_sp.php:307
+#: web/admin/overview_sp.php:228 web/admin/overview_sp.php:286
+#: web/admin/overview_sp.php:327
+#, fuzzy
+msgid "IPv6: not supported"
+msgstr "nie je podporovaný v CAT"
+
+#: web/admin/overview_sp.php:246 web/admin/overview_sp.php:345
 msgid "Shared secret for both servers"
 msgstr ""
 
-#: web/admin/overview_sp.php:225
+#: web/admin/overview_sp.php:255
 msgid "Disabled"
 msgstr ""
 
-#: web/admin/overview_sp.php:239 web/admin/overview_sp.php:276
+#: web/admin/overview_sp.php:269 web/admin/overview_sp.php:310
 #, php-format
 msgid "FQDN: %s"
 msgstr ""
 
-#: web/admin/overview_sp.php:319
+#: web/admin/overview_sp.php:357
 msgid "RADIUS/TLS credentials"
 msgstr ""
 
-#: web/admin/overview_sp.php:323
+#: web/admin/overview_sp.php:361
 msgid ""
 "The client certificate was created using an uploaded CSR, the private key is "
 "not available"
 msgstr ""
 
-#: web/admin/overview_sp.php:325
+#: web/admin/overview_sp.php:363
 msgid "Subject:"
 msgstr "Názov:"
 
-#: web/admin/overview_sp.php:326 web/lib/admin/UIElements.php:467
+#: web/admin/overview_sp.php:364 web/lib/admin/UIElements.php:467
 msgid "Serial number:"
 msgstr "Sériové číslo:"
 
-#: web/admin/overview_sp.php:331
+#: web/admin/overview_sp.php:369
 msgid "Not valid after:"
 msgstr ""
 
-#: web/admin/overview_sp.php:333
+#: web/admin/overview_sp.php:371
 msgid "Number of days to expiry:"
 msgstr ""
 
-#: web/admin/overview_sp.php:335
+#: web/admin/overview_sp.php:373
 msgid "If you are using RADIUS/TLS you should urgently renew your credentials"
 msgstr ""
 
-#: web/admin/overview_sp.php:345
+#: web/admin/overview_sp.php:383
 msgid "private key"
 msgstr ""
 
-#: web/admin/overview_sp.php:349
+#: web/admin/overview_sp.php:387
 msgid "certificate"
 msgstr ""
 
-#: web/admin/overview_sp.php:351
+#: web/admin/overview_sp.php:389
 msgid "CA certificate"
 msgstr ""
 
-#: web/admin/overview_sp.php:354
+#: web/admin/overview_sp.php:394
 msgid "download ZIP-file with full data"
 msgstr ""
 
-#: web/admin/overview_sp.php:365
+#: web/admin/overview_sp.php:405
 msgid ""
 "If your certificate is close to expiry or you need to create new RADIUS/TLS "
 "credentials"
 msgstr ""
 
-#: web/admin/overview_sp.php:366
+#: web/admin/overview_sp.php:406
 msgid "click on \"Renew RADIUS/TLS credentials\" button"
 msgstr ""
 
-#: web/admin/overview_sp.php:368
+#: web/admin/overview_sp.php:408
 msgid "You can upload your own CSR to replace default TLS credentials."
 msgstr ""
 
-#: web/admin/overview_sp.php:369
+#: web/admin/overview_sp.php:409
 msgid "Click on \"Upload CSR to sign my own TLS credentials\""
 msgstr ""
 
-#: web/admin/overview_sp.php:381
+#: web/admin/overview_sp.php:421
 msgid "RADIUS over TLS-PSK credentials"
 msgstr ""
 
-#: web/admin/overview_sp.php:383
+#: web/admin/overview_sp.php:423
 #, php-format
 msgid "PSK Identity: %s"
 msgstr ""
 
-#: web/admin/overview_sp.php:387
+#: web/admin/overview_sp.php:427
 #, php-format
 msgid "PSK hexphrase: %s"
 msgstr ""
 
-#: web/admin/overview_sp.php:403
+#: web/admin/overview_sp.php:443
 msgid "Additional deployment settings"
 msgstr ""
 
-#: web/admin/overview_sp.php:408 web/admin/overview_sp_summary.php:121
+#: web/admin/overview_sp.php:448 web/admin/overview_sp_summary.php:122
 msgid "Custom Operator-Name"
 msgstr ""
 
-#: web/admin/overview_sp.php:410 web/admin/overview_sp_summary.php:123
+#: web/admin/overview_sp.php:450 web/admin/overview_sp_summary.php:124
 msgid "Default Operator-Name"
 msgstr ""
 
-#: web/admin/overview_sp.php:428 web/admin/overview_sp_summary.php:141
+#: web/admin/overview_sp.php:468 web/admin/overview_sp_summary.php:142
 msgid "VLAN tag for guests"
 msgstr ""
 
-#: web/admin/overview_sp.php:442 web/admin/overview_sp_summary.php:155
+#: web/admin/overview_sp.php:482 web/admin/overview_sp_summary.php:156
 msgid "VLAN tag for own users"
 msgstr ""
 
-#: web/admin/overview_sp.php:448 web/admin/overview_sp_summary.php:161
+#: web/admin/overview_sp.php:488 web/admin/overview_sp_summary.php:162
 msgid ""
 "not set, be aware that realm setting is not used until a VLAN tag is added"
 msgstr ""
 
-#: web/admin/overview_sp.php:454 web/admin/overview_sp_summary.php:167
+#: web/admin/overview_sp.php:494 web/admin/overview_sp_summary.php:168
 #: web/lib/admin/UIElements.php:195
 msgid "Realm to be considered own users"
 msgstr ""
 
-#: web/admin/overview_sp.php:460 web/admin/overview_sp_summary.php:173
+#: web/admin/overview_sp.php:500 web/admin/overview_sp_summary.php:174
 msgid "not set, be aware that VLAN setting is not used until a realm is added"
 msgstr ""
 
-#: web/admin/overview_sp.php:471
+#: web/admin/overview_sp.php:512
 msgid "Advanced Configuration"
 msgstr ""
 
-#: web/admin/overview_sp.php:477 web/admin/overview_sp_summary.php:187
+#: web/admin/overview_sp.php:519 web/admin/overview_sp_summary.php:190
 #, php-format
 msgid "Do you really want to deactivate the %s deployment?"
 msgstr ""
 
-#: web/admin/overview_sp.php:478 web/admin/overview_sp_summary.php:188
+#: web/admin/overview_sp.php:521 web/admin/overview_sp_summary.php:192
 msgid "Deactivate"
 msgstr ""
 
-#: web/admin/overview_sp.php:486 web/admin/overview_sp_summary.php:196
-msgid "Activation failure."
+#: web/admin/overview_sp.php:529
+msgid "Deactivation failure."
 msgstr ""
 
-#: web/admin/overview_sp.php:489 web/admin/overview_sp_summary.php:199
-msgid "Activation failure for your primary RADIUS server."
+#: web/admin/overview_sp.php:532
+msgid "Dectivation failure for your primary RADIUS server."
 msgstr ""
 
-#: web/admin/overview_sp.php:491 web/admin/overview_sp_summary.php:201
-msgid "Activation failure for your backup RADIUS server."
+#: web/admin/overview_sp.php:534
+msgid "Dectivation failure for your backup RADIUS server."
 msgstr ""
 
-#: web/admin/overview_sp.php:504 web/admin/overview_sp_summary.php:214
+#: web/admin/overview_sp.php:548 web/admin/overview_sp_summary.php:219
 msgid "Accept Terms of Use"
 msgstr ""
 
-#: web/admin/overview_sp.php:509 web/admin/overview_sp_summary.php:219
+#: web/admin/overview_sp.php:554 web/admin/overview_sp_summary.php:225
 msgid "Terms of Use not accepted."
 msgstr ""
 
-#: web/admin/overview_sp.php:518 web/admin/overview_sp_summary.php:225
+#: web/admin/overview_sp.php:563 web/admin/overview_sp_summary.php:231
 msgid "Activate"
 msgstr ""
 
-#: web/admin/overview_sp.php:526 web/admin/overview_sp_summary.php:233
-msgid "Failure during deactivation, your request is queued for handling"
+#: web/admin/overview_sp.php:571 web/admin/overview_sp_summary.php:200
+msgid "Activation failure."
 msgstr ""
 
-#: web/admin/overview_sp.php:529 web/admin/overview_sp_summary.php:236
-msgid ""
-"Deactivation failure for your primary RADIUS server, your request is queued."
+#: web/admin/overview_sp.php:574 web/admin/overview_sp_summary.php:203
+msgid "Activation failure for your primary RADIUS server."
 msgstr ""
 
-#: web/admin/overview_sp.php:531 web/admin/overview_sp_summary.php:238
-msgid ""
-"Deactivation failure for your backup RADIUS server, your request is queued."
+#: web/admin/overview_sp.php:576 web/admin/overview_sp_summary.php:205
+msgid "Activation failure for your backup RADIUS server."
 msgstr ""
 
-#: web/admin/overview_sp.php:543 web/admin/overview_sp_summary.php:249
+#: web/admin/overview_sp.php:589 web/admin/overview_sp_summary.php:256
 #, php-format
 msgid "Do you really want to remove this %s deployment?"
 msgstr ""
 
-#: web/admin/overview_sp.php:544 web/admin/overview_sp_summary.php:250
+#: web/admin/overview_sp.php:591 web/admin/overview_sp_summary.php:258
 msgid "Remove deployment"
 msgstr ""
 
-#: web/admin/overview_sp.php:554
+#: web/admin/overview_sp.php:602 web/admin/overview_sp.php:609
 #, php-format
 msgid ""
 "Do you really want to remove UDP configuration for this %s deployment? "
 "RADIUS over TLS and TLS-PSK will be still available."
 msgstr ""
 
-#: web/admin/overview_sp.php:555
+#: web/admin/overview_sp.php:604
 msgid "Disable RADIUS/UDP configuration"
 msgstr ""
 
-#: web/admin/overview_sp.php:559
-#, php-format
-msgid ""
-"Do you really want to replace shared secret for this %s deployment? The new "
-"shared secret will be effective immediately."
-msgstr ""
-
-#: web/admin/overview_sp.php:560
+#: web/admin/overview_sp.php:611
 msgid "Renew RADIUS/UDP shared secret"
 msgstr ""
 
-#: web/admin/overview_sp.php:567
+#: web/admin/overview_sp.php:619
 msgid "Enable RADIUS/UDP configuration"
 msgstr ""
 
-#: web/admin/overview_sp.php:572 web/admin/overview_sp.php:590
+#: web/admin/overview_sp.php:625
 #, php-format
 msgid ""
 "Do you really want to replace TLS credentials for this %s deployment? The "
 "current TLS credentials will be revoked in 4 hours."
 msgstr ""
 
-#: web/admin/overview_sp.php:573
+#: web/admin/overview_sp.php:627
 msgid "Renew RADIUS/TLS credentials"
 msgstr ""
 
-#: web/admin/overview_sp.php:578 web/admin/overview_sp.php:587
+#: web/admin/overview_sp.php:632
 msgid "Upload CSR to sign my own TLS credentials"
 msgstr ""
 
-#: web/admin/overview_sp.php:602 web/admin/overview_sp_summary.php:259
+#: web/admin/overview_sp.php:645 web/admin/overview_sp_summary.php:268
 msgid ""
 "We are not able to handle a new configuration request requiring contact with "
 "RADIUS servers now."
 msgstr ""
 
-#: web/admin/overview_sp.php:602 web/admin/overview_sp_summary.php:259
+#: web/admin/overview_sp.php:645 web/admin/overview_sp_summary.php:268
 msgid "Check later."
 msgstr ""
 
-#: web/admin/overview_sp.php:618
+#: web/admin/overview_sp.php:661 web/admin/inc/deploymentStats.inc.php:70
 msgid "Hotspot Usage Statistics"
 msgstr ""
 
-#: web/admin/overview_sp.php:620
+#: web/admin/overview_sp.php:663
 msgid "5 most recent authentications"
 msgstr ""
 
-#: web/admin/overview_sp.php:621
+#: web/admin/overview_sp.php:664
 msgid ""
 "<b>AP Identifier</b> is a /-separated tuple of NAS-Identifier/NAS-IP-Address/"
 "NAS-IPv6-Address/Called-Station-Id"
 msgstr ""
 
-#: web/admin/overview_sp.php:622
+#: web/admin/overview_sp.php:665
 msgid ""
 "<b>Protocol</b> is a protocol used between a client and RADIUS server, for "
 "TLS it is a /-separated tuple TLS/<i>TLS-Client-Cert-Serial</i>"
 msgstr ""
 
-#: web/admin/overview_sp.php:626 web/admin/inc/deploymentStats.inc.php:53
-#: web/admin/inc/deploymentStats.inc.php:72
+#: web/admin/overview_sp.php:669 web/admin/inc/deploymentStats.inc.php:58
+#: web/admin/inc/deploymentStats.inc.php:77
 msgid "Timestamp (UTC)"
 msgstr ""
 
-#: web/admin/overview_sp.php:627 web/admin/inc/deploymentStats.inc.php:53
-#: web/admin/inc/deploymentStats.inc.php:73
+#: web/admin/overview_sp.php:670 web/admin/inc/deploymentStats.inc.php:58
+#: web/admin/inc/deploymentStats.inc.php:78
 msgid "Outer-Identity"
 msgstr ""
 
-#: web/admin/overview_sp.php:628 web/admin/inc/deploymentStats.inc.php:53
-#: web/admin/inc/deploymentStats.inc.php:74 web/admin/inc/userStats.inc.php:44
+#: web/admin/overview_sp.php:671 web/admin/inc/deploymentStats.inc.php:58
+#: web/admin/inc/deploymentStats.inc.php:79 web/admin/inc/userStats.inc.php:44
 msgid "Result"
 msgstr ""
 
-#: web/admin/overview_sp.php:629 web/admin/inc/deploymentStats.inc.php:53
-#: web/admin/inc/deploymentStats.inc.php:75 web/admin/inc/userStats.inc.php:43
+#: web/admin/overview_sp.php:672 web/admin/inc/deploymentStats.inc.php:58
+#: web/admin/inc/deploymentStats.inc.php:80 web/admin/inc/userStats.inc.php:43
 msgid "MAC Address"
 msgstr ""
 
-#: web/admin/overview_sp.php:630 web/admin/inc/deploymentStats.inc.php:54
-#: web/admin/inc/deploymentStats.inc.php:76
+#: web/admin/overview_sp.php:673 web/admin/inc/deploymentStats.inc.php:59
+#: web/admin/inc/deploymentStats.inc.php:81
 msgid "Chargeable-User-Identity"
 msgstr ""
 
-#: web/admin/overview_sp.php:631 web/admin/inc/deploymentStats.inc.php:54
-#: web/admin/inc/deploymentStats.inc.php:77
+#: web/admin/overview_sp.php:674 web/admin/inc/deploymentStats.inc.php:59
+#: web/admin/inc/deploymentStats.inc.php:82
 msgid "AP Identifier"
 msgstr ""
 
-#: web/admin/overview_sp.php:632 web/admin/inc/deploymentStats.inc.php:54
-#: web/admin/inc/deploymentStats.inc.php:78
+#: web/admin/overview_sp.php:675 web/admin/inc/deploymentStats.inc.php:59
+#: web/admin/inc/deploymentStats.inc.php:83
 msgid "Protocol"
 msgstr ""
 
-#: web/admin/overview_sp.php:641 web/admin/inc/deploymentStats.inc.php:57
-#: web/admin/inc/deploymentStats.inc.php:86 web/admin/inc/userStats.inc.php:55
+#: web/admin/overview_sp.php:685 web/admin/inc/deploymentStats.inc.php:62
+#: web/admin/inc/deploymentStats.inc.php:92 web/admin/inc/userStats.inc.php:55
 msgid "Success"
 msgstr ""
 
-#: web/admin/overview_sp.php:641 web/admin/inc/deploymentStats.inc.php:57
-#: web/admin/inc/deploymentStats.inc.php:86 web/admin/inc/userStats.inc.php:55
+#: web/admin/overview_sp.php:685 web/admin/inc/deploymentStats.inc.php:62
+#: web/admin/inc/deploymentStats.inc.php:92 web/admin/inc/userStats.inc.php:55
 msgid "Failure"
 msgstr ""
 
-#: web/admin/overview_sp.php:657
+#: web/admin/overview_sp.php:701
 msgid "Last hour"
 msgstr ""
 
-#: web/admin/overview_sp.php:660 web/admin/overview_sp.php:673
+#: web/admin/overview_sp.php:705 web/admin/overview_sp.php:720
 msgid "Last 30 days"
 msgstr ""
 
-#: web/admin/overview_sp.php:663 web/admin/overview_sp.php:675
+#: web/admin/overview_sp.php:709 web/admin/overview_sp.php:722
 msgid "Last 6 months"
 msgstr ""
 
-#: web/admin/overview_sp.php:668
+#: web/admin/overview_sp.php:715
 msgid "Get statistics as CSV file:"
 msgstr ""
 
-#: web/admin/overview_sp.php:671
+#: web/admin/overview_sp.php:718
 msgid "Last week"
 msgstr ""
 
-#: web/admin/overview_sp.php:680
+#: web/admin/overview_sp.php:727
 msgid "Hotspot Debug Logs"
 msgstr ""
 
-#: web/admin/overview_sp.php:681
+#: web/admin/overview_sp.php:728
 msgid "To get detailed logs from RADIUS sites click a button below."
 msgstr ""
 
-#: web/admin/overview_sp.php:684
+#: web/admin/overview_sp.php:731
 msgid ""
 "You will receive zip file with logs from both RADIUS servers: primary "
 "(folder named radius-1) and secondary (folder named radius-2)."
 msgstr ""
 
-#: web/admin/overview_sp.php:685
+#: web/admin/overview_sp.php:732
 msgid "If no logs are available an empty zip file is provided."
 msgstr ""
 
-#: web/admin/overview_sp.php:687
+#: web/admin/overview_sp.php:734
 msgid "Today"
 msgstr ""
 
-#: web/admin/overview_sp.php:689
+#: web/admin/overview_sp.php:736
 msgid "Last 2 days"
 msgstr ""
 
-#: web/admin/overview_sp.php:691
+#: web/admin/overview_sp.php:738
 msgid "Last 7 days"
 msgstr ""
 
 #. no profiles yet.
-#: web/admin/overview_sp.php:738 web/admin/overview_sp_summary.php:341
+#: web/admin/overview_sp.php:796 web/admin/overview_sp_summary.php:351
 #, php-format
 msgid "There are not yet any known deployments for your %s."
 msgstr ""
 
-#: web/admin/overview_sp_summary.php:98
+#: web/admin/overview_sp_summary.php:99
 msgid "Last seen:"
 msgstr ""
 
-#: web/admin/overview_sp_summary.php:101
+#: web/admin/overview_sp_summary.php:102
 msgid "never"
 msgstr ""
 
-#: web/admin/overview_sp_summary.php:116
+#: web/admin/overview_sp_summary.php:117
 msgid "Settings"
 msgstr "Nastavenia"
 
+#: web/admin/overview_sp_summary.php:239
+msgid "Failure during deactivation, your request is queued for handling"
+msgstr ""
+
+#: web/admin/overview_sp_summary.php:242
+msgid ""
+"Deactivation failure for your primary RADIUS server, your request is queued."
+msgstr ""
+
+#: web/admin/overview_sp_summary.php:244
+msgid ""
+"Deactivation failure for your backup RADIUS server, your request is queued."
+msgstr ""
+
 #. the button is greyed out if there's no support email address configured...
-#: web/admin/overview_sp_summary.php:312
+#: web/admin/overview_sp_summary.php:321
 #, php-format
 msgid "Add %s deployment ..."
 msgstr ""
@@ -2627,34 +2700,40 @@ msgid ""
 "federation administrator."
 msgstr ""
 
-#: web/admin/overview_user.php:142
+#: web/admin/overview_user.php:151
 msgid "User Overview"
 msgstr "Prehľad informácií o používateľovi"
 
-#: web/admin/overview_user.php:171
+#: web/admin/overview_user.php:180
 msgid "Entitlements passed to CAT"
 msgstr ""
 
-#: web/admin/overview_user.php:190
+#: web/admin/overview_user.php:199
 msgid "Edit User Details"
 msgstr "Upraviť podrobnosti o používateľovi"
 
-#: web/admin/overview_user.php:194
+#: web/admin/overview_user.php:203
 #, php-format
 msgid "Click here for %s management tasks"
 msgstr ""
 
-#: web/admin/overview_user.php:197
+#: web/admin/overview_user.php:206
 msgid "Click here to access the superadmin page"
 msgstr "Prejsť na stránku super správcu"
 
-#: web/admin/overview_user.php:207
+#. CAT manual, outdated
+#. if (\core\CAT::hostedServicesEnabled()) {
+#. $target = "https://wiki.geant.org/x/6Zg7Bw"; // Managed IdP manual
+#. }
+#. *
+#.
+#: web/admin/overview_user.php:218
 #, php-format
 msgid "(Need help? Refer to the <a href='%s'>%s administrator manual</a>)"
 msgstr ""
 
 #. / first parameter: number of Identity Providers; second param is the literal configured term for 'Identity Provider' (you may or may not be able to add a plural suffix for your locale)
-#: web/admin/overview_user.php:214
+#: web/admin/overview_user.php:225
 #, php-format
 msgid "You are managing the following <span style='display:none'>%d </span>%s:"
 msgid_plural "You are managing the following <strong>%d</strong> %s:"
@@ -2663,31 +2742,31 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: web/admin/overview_user.php:217
+#: web/admin/overview_user.php:228
 #, php-format
 msgid "%s Management Overview"
 msgstr ""
 
-#: web/admin/overview_user.php:220
+#: web/admin/overview_user.php:231
 #, php-format
 msgid "Other admins of this %s"
 msgstr ""
 
-#: web/admin/overview_user.php:223
+#: web/admin/overview_user.php:234
 msgid "Management"
 msgstr ""
 
-#: web/admin/overview_user.php:230
+#: web/admin/overview_user.php:241
 msgid "Danger Zone"
 msgstr ""
 
 #. / nomenclature 'fed', fed name, nomenclature 'inst'
-#: web/admin/overview_user.php:242
+#: web/admin/overview_user.php:253
 #, php-format
 msgid "%s %s: %s list"
 msgstr ""
 
-#: web/admin/overview_user.php:283
+#: web/admin/overview_user.php:294
 #, php-format
 msgid "You and %d other user"
 msgid_plural "You and %d other users"
@@ -2696,43 +2775,42 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: web/admin/overview_user.php:292
+#: web/admin/overview_user.php:305
 msgid ""
 "You can upgrade your access rights since your mail is listed as this "
 "institution administrator in the eduroam database.\n"
 "                            The extended rights will allow you to invite "
 "other administrators to this institution.\n"
-"                            <p>Click the button to send the invitation token "
-"to your email address."
+"                            <p>Click the button to upgrade access."
 msgstr ""
 
-#: web/admin/overview_user.php:299
-msgid "Send token<br>to upgrade access"
+#: web/admin/overview_user.php:312
+msgid "Upgrade access"
 msgstr ""
 
-#: web/admin/overview_user.php:299 web/admin/overview_user.php:407
-#: web/admin/overview_user.php:435
+#: web/admin/overview_user.php:312 web/admin/overview_user.php:426
+#: web/admin/overview_user.php:455
 msgid "Token sent"
 msgstr ""
 
-#: web/admin/overview_user.php:308
+#: web/admin/overview_user.php:322
 #, php-format
 msgid ""
 "After deleting the %s, you can not recreate it yourself - you need a new "
 "invitation token from the %s administrator!"
 msgstr ""
 
-#: web/admin/overview_user.php:308
+#: web/admin/overview_user.php:322
 #, php-format
 msgid "Do you really want to delete your %s %s?"
 msgstr ""
 
-#: web/admin/overview_user.php:308
+#: web/admin/overview_user.php:323
 #, php-format
 msgid "Delete %s"
 msgstr ""
 
-#: web/admin/overview_user.php:311
+#: web/admin/overview_user.php:327
 #, php-format
 msgid ""
 "This action will delete all properties of the %s and start over the "
@@ -2740,39 +2818,39 @@ msgid ""
 "%s %s?"
 msgstr ""
 
-#: web/admin/overview_user.php:311
+#: web/admin/overview_user.php:328
 #, php-format
 msgid "Reset all %s settings"
 msgstr ""
 
-#: web/admin/overview_user.php:323
+#: web/admin/overview_user.php:341
 #, php-format
 msgid "You are not managing any %s."
 msgstr ""
 
-#: web/admin/overview_user.php:328
+#: web/admin/overview_user.php:346
 #, php-format
 msgid ""
 "Please ask your %s administrator to invite you to become an %s administrator."
 msgstr ""
 
-#: web/admin/overview_user.php:332
+#: web/admin/overview_user.php:350
 #, php-format
 msgid ""
 "Did you receive an invitation token to manage an %s? Please paste it here:"
 msgstr ""
 
-#: web/admin/overview_user.php:347
+#: web/admin/overview_user.php:365
 msgid ""
 "According to the information obtained from your login attributes, you are "
 "entitled to be the administrator of the following CAT institutions:</h3>"
 msgstr ""
 
-#: web/admin/overview_user.php:369
+#: web/admin/overview_user.php:387
 msgid "take control"
 msgstr ""
 
-#: web/admin/overview_user.php:377
+#: web/admin/overview_user.php:396
 msgid ""
 "You can add organisations to your profile since your mail is listed as their "
 "administrator in the eduroam database.\n"
@@ -2793,23 +2871,23 @@ msgid ""
 "automatically sent to your email address."
 msgstr ""
 
-#: web/admin/overview_user.php:387
+#: web/admin/overview_user.php:406
 msgid ""
 "According to the information obtained from your login attributes, you are "
 "entitled to be the administrator of the following CAT institutions:"
 msgstr ""
 
-#: web/admin/overview_user.php:407 web/admin/overview_user.php:435
+#: web/admin/overview_user.php:426 web/admin/overview_user.php:455
 msgid "Send token"
 msgstr ""
 
-#: web/admin/overview_user.php:415
+#: web/admin/overview_user.php:435
 msgid ""
 "The eduroam database says you are an administrator of these following "
 "institutions, but there seem to be no matching institutions in CAT."
 msgstr ""
 
-#: web/admin/overview_user.php:448
+#: web/admin/overview_user.php:469
 #, php-format
 msgid "New %s Registration"
 msgstr ""
@@ -2819,46 +2897,42 @@ msgstr ""
 msgid "%s: Profile ordering for '%s'"
 msgstr ""
 
-#: web/admin/sort_profiles.php:92
+#: web/admin/sort_profiles.php:89
 #, php-format
 msgid "Change the order of profiles for '%s'"
 msgstr ""
 
-#: web/admin/sort_profiles.php:95
+#: web/admin/sort_profiles.php:92
 msgid ""
 "Profiles with orange background are not visible in the public download "
 "interface"
 msgstr ""
 
-#: web/admin/sort_profiles.php:118
+#: web/admin/sort_profiles.php:115
 msgid "Use \"drag &amp; drop\" to arrange the profiles order."
 msgstr ""
 
-#: web/admin/sort_profiles.php:124
+#: web/admin/sort_profiles.php:121
 msgid "Save profiles order"
 msgstr ""
 
-#: web/admin/sort_profiles_result.php:38
+#: web/admin/sort_profiles_result.php:36
 #, php-format
 msgid "%s: Profile ordering"
 msgstr ""
 
-#: web/admin/sort_profiles_result.php:48
+#: web/admin/sort_profiles_result.php:51
 #, php-format
 msgid "Saved new profiles order for '%s'"
 msgstr ""
 
-#: web/admin/inc/deploymentStats.inc.php:65
-msgid "Deployment Usage Records"
-msgstr ""
-
-#: web/admin/inc/deploymentStats.inc.php:66
+#: web/admin/inc/deploymentStats.inc.php:71
 msgid ""
 "(AP Identifier is a /-separated tuple of NAS-Identifier/NAS-IP-Address/NAS-"
 "IPv6-Address/Called-Station-Id)"
 msgstr ""
 
-#: web/admin/inc/deploymentStats.inc.php:67
+#: web/admin/inc/deploymentStats.inc.php:72
 msgid ""
 "Protocol is a protocol used between a client and RADIUS server, for TLS it "
 "is a /-separated tuple TLS/TLS-Client-Cert-Serial"
@@ -2869,7 +2943,24 @@ msgstr ""
 msgid "Invitation Token QR Code"
 msgstr ""
 
-#: web/admin/inc/manageAdmins.inc.php:67 web/admin/inc/manageType.inc.php:67
+#: web/admin/inc/load_fine_tuning.php:77
+#: web/admin/inc/toggleRedirect.inc.php:117
+#, php-format
+msgid "EAP-Type <strong>%s</strong>"
+msgstr "metódu EAP <strong>%s</strong>"
+
+#: web/admin/inc/load_fine_tuning.php:87
+#: web/admin/inc/toggleRedirect.inc.php:106
+#, php-format
+msgid "device <strong>%s</strong>"
+msgstr "zariadenie <strong>%s</strong>"
+
+#: web/admin/inc/load_fine_tuning.php:102
+#: web/admin/inc/toggleRedirect.inc.php:126
+msgid "Fine-tuning options for "
+msgstr "Podrobné nastavenia pre"
+
+#: web/admin/inc/manageAdmins.inc.php:67 web/admin/inc/manageType.inc.php:69
 #, php-format
 msgid ""
 "You do not have the necessary privileges to alter administrators of this %s. "
@@ -2922,93 +3013,98 @@ msgstr "(menovaný sám sebou)"
 msgid "Last seen: "
 msgstr ""
 
-#: web/admin/inc/manageAdmins.inc.php:208
+#: web/admin/inc/manageAdmins.inc.php:202
+#, php-format
+msgid "Not seen since %s"
+msgstr ""
+
+#: web/admin/inc/manageAdmins.inc.php:209
 msgid "Delete Administrator"
 msgstr "Odstrániť správcu"
 
-#: web/admin/inc/manageAdmins.inc.php:230
+#: web/admin/inc/manageAdmins.inc.php:232
 msgid "Pending invitations for this IdP"
 msgstr "Pozvánky odoslané v kontexte tohto IdP:"
 
-#: web/admin/inc/manageAdmins.inc.php:242
+#: web/admin/inc/manageAdmins.inc.php:244
 msgid "New administrator's email address(es) (comma-separated):"
 msgstr "E-mail adresay nových správcov (oddelené čiarkou):"
 
-#: web/admin/inc/manageAdmins.inc.php:242
+#: web/admin/inc/manageAdmins.inc.php:245
 msgid "Invite new administrator"
 msgstr "Pozvať nového správcu"
 
-#: web/admin/inc/manageAdmins.inc.php:257
+#: web/admin/inc/manageAdmins.inc.php:261
 #, php-format
 msgid "Take control of this %s"
 msgstr ""
 
-#: web/admin/inc/manageAdmins.inc.php:264
-#: web/admin/inc/manageDBLink.inc.php:206
-#: web/admin/inc/manageNewInst.inc.php:153 web/admin/inc/manageType.inc.php:172
+#: web/admin/inc/manageAdmins.inc.php:270
+#: web/admin/inc/manageDBLink.inc.php:212
+#: web/admin/inc/manageNewInst.inc.php:156 web/admin/inc/manageType.inc.php:177
 msgid "Close"
 msgstr "Zatvoriť"
 
-#: web/admin/inc/manageDBLink.inc.php:55
+#: web/admin/inc/manageDBLink.inc.php:57
 #, php-format
 msgid ""
 "You do not have the necessary privileges to manage the %s DB link state of "
 "this %s."
 msgstr ""
 
-#: web/admin/inc/manageDBLink.inc.php:88
+#: web/admin/inc/manageDBLink.inc.php:90
 #, php-format
 msgid "%s Database Link Status for IdP '%s'"
 msgstr "Stav prepojenia %s databázy s IdP '%s'"
 
-#: web/admin/inc/manageDBLink.inc.php:96
+#: web/admin/inc/manageDBLink.inc.php:98
 #, php-format
 msgid "This %s is linked to the %s database."
 msgstr ""
 
-#: web/admin/inc/manageDBLink.inc.php:97
+#: web/admin/inc/manageDBLink.inc.php:99
 #, php-format
 msgid ""
 "The following information about the IdP is stored in the %s DB and %s DB:"
 msgstr "Nasledovné informácie o IdP sú uložené v %s DB a %s DB:"
 
-#: web/admin/inc/manageDBLink.inc.php:98
+#: web/admin/inc/manageDBLink.inc.php:100
 #, php-format
 msgid "Information in <strong>%s Database</strong>"
 msgstr "Informácie v <strong>%s databáze</strong>"
 
-#: web/admin/inc/manageDBLink.inc.php:110
-#: web/admin/inc/manageDBLink.inc.php:138
+#: web/admin/inc/manageDBLink.inc.php:112
+#: web/admin/inc/manageDBLink.inc.php:140
 #, php-format
 msgid "%s Name (%s)"
 msgstr ""
 
-#: web/admin/inc/manageDBLink.inc.php:119 web/lib/admin/Authentication.php:90
+#: web/admin/inc/manageDBLink.inc.php:121 web/lib/admin/Authentication.php:91
 msgid "Unnamed User"
 msgstr "Používateľ bez mena"
 
-#: web/admin/inc/manageDBLink.inc.php:121
+#: web/admin/inc/manageDBLink.inc.php:123
 msgid "Administrator [invited as]"
 msgstr "Správca [pozvaný ako]"
 
-#: web/admin/inc/manageDBLink.inc.php:141
+#: web/admin/inc/manageDBLink.inc.php:143
 msgid "Administrator email"
 msgstr "E-mail adresa správcu"
 
-#: web/admin/inc/manageDBLink.inc.php:146
+#: web/admin/inc/manageDBLink.inc.php:148
 msgid "If this mapping is not correct any more, you can remove the link:"
 msgstr ""
 
-#: web/admin/inc/manageDBLink.inc.php:148
+#: web/admin/inc/manageDBLink.inc.php:150
 msgid "Unlink"
 msgstr ""
 
-#: web/admin/inc/manageDBLink.inc.php:152
+#: web/admin/inc/manageDBLink.inc.php:156
 #, php-format
 msgid "This %s is not yet linked to the %s database."
 msgstr ""
 
-#: web/admin/inc/manageDBLink.inc.php:153
+#: web/admin/inc/manageDBLink.inc.php:157
 msgid ""
 "This means that its profiles are not made available on the user download "
 "page."
@@ -3016,18 +3112,18 @@ msgstr ""
 "To znamená, že jej profily nie sú k dispozícii na verejných stránkach CAT "
 "určených pre koncových používateľov."
 
-#: web/admin/inc/manageDBLink.inc.php:154
+#: web/admin/inc/manageDBLink.inc.php:158
 #, php-format
 msgid "You can link it to the %s database below."
 msgstr "Na tejto stránke môžete nastaviť jej prepojenie s %s databázou."
 
-#: web/admin/inc/manageDBLink.inc.php:157
+#: web/admin/inc/manageDBLink.inc.php:161
 #, php-format
 msgid ""
 "Please select an entity from the %s DB which corresponds to this CAT %s."
 msgstr ""
 
-#: web/admin/inc/manageDBLink.inc.php:159
+#: web/admin/inc/manageDBLink.inc.php:163
 #, php-format
 msgid ""
 "Particularly promising entries (names in CAT and %s DB are a 100%% match) "
@@ -3036,20 +3132,20 @@ msgstr ""
 "Záznamy, kde s vysokou pravdepodobnosťou ide o zhodu (názvy v CAT a v %s "
 "databáze sú 100%% identické) sú uvedené na začiatku zoznamu."
 
-#: web/admin/inc/manageDBLink.inc.php:162
+#: web/admin/inc/manageDBLink.inc.php:166
 msgid "Link to this entity?"
 msgstr "Prepojiť s touto entitou?"
 
-#: web/admin/inc/manageDBLink.inc.php:162
+#: web/admin/inc/manageDBLink.inc.php:166
 msgid "Administrators"
 msgstr "Správcovia"
 
-#: web/admin/inc/manageDBLink.inc.php:195
+#: web/admin/inc/manageDBLink.inc.php:199
 #, php-format
 msgid "There is no single unmapped %s in the external database for this %s!"
 msgstr ""
 
-#: web/admin/inc/manageDBLink.inc.php:197
+#: web/admin/inc/manageDBLink.inc.php:201
 msgid "Create Link"
 msgstr "Prepojiť"
 
@@ -3058,94 +3154,94 @@ msgstr "Prepojiť"
 msgid "You do not have the necessary privileges to register new %ss."
 msgstr ""
 
-#: web/admin/inc/manageNewInst.inc.php:57
+#: web/admin/inc/manageNewInst.inc.php:58
 #, php-format
 msgid "%s - Register new %s"
 msgstr ""
 
-#: web/admin/inc/manageNewInst.inc.php:60
+#: web/admin/inc/manageNewInst.inc.php:61
 #, php-format
 msgid ""
 "On this page, you can add a new %s to your %s. Please fill out the form "
 "below to send out an email invitation to the new %s administrator."
 msgstr ""
 
-#: web/admin/inc/manageNewInst.inc.php:62
+#: web/admin/inc/manageNewInst.inc.php:63
 #, php-format
 msgid ""
 "You can either register a known %s (as defined in the %s database) or create "
 "a totally new %s."
 msgstr ""
 
-#: web/admin/inc/manageNewInst.inc.php:63
+#: web/admin/inc/manageNewInst.inc.php:64
 #, php-format
 msgid ""
 "The latter one is typically for an %s which is yet in a testing phase and "
 "therefore doesn't appear in the %s database yet."
 msgstr ""
 
-#: web/admin/inc/manageNewInst.inc.php:70
+#: web/admin/inc/manageNewInst.inc.php:71
 msgid "Invitation Details"
 msgstr ""
 
-#: web/admin/inc/manageNewInst.inc.php:72
+#: web/admin/inc/manageNewInst.inc.php:73
 msgid "From database or ad-hoc?"
 msgstr ""
 
-#: web/admin/inc/manageNewInst.inc.php:80
+#: web/admin/inc/manageNewInst.inc.php:81
 #, php-format
 msgid "Existing %s:"
 msgstr ""
 
-#: web/admin/inc/manageNewInst.inc.php:85
+#: web/admin/inc/manageNewInst.inc.php:86
 #, php-format
 msgid "--- select %s here ---"
 msgstr ""
 
-#: web/admin/inc/manageNewInst.inc.php:104
+#: web/admin/inc/manageNewInst.inc.php:105
 #, php-format
 msgid "New %s"
 msgstr ""
 
-#: web/admin/inc/manageNewInst.inc.php:114
+#: web/admin/inc/manageNewInst.inc.php:115
 #, php-format
 msgid "%s and %s"
 msgstr "%s a %s"
 
-#: web/admin/inc/manageNewInst.inc.php:115
-#: web/admin/inc/manageNewInst.inc.php:116 web/lib/admin/OptionParser.php:246
+#: web/admin/inc/manageNewInst.inc.php:116
+#: web/admin/inc/manageNewInst.inc.php:117 web/lib/admin/OptionParser.php:246
 #, php-format
 msgid "%s"
 msgstr ""
 
-#: web/admin/inc/manageNewInst.inc.php:138
-#: web/admin/inc/manageNewInst.inc.php:144
+#: web/admin/inc/manageNewInst.inc.php:139
+#: web/admin/inc/manageNewInst.inc.php:145
 msgid "Administrator's E-Mail:"
 msgstr "E-mail správcu:"
 
-#: web/admin/inc/manageNewInst.inc.php:140
+#: web/admin/inc/manageNewInst.inc.php:141
 msgid "E-Mail label:"
 msgstr ""
 
-#: web/admin/inc/manageNewInst.inc.php:141
+#: web/admin/inc/manageNewInst.inc.php:142
 msgid "E-Mail input field:"
 msgstr ""
 
-#: web/admin/inc/manageNewInst.inc.php:149
+#: web/admin/inc/manageNewInst.inc.php:150
 msgid "Send invitation"
 msgstr "Poslať pozvánku"
 
-#: web/admin/inc/manageType.inc.php:88
+#: web/admin/inc/manageType.inc.php:90
 #, php-format
 msgid "IdP type for '%s'"
 msgstr ""
 
-#: web/admin/inc/manageType.inc.php:93
+#: web/admin/inc/manageType.inc.php:95
 #, php-format
 msgid "Current type: %s"
 msgstr ""
 
-#: web/admin/inc/manageType.inc.php:110
+#: web/admin/inc/manageType.inc.php:112
 #, php-format
 msgid "New type %s"
 msgstr ""
@@ -3169,19 +3265,19 @@ msgstr ""
 #. * License: see the web/copyright.inc.php file in the file structure or
 #. *          <base_url>/copyright.php after deploying the software
 #.
-#: web/admin/inc/overview_js.php:52 web/admin/inc/overview_js.php:113
+#: web/admin/inc/overview_js.php:53 web/admin/inc/overview_js.php:114
 msgid "No email address provided"
 msgstr "Nezadali ste e-mailovú adresu"
 
-#: web/admin/inc/overview_js.php:65 web/admin/inc/overview_js.php:124
+#: web/admin/inc/overview_js.php:66 web/admin/inc/overview_js.php:125
 msgid "Invitation sent to:"
 msgstr "Pozvánka odoslaná na adresu:"
 
-#: web/admin/inc/overview_js.php:67 web/admin/inc/overview_js.php:126
+#: web/admin/inc/overview_js.php:68 web/admin/inc/overview_js.php:127
 msgid "The invitation email could not be sent!"
 msgstr "E-mail s pozvánkou sa nepodarilo odoslať!"
 
-#: web/admin/inc/overview_js.php:98
+#: web/admin/inc/overview_js.php:99
 msgid "Mail address to invite:"
 msgstr "E-mailová adresa:"
 
@@ -3203,20 +3299,6 @@ msgid ""
 "Something's wrong... you are a %s admin, but not for the %s the requested %s "
 "belongs to!"
 msgstr ""
-
-#: web/admin/inc/toggleRedirect.inc.php:105
-#, php-format
-msgid "device <strong>%s</strong>"
-msgstr "zariadenie <strong>%s</strong>"
-
-#: web/admin/inc/toggleRedirect.inc.php:116
-#, php-format
-msgid "EAP-Type <strong>%s</strong>"
-msgstr "metódu EAP <strong>%s</strong>"
-
-#: web/admin/inc/toggleRedirect.inc.php:125
-msgid "Fine-tuning options for "
-msgstr "Podrobné nastavenia pre"
 
 #: web/admin/inc/userStats.inc.php:31
 msgid "User Authentication Records"
@@ -3338,20 +3420,20 @@ msgstr "pole s adresou je prázdne"
 msgid "locating"
 msgstr "lokalizácia"
 
-#: web/lib/admin/MapGoogle.php:365 web/lib/admin/MapOpenLayers.php:313
+#: web/lib/admin/MapGoogle.php:365 web/lib/admin/MapOpenLayers.php:317
 msgid "Click to see location"
 msgstr "Kliknite pre zobrazenie polohy miesta"
 
-#: web/lib/admin/MapGoogle.php:386 web/lib/admin/MapOpenLayers.php:325
+#: web/lib/admin/MapGoogle.php:386 web/lib/admin/MapOpenLayers.php:329
 msgid "Address:"
 msgstr "Adresa:"
 
-#: web/lib/admin/MapGoogle.php:386 web/lib/admin/MapOpenLayers.php:325
+#: web/lib/admin/MapGoogle.php:386 web/lib/admin/MapOpenLayers.php:329
 msgid "Find address"
 msgstr "Vyhľadaj adresu"
 
 #: web/lib/admin/MapGoogle.php:386 web/lib/admin/MapNone.php:121
-#: web/lib/admin/MapOpenLayers.php:325
+#: web/lib/admin/MapOpenLayers.php:329
 msgid "Locate Me!"
 msgstr "Lokalizuj moju polohu!"
 
@@ -3385,7 +3467,7 @@ msgstr ""
 msgid "All institutions"
 msgstr ""
 
-#: web/lib/admin/OptionDisplay.php:292
+#: web/lib/admin/OptionDisplay.php:298
 #, php-format
 msgid ""
 "This attribute can be set if you want to configure an additional SSID "
@@ -3414,7 +3496,7 @@ msgstr ""
 "dostať na iné miesto s rovnakým SSID. Môžu sa mylne domnievať, že sa "
 "pripájajú k dobre zabezpečnej sieti, avšak skutočnosť može byť iná."
 
-#: web/lib/admin/OptionDisplay.php:294
+#: web/lib/admin/OptionDisplay.php:300
 #, php-format
 msgid ""
 "The format of this option is: IPv4|IPv6|hostname:port . Forcing your users "
@@ -3424,19 +3506,19 @@ msgid ""
 "currently experimental and only has an effect in Apple installers."
 msgstr ""
 
-#: web/lib/admin/OptionDisplay.php:295
+#: web/lib/admin/OptionDisplay.php:301
 #, php-format
 msgid ""
 "If you are also using %s, then your own realm is automatically tagged with "
 "the VLAN you choose, there is no need to add it here manually."
 msgstr ""
 
-#: web/lib/admin/OptionDisplay.php:296
+#: web/lib/admin/OptionDisplay.php:302
 #, php-format
 msgid "By opting in to OpenRoaming, you agree to be bound by the %s."
 msgstr ""
 
-#: web/lib/admin/OptionDisplay.php:298
+#: web/lib/admin/OptionDisplay.php:304
 #, php-format
 msgid ""
 "Note that your requirement to inform users about the OpenRoaming End User "
@@ -3445,37 +3527,37 @@ msgid ""
 "installers needs to present this information via its own channel."
 msgstr ""
 
-#: web/lib/admin/OptionDisplay.php:300
+#: web/lib/admin/OptionDisplay.php:306
 msgid ""
 "You are also aware that for best technical interoperability, you need to add "
 "a DNS entry into the DNS zone of your RADIUS realm."
 msgstr ""
 
-#: web/lib/admin/OptionDisplay.php:302
+#: web/lib/admin/OptionDisplay.php:308
 msgid "Read the instructions in the wiki."
 msgstr ""
 
-#: web/lib/admin/OptionDisplay.php:375
+#: web/lib/admin/OptionDisplay.php:381
 msgid "select language"
 msgstr "zvoľte jazyk"
 
-#: web/lib/admin/OptionDisplay.php:376 web/lib/admin/UIElements.php:241
+#: web/lib/admin/OptionDisplay.php:382 web/lib/admin/UIElements.php:241
 msgid "default/other languages"
 msgstr "predvolený/iné jazyky"
 
-#: web/lib/admin/OptionDisplay.php:451
+#: web/lib/admin/OptionDisplay.php:457
 msgid "(default/other languages)"
 msgstr "(predvolený/iné jazyky)"
 
-#: web/lib/admin/OptionDisplay.php:486
+#: web/lib/admin/OptionDisplay.php:492
 msgid "file content"
 msgstr "obsah súboru"
 
-#: web/lib/admin/OptionDisplay.php:502 web/lib/admin/UIElements.php:275
+#: web/lib/admin/OptionDisplay.php:508 web/lib/admin/UIElements.php:275
 msgid "on"
 msgstr "zapnuté"
 
-#: web/lib/admin/OptionDisplay.php:502 web/lib/admin/UIElements.php:275
+#: web/lib/admin/OptionDisplay.php:508 web/lib/admin/UIElements.php:275
 msgid "off"
 msgstr "vypnuté"
 
@@ -3546,44 +3628,44 @@ msgstr "Úvodná stránka"
 msgid "View this page in"
 msgstr "Stránku zobraziť v jazyku"
 
-#: web/lib/admin/PageDecoration.php:176 web/lib/admin/PageDecoration.php:179
-#: web/lib/admin/PageDecoration.php:182
+#: web/lib/admin/PageDecoration.php:174 web/lib/admin/PageDecoration.php:177
+#: web/lib/admin/PageDecoration.php:180
 #, php-format
 msgid "Administrator Interface - %s"
 msgstr ""
 
-#: web/lib/admin/PageDecoration.php:185
+#: web/lib/admin/PageDecoration.php:183
 #, php-format
 msgid "Administrator Interface - %s User Management"
 msgstr ""
 
-#: web/lib/admin/PageDecoration.php:188
+#: web/lib/admin/PageDecoration.php:186
 msgid "Administrator Interface"
 msgstr ""
 
-#: web/lib/admin/PageDecoration.php:191
+#: web/lib/admin/PageDecoration.php:189
 msgid "Management of User Details"
 msgstr ""
 
-#: web/lib/admin/PageDecoration.php:194
+#: web/lib/admin/PageDecoration.php:192
 #, php-format
 msgid "Administrator Interface - %s Management"
 msgstr ""
 
-#: web/lib/admin/PageDecoration.php:197
+#: web/lib/admin/PageDecoration.php:195
 #, php-format
 msgid "Welcome to %s"
 msgstr "Vitajte v %s"
 
-#: web/lib/admin/PageDecoration.php:202
+#: web/lib/admin/PageDecoration.php:200
 msgid "CIC"
 msgstr ""
 
-#: web/lib/admin/PageDecoration.php:205
+#: web/lib/admin/PageDecoration.php:203
 msgid "Diagnostics"
 msgstr ""
 
-#: web/lib/admin/PageDecoration.php:295
+#: web/lib/admin/PageDecoration.php:300
 #, php-format
 msgid "%s Privacy Notice"
 msgstr ""
@@ -3861,9 +3943,9 @@ msgstr ""
 msgid ""
 "If you want to use the SAML eduPersonEntitlement based self-registration you "
 "may define a value that will be used in your federation for institutions "
-"admins. When this is not set the default value geant:eduroam:inst:admin will "
-"be used. This option makes sense only if you have 'Self registration based "
-"on entitlement' set"
+"admins. When this is not set the default value uri:geant:eduroam:inst:admin "
+"will be used. This option makes sense only if you have 'Self registration "
+"based on entitlement' set"
 msgstr ""
 
 #: web/lib/admin/UIElements.php:176
@@ -3889,6 +3971,13 @@ msgstr ""
 
 #: web/lib/admin/UIElements.php:184
 msgid "Use flat structure of institution administrators"
+msgstr ""
+
+#: web/lib/admin/UIElements.php:185
+msgid ""
+"Allow all institution administrators to have full rights, in particular be "
+"able to invite more admins; normally only the admins invited directly by the "
+"NRO are allowed to do this."
 msgstr ""
 
 #: web/lib/admin/UIElements.php:188
@@ -4025,11 +4114,15 @@ msgid "All certificates are valid long enough"
 msgstr ""
 
 #: web/lib/admin/UIElements.php:759
-msgid "At least one certificate is close to expiry"
+#, php-format
+msgid "At least one certificate has less than %d days to expiry"
 msgstr ""
 
 #: web/lib/admin/UIElements.php:760
-msgid "At least one certificate either has expired or is very close to expiry"
+#, php-format
+msgid ""
+"At least one certificate either has expired or has less than  %d days to "
+"expiry"
 msgstr ""
 
 #: web/lib/admin/UIElements.php:761
@@ -4090,10 +4183,6 @@ msgstr "Neprepojené"
 
 #: web/lib/admin/UIElements.php:777
 msgid "Not showing cert info if no profiles are visible"
-msgstr ""
-
-#: web/lib/admin/UIElements.php:778
-msgid "Some of the admins have not been seen for a long time"
 msgstr ""
 
 #: web/lib/admin/UIElements.php:779

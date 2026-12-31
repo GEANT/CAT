@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-01 12:55+0200\n"
+"POT-Creation-Date: 2026-12-31 12:20+0100\n"
 "PO-Revision-Date: 2016-07-15 08:52+0000\n"
 "Last-Translator: Daniele Albrizio <dalbrizio@gmail.com>, 2026\n"
 "Language-Team: Italian (Italy) (https://app.transifex.com/eduroam_devel/"
@@ -35,9 +35,9 @@ msgstr "Completato"
 msgid "Product is not configured to run this check."
 msgstr "Il prodotto non è configurato per eseguire questo controllo."
 
-#: core/diag/AbstractTest.php:348 core/diag/RADIUSTestsUI.php:266
-#: core/diag/RADIUSTestsUI.php:281 web/diag/action_realmcheck.php:684
-#: web/diag/action_realmcheck.php:703
+#: core/diag/AbstractTest.php:348 core/diag/RADIUSTestsUI.php:267
+#: core/diag/RADIUSTestsUI.php:282 web/diag/action_realmcheck.php:701
+#: web/diag/action_realmcheck.php:720
 msgid "This check was skipped."
 msgstr "Questo controllo è stato saltato."
 
@@ -73,8 +73,8 @@ msgstr ""
 "Il server Radius ha  rifiutato la richiesta di autenticazione dopo una "
 "conversazione EAP."
 
-#: core/diag/AbstractTest.php:391 core/diag/RADIUSTestsUI.php:537
-#: web/diag/action_realmcheck.php:135
+#: core/diag/AbstractTest.php:391 core/diag/RADIUSTestsUI.php:549
+#: web/diag/action_realmcheck.php:133
 msgid "Connection refused"
 msgstr "Connessione rifiutata"
 
@@ -478,12 +478,12 @@ msgstr "Indirizzo MAC dell'utente finale in questione:"
 msgid "Additional Comments:"
 msgstr "Commenti Addizionali:"
 
-#: core/diag/RADIUSTests.php:1380
+#: core/diag/RADIUSTests.php:1416
 #, php-format
 msgid "Connected to %s."
 msgstr "Connesso a %s"
 
-#: core/diag/RADIUSTests.php:1385 web/diag/radius_tests.php:283
+#: core/diag/RADIUSTests.php:1421 web/diag/radius_tests.php:288
 msgid ""
 "<strong>Test successful</strong>: a bidirectional RADIUS conversation with "
 "multiple round-trips was carried out, and ended in an Access-Reject as "
@@ -493,7 +493,7 @@ msgstr ""
 "bidirezionale con round-trips multipli ha avuto luogo ed è finita con un "
 "Access-Reject come previsto."
 
-#: core/diag/RADIUSTests.php:1390
+#: core/diag/RADIUSTests.php:1426
 msgid ""
 "<strong>Test partially successful</strong>: a bidirectional RADIUS "
 "conversation with multiple round-trips was carried out, and ended in an "
@@ -505,97 +505,97 @@ msgstr ""
 "come previsto. Alcune proprietà del tentativo di connessione non sono "
 "ottimali; la lista segue in basso."
 
-#: core/diag/RADIUSTestsUI.php:88 web/diag/action_realmcheck.php:138
+#: core/diag/RADIUSTestsUI.php:89 web/diag/action_realmcheck.php:136
 #: web/skins/modern/diag/js/diag_js.php:34
 msgid "All tests passed."
 msgstr "Tutti i test sono  stati superati."
 
-#: core/diag/RADIUSTestsUI.php:89 web/diag/action_realmcheck.php:140
+#: core/diag/RADIUSTestsUI.php:90 web/diag/action_realmcheck.php:138
 #: web/skins/modern/diag/js/diag_js.php:36
 msgid "There were some warnings."
 msgstr "Ci sono degli avvisi."
 
-#: core/diag/RADIUSTestsUI.php:90 web/diag/action_realmcheck.php:141
+#: core/diag/RADIUSTestsUI.php:91 web/diag/action_realmcheck.php:139
 #: web/skins/modern/diag/js/diag_js.php:37
 msgid "There were some errors."
 msgstr "Ci sono degli errori."
 
-#: core/diag/RADIUSTestsUI.php:91 web/diag/action_realmcheck.php:142
-msgid "There were configuration some errors."
-msgstr "Si sono verificati alcuni errori di configurazione."
+#: core/diag/RADIUSTestsUI.php:92 web/diag/action_realmcheck.php:140
+msgid "There were some configuration errors."
+msgstr "Si sono verificati alcuni errori di configurazione"
 
-#: core/diag/RADIUSTestsUI.php:92 web/diag/action_realmcheck.php:143
+#: core/diag/RADIUSTestsUI.php:93 web/diag/action_realmcheck.php:141
 #: web/skins/modern/diag/js/diag_js.php:38
 msgid "There were some remarks."
 msgstr "Ci sono alcune osservazioni."
 
-#: core/diag/RADIUSTestsUI.php:102 web/diag/action_realmcheck.php:117
+#: core/diag/RADIUSTestsUI.php:103 web/diag/action_realmcheck.php:115
 msgid "PASS"
 msgstr "Successo"
 
-#: core/diag/RADIUSTestsUI.php:103 web/diag/action_realmcheck.php:118
+#: core/diag/RADIUSTestsUI.php:104 web/diag/action_realmcheck.php:116
 msgid "FAIL"
 msgstr "Fallito"
 
-#: core/diag/RADIUSTestsUI.php:106 web/diag/action_realmcheck.php:166
+#: core/diag/RADIUSTestsUI.php:107 web/diag/action_realmcheck.php:164
 msgid "Subject:"
 msgstr "Soggetto:"
 
-#: core/diag/RADIUSTestsUI.php:107 web/diag/action_realmcheck.php:167
+#: core/diag/RADIUSTestsUI.php:108 web/diag/action_realmcheck.php:165
 msgid "Issuer:"
 msgstr "Rilasciato da:"
 
-#: core/diag/RADIUSTestsUI.php:108 web/diag/action_realmcheck.php:168
+#: core/diag/RADIUSTestsUI.php:109 web/diag/action_realmcheck.php:166
 msgid "Valid from:"
 msgstr "Valido da"
 
-#: core/diag/RADIUSTestsUI.php:109 web/diag/action_realmcheck.php:169
+#: core/diag/RADIUSTestsUI.php:110 web/diag/action_realmcheck.php:167
 msgid "Valid to:"
 msgstr "Valido fino a:"
 
-#: core/diag/RADIUSTestsUI.php:110 web/diag/action_realmcheck.php:170
+#: core/diag/RADIUSTestsUI.php:111 web/diag/action_realmcheck.php:168
 msgid "Serial number:"
 msgstr "Serial number:"
 
-#: core/diag/RADIUSTestsUI.php:111 web/diag/action_realmcheck.php:171
+#: core/diag/RADIUSTestsUI.php:112 web/diag/action_realmcheck.php:169
 msgid "SHA1 fingerprint:"
 msgstr "Impronta SHA1: "
 
-#: core/diag/RADIUSTestsUI.php:112
+#: core/diag/RADIUSTestsUI.php:113
 msgid "Public key length:"
 msgstr "Lunghezza della chiave pubblica: "
 
-#: core/diag/RADIUSTestsUI.php:113 web/diag/action_realmcheck.php:152
+#: core/diag/RADIUSTestsUI.php:114 web/diag/action_realmcheck.php:150
 msgid "Server certificate"
 msgstr "Certificato Server"
 
-#: core/diag/RADIUSTestsUI.php:114
+#: core/diag/RADIUSTestsUI.php:115
 msgid "Policies:"
 msgstr "Politiche:"
 
-#: core/diag/RADIUSTestsUI.php:115
+#: core/diag/RADIUSTestsUI.php:116
 msgid "crlDistributionPoint:"
 msgstr "crlDistributionPoint:"
 
-#: core/diag/RADIUSTestsUI.php:116
+#: core/diag/RADIUSTestsUI.php:117
 msgid "authorityInfoAccess:"
 msgstr "authorityInfoAccess:"
 
-#: core/diag/RADIUSTestsUI.php:117
+#: core/diag/RADIUSTestsUI.php:118
 msgid "SubjectAltName:"
 msgstr "SubjectAltName:"
 
-#: core/diag/RADIUSTestsUI.php:231 web/diag/action_realmcheck.php:616
-#: web/diag/action_realmcheck.php:625 web/diag/show_realmcheck.php:135
+#: core/diag/RADIUSTestsUI.php:232 web/diag/action_realmcheck.php:633
+#: web/diag/action_realmcheck.php:642 web/diag/show_realmcheck.php:130
 msgid "Overview"
 msgstr "Panoramica"
 
-#: core/diag/RADIUSTestsUI.php:233 web/diag/action_realmcheck.php:633
+#: core/diag/RADIUSTestsUI.php:234 web/diag/action_realmcheck.php:650
 msgid "DNS checks"
 msgstr "Controlli DNS"
 
 #. output in friendly words
-#: core/diag/RADIUSTestsUI.php:236 web/diag/action_realmcheck.php:651
+#: core/diag/RADIUSTestsUI.php:237 web/diag/action_realmcheck.php:668
 msgid "Checking NAPTR existence:"
 msgstr "chek di esistenza del record NAPTR"
 
@@ -603,12 +603,12 @@ msgstr "chek di esistenza del record NAPTR"
 #. *
 #. * no NAPTRs for domain; this is not an error, simply means that realm is not doing dynamic discovery for any service
 #.
-#: core/diag/RADIUSTestsUI.php:239 core/diag/RFC7585Tests.php:157
-#: web/diag/action_realmcheck.php:654
+#: core/diag/RADIUSTestsUI.php:240 core/diag/RFC7585Tests.php:157
+#: web/diag/action_realmcheck.php:671
 msgid "This realm has no NAPTR records."
 msgstr "Questo realm non ha record NAPTR."
 
-#: core/diag/RADIUSTestsUI.php:242 web/diag/action_realmcheck.php:657
+#: core/diag/RADIUSTestsUI.php:243 web/diag/action_realmcheck.php:674
 msgid ""
 "This realm has NAPTR records, but none are related to this roaming "
 "consortium."
@@ -617,62 +617,62 @@ msgstr ""
 "roaming."
 
 #. if none of the possible negative retvals, then we have matching NAPTRs
-#: core/diag/RADIUSTestsUI.php:245 web/diag/action_realmcheck.php:660
+#: core/diag/RADIUSTestsUI.php:246 web/diag/action_realmcheck.php:677
 #, php-format
 msgid "This realm has %d NAPTR records relating to this roaming consortium."
 msgstr ""
 "Questo realm ha %d record NAPTR che fa riferimento a questo consorzio di "
 "roaming."
 
-#: core/diag/RADIUSTestsUI.php:250 web/diag/action_realmcheck.php:666
+#: core/diag/RADIUSTestsUI.php:251 web/diag/action_realmcheck.php:683
 msgid "Checking NAPTR compliance (flag = S and regex = {empty}):"
 msgstr "Verifico la compliance del NAPTR (flag = S and regex = {empty}):"
 
-#: core/diag/RADIUSTestsUI.php:256 core/diag/RADIUSTestsUI.php:269
-#: web/diag/action_realmcheck.php:673
+#: core/diag/RADIUSTestsUI.php:257 core/diag/RADIUSTestsUI.php:270
+#: web/diag/action_realmcheck.php:690
 #, php-format
 msgid "At least one NAPTR with invalid content found!"
 msgstr "Trovato almeno un record NAPTR invalido"
 
-#: core/diag/RADIUSTestsUI.php:263 web/diag/action_realmcheck.php:681
+#: core/diag/RADIUSTestsUI.php:264 web/diag/action_realmcheck.php:698
 msgid "Checking SRVs:"
 msgstr "Controllo i SRV:"
 
 #. print number of successfully retrieved SRV targets
-#: core/diag/RADIUSTestsUI.php:272 web/diag/action_realmcheck.php:691
+#: core/diag/RADIUSTestsUI.php:273 web/diag/action_realmcheck.php:708
 #, php-format
 msgid "%d host names discovered."
 msgstr "%d nomi host trovati."
 
-#: core/diag/RADIUSTestsUI.php:278 web/diag/action_realmcheck.php:700
+#: core/diag/RADIUSTestsUI.php:279 web/diag/action_realmcheck.php:717
 msgid "Checking IP address resolution:"
 msgstr "Controllo la risoluzione dell'indirizzo IP"
 
-#: core/diag/RADIUSTestsUI.php:284 web/diag/action_realmcheck.php:706
+#: core/diag/RADIUSTestsUI.php:285 web/diag/action_realmcheck.php:723
 #, php-format
 msgid "At least one hostname could not be resolved!"
 msgstr "Almeno un nome host non può essere risolto!"
 
 #. print number of successfully retrieved SRV targets
-#: core/diag/RADIUSTestsUI.php:287 web/diag/action_realmcheck.php:709
+#: core/diag/RADIUSTestsUI.php:288 web/diag/action_realmcheck.php:726
 #, php-format
 msgid "%d IP addresses resolved."
 msgstr "risolto %d indirizzo IP"
 
-#: core/diag/RADIUSTestsUI.php:293 web/diag/action_realmcheck.php:719
+#: core/diag/RADIUSTestsUI.php:294 web/diag/action_realmcheck.php:736
 #, php-format
 msgid "Realm is <strong>%s</strong> "
 msgstr "Il realm è <strong>%s</strong> "
 
-#: core/diag/RADIUSTestsUI.php:296 web/diag/action_realmcheck.php:722
+#: core/diag/RADIUSTestsUI.php:297 web/diag/action_realmcheck.php:739
 msgid "with no DNS errors encountered. Congratulations!"
 msgstr "senza errori DNS. Congratulazioni!"
 
-#: core/diag/RADIUSTestsUI.php:298 web/diag/action_realmcheck.php:724
+#: core/diag/RADIUSTestsUI.php:299 web/diag/action_realmcheck.php:741
 msgid "but there were DNS errors! Check them!"
 msgstr "ma ci sono stati errori DNS! Controlla!"
 
-#: core/diag/RADIUSTestsUI.php:298 web/diag/action_realmcheck.php:724
+#: core/diag/RADIUSTestsUI.php:299 web/diag/action_realmcheck.php:741
 msgid ""
 "You should re-run the tests after fixing the errors; more errors might be "
 "uncovered at that point. The exact error causes are listed below."
@@ -681,35 +681,35 @@ msgstr ""
 "possono essere scoperti più errori. Le cause esatte di errore sono elencate "
 "di seguito."
 
-#: core/diag/RADIUSTestsUI.php:305 web/diag/action_realmcheck.php:731
+#: core/diag/RADIUSTestsUI.php:306 web/diag/action_realmcheck.php:748
 msgid "Hosts resolution failed!"
 msgstr "Risoluzione host fallita!"
 
-#: core/diag/RADIUSTestsUI.php:312 web/diag/action_realmcheck.php:644
+#: core/diag/RADIUSTestsUI.php:313 web/diag/action_realmcheck.php:661
 msgid "Dynamic discovery test is not configured"
 msgstr "Il test di ricerca dinamica non è configurato"
 
-#: core/diag/RADIUSTestsUI.php:314 web/diag/action_realmcheck.php:617
-#: web/diag/action_realmcheck.php:799 web/diag/show_realmcheck.php:136
+#: core/diag/RADIUSTestsUI.php:315 web/diag/action_realmcheck.php:634
+#: web/diag/action_realmcheck.php:817 web/diag/show_realmcheck.php:131
 msgid "Static connectivity tests"
 msgstr "Test di connettività statica"
 
-#: core/diag/RADIUSTestsUI.php:318 core/diag/RADIUSTestsUI.php:324
-#: web/diag/action_realmcheck.php:440 web/diag/action_realmcheck.php:446
-#: web/diag/action_realmcheck.php:452
+#: core/diag/RADIUSTestsUI.php:319 core/diag/RADIUSTestsUI.php:325
+#: web/diag/action_realmcheck.php:456 web/diag/action_realmcheck.php:462
+#: web/diag/action_realmcheck.php:468
 msgid "See the appropriate tab for details."
 msgstr "Vedi la scheda appropriata per i dettagli."
 
-#: core/diag/RADIUSTestsUI.php:321 web/diag/action_realmcheck.php:618
-#: web/diag/action_realmcheck.php:804 web/diag/show_realmcheck.php:140
+#: core/diag/RADIUSTestsUI.php:322 web/diag/action_realmcheck.php:635
+#: web/diag/action_realmcheck.php:822 web/diag/show_realmcheck.php:135
 msgid "Dynamic connectivity tests"
 msgstr "Test di connettività dinamica"
 
-#: core/diag/RADIUSTestsUI.php:335 web/diag/action_realmcheck.php:824
+#: core/diag/RADIUSTestsUI.php:336 web/diag/action_realmcheck.php:842
 msgid "STATIC connectivity tests"
 msgstr "test di connettività STATICA"
 
-#: core/diag/RADIUSTestsUI.php:337 web/diag/action_realmcheck.php:826
+#: core/diag/RADIUSTestsUI.php:338 web/diag/action_realmcheck.php:844
 msgid ""
 "This check sends a request for the realm through various entry points of the "
 "roaming consortium infrastructure. The request will contain the 'Operator-"
@@ -726,119 +726,119 @@ msgstr ""
 "quindi il risultato atteso è di ottenere un Access-Reject dopo aver "
 "completato una conversazione EAP."
 
-#: core/diag/RADIUSTestsUI.php:343
+#: core/diag/RADIUSTestsUI.php:344
 #, php-format
 msgid "Testing from: <strong>%s"
 msgstr "Testando da: <strong>%s"
 
-#: core/diag/RADIUSTestsUI.php:350 web/diag/action_realmcheck.php:173
+#: core/diag/RADIUSTestsUI.php:351 web/diag/action_realmcheck.php:171
 msgid "Connected to undetermined server"
 msgstr "Connesso a un server non determinato"
 
-#: core/diag/RADIUSTestsUI.php:350 core/diag/RADIUSTestsUI.php:525
-#: web/diag/action_realmcheck.php:286 web/diag/action_realmcheck.php:404
-#: web/diag/action_realmcheck.php:424 web/diag/action_realmcheck.php:497
+#: core/diag/RADIUSTestsUI.php:351 core/diag/RADIUSTestsUI.php:537
+#: web/diag/action_realmcheck.php:302 web/diag/action_realmcheck.php:420
+#: web/diag/action_realmcheck.php:440 web/diag/action_realmcheck.php:513
 #, php-format
 msgid "elapsed time: %sms."
 msgstr "tempo stimato: %sms"
 
-#: core/diag/RADIUSTestsUI.php:367 web/diag/action_realmcheck.php:415
-#: web/diag/action_realmcheck.php:485
+#: core/diag/RADIUSTestsUI.php:368 web/diag/action_realmcheck.php:431
+#: web/diag/action_realmcheck.php:501
 msgid "Extensions"
 msgstr "Estensioni"
 
-#: core/diag/RADIUSTestsUI.php:375 web/diag/action_realmcheck.php:416
+#: core/diag/RADIUSTestsUI.php:376 web/diag/action_realmcheck.php:432
 msgid "show server certificate details"
 msgstr "Visualizza dettagli del certificato server"
 
-#: core/diag/RADIUSTestsUI.php:389 web/diag/action_realmcheck.php:904
+#: core/diag/RADIUSTestsUI.php:390 web/diag/action_realmcheck.php:922
 msgid "Checking server handshake..."
 msgstr "verifico l'handshake del server...."
 
-#: core/diag/RADIUSTestsUI.php:405 web/diag/action_realmcheck.php:917
+#: core/diag/RADIUSTestsUI.php:406 web/diag/action_realmcheck.php:935
 msgid "supported TLS protocols: "
 msgstr "protocolli TLS supportati:"
 
-#: core/diag/RADIUSTestsUI.php:408 web/diag/action_realmcheck.php:920
+#: core/diag/RADIUSTestsUI.php:409 web/diag/action_realmcheck.php:938
 msgid "not supported: "
 msgstr "non supportato:"
 
-#: core/diag/RADIUSTestsUI.php:450 web/diag/action_realmcheck.php:129
-#: web/diag/show_realmcheck.php:63
+#: core/diag/RADIUSTestsUI.php:451 web/diag/action_realmcheck.php:127
+#: web/diag/show_realmcheck.php:58
 msgid "more"
 msgstr "di più"
 
-#: core/diag/RADIUSTestsUI.php:454 core/diag/RADIUSTestsUI.php:546
+#: core/diag/RADIUSTestsUI.php:458
 msgid "Test failed"
 msgstr "Test fallito"
 
-#: core/diag/RADIUSTestsUI.php:481
+#: core/diag/RADIUSTestsUI.php:486
+msgid "These tests were skipped because of previous errors."
+msgstr "Questi test sono stati saltati a causa di errori precedenti."
+
+#: core/diag/RADIUSTestsUI.php:493
 msgid "Client certificate"
 msgstr "Certificato client"
 
-#: core/diag/RADIUSTestsUI.php:492 web/diag/action_realmcheck.php:120
+#: core/diag/RADIUSTestsUI.php:504 web/diag/action_realmcheck.php:118
 msgid "expected result: "
 msgstr "risultato atteso: "
 
-#: core/diag/RADIUSTestsUI.php:495 web/diag/action_realmcheck.php:283
+#: core/diag/RADIUSTestsUI.php:507 web/diag/action_realmcheck.php:299
 msgid "this test was skipped - no appropriate client certificate"
 msgstr "questo test è stato saltato - nessun certificato client appropriato"
 
-#: core/diag/RADIUSTestsUI.php:505 web/diag/action_realmcheck.php:121
+#: core/diag/RADIUSTestsUI.php:517 web/diag/action_realmcheck.php:119
 msgid "Server accepted this client certificate"
 msgstr "Il server ha accettato questo certificato client"
 
-#: core/diag/RADIUSTestsUI.php:508 web/diag/action_realmcheck.php:126
+#: core/diag/RADIUSTestsUI.php:520 web/diag/action_realmcheck.php:124
 msgid "You should update your list of accredited CAs"
 msgstr "Si prega di aggiornare la lista delle CA accreditate"
 
-#: core/diag/RADIUSTestsUI.php:510 web/diag/action_realmcheck.php:127
+#: core/diag/RADIUSTestsUI.php:522 web/diag/action_realmcheck.php:125
 msgid "Get it from here."
 msgstr "Scaricalo da qui."
 
-#: core/diag/RADIUSTestsUI.php:512 web/diag/action_realmcheck.php:124
+#: core/diag/RADIUSTestsUI.php:524 web/diag/action_realmcheck.php:122
 msgid "Server did not accept this client certificate - reason"
 msgstr "Il server non accetta il certificato del client - motivo:"
 
-#: core/diag/RADIUSTestsUI.php:518 web/diag/action_realmcheck.php:122
+#: core/diag/RADIUSTestsUI.php:530 web/diag/action_realmcheck.php:120
 msgid "Server accepted this client certificate, but should not have"
 msgstr ""
 "Il server ha accettato questo certificato client, ma non avrebbe dovuto"
 
-#: core/diag/RADIUSTestsUI.php:521 web/diag/action_realmcheck.php:123
+#: core/diag/RADIUSTestsUI.php:533 web/diag/action_realmcheck.php:121
 msgid "Server did not accept this client certificate"
 msgstr "Il server non accetta il certificato del client"
 
-#: core/diag/RADIUSTestsUI.php:529 web/diag/action_realmcheck.php:125
+#: core/diag/RADIUSTestsUI.php:541 web/diag/action_realmcheck.php:123
 msgid "Rest of tests for this CA skipped"
 msgstr "Saltati gli altri test per questa CA"
 
-#: core/diag/RADIUSTestsUI.php:558
-msgid "These tests were skipped because of previous errors."
-msgstr "Questi test sono stati saltati a causa di errori precedenti."
-
-#: core/diag/RADIUSTestsUI.php:569 web/diag/action_realmcheck.php:889
+#: core/diag/RADIUSTestsUI.php:578 web/diag/action_realmcheck.php:907
 msgid "DYNAMIC connectivity tests"
 msgstr "Test di connettività DINAMICA"
 
-#: core/diag/RADIUSTestsUI.php:578 web/diag/action_realmcheck.php:903
+#: core/diag/RADIUSTestsUI.php:587 web/diag/action_realmcheck.php:921
 msgid "Some errors were found during the tests, see below"
 msgstr "Gli errori, riportati sotto, sono stati riscontrati durante i tests."
 
-#: core/diag/RADIUSTestsUI.php:584 web/diag/action_realmcheck.php:903
+#: core/diag/RADIUSTestsUI.php:593 web/diag/action_realmcheck.php:921
 msgid "All tests passed, congratulations!"
 msgstr "Tutti i test hanno avuto esito positivo , congratulazioni!"
 
-#: core/diag/RADIUSTestsUI.php:586 web/diag/action_realmcheck.php:131
-#: web/diag/action_realmcheck.php:904 web/diag/show_realmcheck.php:61
+#: core/diag/RADIUSTestsUI.php:595 web/diag/action_realmcheck.php:129
+#: web/diag/action_realmcheck.php:922 web/diag/show_realmcheck.php:56
 msgid "Show detailed information for all tests"
 msgstr "Visualizza informazioni dettagliate per tutti i test"
 
-#: core/diag/RADIUSTestsUI.php:590
+#: core/diag/RADIUSTestsUI.php:599
 msgid "Checking if certificates from CAs are accepted..."
 msgstr "Verifico se i certificati delle CA sono accettati..."
 
-#: core/diag/RADIUSTestsUI.php:590 web/diag/action_realmcheck.php:955
+#: core/diag/RADIUSTestsUI.php:599 web/diag/action_realmcheck.php:973
 msgid ""
 "A few client certificates will be tested to check if servers are resistant "
 "to some certificate problems."
@@ -1152,11 +1152,11 @@ msgstr ""
 "che tu possa fare per risolvere questo problema localmente. Per favore sii "
 "paziente e riprova in un secondo momento."
 
-#: web/skins/modern/diag/diag.php:82
+#: web/skins/modern/diag/diag.php:76
 msgid "Diagnostics site"
 msgstr "Sito di diagnostica"
 
-#: web/skins/modern/diag/diag.php:85
+#: web/skins/modern/diag/diag.php:79
 msgid ""
 "The diagnostics system will do its best to identify and resolve your "
 "problems!"
@@ -1164,34 +1164,34 @@ msgstr ""
 "Il sistema diagnostico farà del suo meglio per identificare e risolvere i "
 "tuoi problemi!"
 
-#: web/skins/modern/diag/diag.php:85
+#: web/skins/modern/diag/diag.php:79
 msgid ""
 "Please help the system by answering the questions as precisely as possible."
 msgstr ""
 "Per favore, aiuta il sistema rispondendo alle domande nel modo più preciso "
 "possibile."
 
-#: web/skins/modern/diag/diag.php:85
+#: web/skins/modern/diag/diag.php:79
 msgid "Are you a"
 msgstr "Sei un"
 
-#: web/skins/modern/diag/diag.php:86
+#: web/skins/modern/diag/diag.php:80
 msgid "end-user"
 msgstr "utente finale"
 
-#: web/skins/modern/diag/diag.php:86 web/diag/adminQuery.php:152
+#: web/skins/modern/diag/diag.php:80 web/diag/adminQuery.php:137
 msgid "or"
 msgstr "o"
 
-#: web/skins/modern/diag/diag.php:87
+#: web/skins/modern/diag/diag.php:81
 msgid "eduroam administrator"
 msgstr "amministratore eduroam"
 
-#: web/skins/modern/diag/diag.php:90
+#: web/skins/modern/diag/diag.php:84
 msgid "Tools for End Users"
 msgstr "Strumenti per utenti finali"
 
-#: web/skins/modern/diag/diag.php:93
+#: web/skins/modern/diag/diag.php:87
 msgid ""
 "To resolve your problem a real-time diagnostics for your realm must be "
 "performed."
@@ -1199,7 +1199,7 @@ msgstr ""
 "Per risolvere il tuo problema, devi eseguire una diagnostica in tempo reale "
 "per il tuo realm."
 
-#: web/skins/modern/diag/diag.php:97
+#: web/skins/modern/diag/diag.php:91
 msgid ""
 "The system needs some information on your home institution - issuer of your "
 "account"
@@ -1207,7 +1207,7 @@ msgstr ""
 "Il sistema necessita di alcune informazioni sull'organizzazione di "
 "appartenenza - emittente del tuo account"
 
-#: web/skins/modern/diag/diag.php:98
+#: web/skins/modern/diag/diag.php:92
 msgid ""
 "What is the realm part of your user account (the part behind the @ of 'your."
 "username@<strong>realm.tld</strong>'):"
@@ -1215,20 +1215,20 @@ msgstr ""
 "Qual è la parte realm del tuo account utente (la parte dietro la @ di 'tuo."
 "nomeutente@<strong>realm.tld</strong>'):"
 
-#: web/skins/modern/diag/diag.php:102
+#: web/skins/modern/diag/diag.php:96
 msgid "alternatively"
 msgstr "alternativamente"
 
-#: web/skins/modern/diag/diag.php:103
+#: web/skins/modern/diag/diag.php:97
 msgid "You can select your home institution from the following list"
 msgstr ""
 "Puoi selezionare la tua organizzazione di appartenenza dalla seguente lista"
 
-#: web/skins/modern/diag/diag.php:105
+#: web/skins/modern/diag/diag.php:99
 msgid "Click to select your country/region and organisation"
 msgstr "Clicca per selezionare il tuo paese/regione e la tua organizzazione"
 
-#: web/skins/modern/diag/diag.php:112
+#: web/skins/modern/diag/diag.php:106
 msgid ""
 "Optionally, to improve tests, you can provide information on your current "
 "location"
@@ -1236,51 +1236,51 @@ msgstr ""
 "Facoltativamente, per migliorare i test, puoi fornire informazioni sulla tua "
 "posizione attuale"
 
-#: web/skins/modern/diag/diag.php:114
+#: web/skins/modern/diag/diag.php:108
 msgid "Click to select a location in which you have an eduroam problem"
 msgstr ""
 "Fai clic per selezionare una posizione in cui hai un problema con eduroam"
 
-#: web/skins/modern/diag/diag.php:121 web/skins/modern/diag/js/diag_js.php:120
+#: web/skins/modern/diag/diag.php:115 web/skins/modern/diag/js/diag_js.php:120
 msgid "Testing realm"
 msgstr "Sto testando il realm"
 
-#: web/skins/modern/diag/diag.php:122
+#: web/skins/modern/diag/diag.php:116
 msgid "First stage completed."
 msgstr "Primo stadio completato."
 
-#: web/skins/modern/diag/diag.php:127
+#: web/skins/modern/diag/diag.php:121
 msgid "To narrow down the problem, please answer the following few questions."
 msgstr "Per circoscrivere il problema, rispondi alle seguenti domande."
 
-#: web/skins/modern/diag/diag.php:132
+#: web/skins/modern/diag/diag.php:126
 msgid "Run tests"
 msgstr "Esegui i test"
 
-#: web/skins/modern/diag/diag.php:137
+#: web/skins/modern/diag/diag.php:131
 msgid "Tools for eduroam admins"
 msgstr "Strumenti per amministratori eduroam"
 
-#: web/skins/modern/diag/diag.php:146
+#: web/skins/modern/diag/diag.php:140
 msgid "What is the nature of the problem?"
 msgstr "Qual è la natura del problema?"
 
-#: web/skins/modern/diag/diag.php:148
+#: web/skins/modern/diag/diag.php:142
 msgid "I suspect a technical problem at a particular IdP"
 msgstr "Sospetto un problema tecnico su un particolare IdP"
 
-#: web/skins/modern/diag/diag.php:150
+#: web/skins/modern/diag/diag.php:144
 msgid "I want to report abuse of network resources by a roaming user"
 msgstr ""
 "Voglio segnalare un abuso delle risorse di rete da parte di un utente in "
 "roaming"
 
-#: web/skins/modern/diag/diag.php:152
+#: web/skins/modern/diag/diag.php:146
 msgid "I suspect a technical problem for one of my users at a particular SP"
 msgstr ""
 "Sospetto un problema tecnico per uno dei miei utenti su un determinato SP"
 
-#: web/skins/modern/diag/diag.php:160
+#: web/skins/modern/diag/diag.php:154
 msgid ""
 "This service is available only for authenticated users being an institution "
 "administrator."
@@ -1288,24 +1288,24 @@ msgstr ""
 "Questo servizio è disponibile solo per gli utenti autenticati che ricoprono "
 "il ruolo di amministratore dell'organizzazione."
 
-#: web/skins/modern/diag/diag.php:162
+#: web/skins/modern/diag/diag.php:156
 msgid "This service is for authenticated admins only."
 msgstr "Questo servizio è solamente per gli amministratori autorizzati."
 
-#: web/skins/modern/diag/diag.php:164
+#: web/skins/modern/diag/diag.php:158
 msgid "eduroam® admin access is needed"
 msgstr "è necessario un accesso amministrativo eduroam®"
 
-#: web/skins/modern/diag/diag.php:243 web/skins/modern/diag/diag.php:317
+#: web/skins/modern/diag/diag.php:242 web/skins/modern/diag/diag.php:316
 msgid "Fetching institutions list"
 msgstr "Sto recuperando la lista delle organizzazioni"
 
-#: web/skins/modern/diag/diag.php:261 web/skins/modern/diag/diag.php:335
+#: web/skins/modern/diag/diag.php:260 web/skins/modern/diag/diag.php:334
 #: web/skins/modern/diag/js/diag_js.php:49
 msgid "Select institution:"
 msgstr "Seleziona l'organizzazione:"
 
-#: web/skins/modern/diag/diag.php:282
+#: web/skins/modern/diag/diag.php:281
 msgid ""
 "The database does not contain the information needed to help you in realm "
 "selection for this country. You have to provide the realm you are interested "
@@ -1315,7 +1315,7 @@ msgstr ""
 "selezione dei realm per questo paese. Devi fornire il realm a cui sei "
 "interessato."
 
-#: web/skins/modern/diag/diag.php:291
+#: web/skins/modern/diag/diag.php:290
 msgid ""
 "Can not search in database. You have to provide the realm you are interested "
 "in."
@@ -1323,35 +1323,35 @@ msgstr ""
 "Impossibile eseguire la ricerca nel database. Devi fornire il realm a cui "
 "sei interessato."
 
-#: web/skins/modern/diag/diag.php:307
+#: web/skins/modern/diag/diag.php:306
 msgid "Check if this realm is registered"
 msgstr "Controlla se questo realm è registrato"
 
-#: web/skins/modern/diag/diag.php:309 web/diag/adminQuery.php:83
+#: web/skins/modern/diag/diag.php:308 web/diag/adminQuery.php:69
 msgid "Check this realm"
 msgstr "Controlla questo realm"
 
-#: web/skins/modern/diag/diag.php:358
+#: web/skins/modern/diag/diag.php:357
 msgid "Other location"
 msgstr "Altra posizione"
 
-#: web/skins/modern/diag/diag.php:392
+#: web/skins/modern/diag/diag.php:391
 msgid "Fetching realms list"
 msgstr "Sto recuperando la lista dei realm"
 
-#: web/skins/modern/diag/diag.php:405
+#: web/skins/modern/diag/diag.php:404
 msgid "Check realm(s):"
 msgstr "Verifica il/i realm:"
 
-#: web/skins/modern/diag/diag.php:418 web/skins/modern/diag/diag.php:424
+#: web/skins/modern/diag/diag.php:417 web/skins/modern/diag/diag.php:423
 msgid "Realm:"
 msgstr "Realm:"
 
-#: web/skins/modern/diag/diag.php:424
+#: web/skins/modern/diag/diag.php:423
 msgid "no realm found"
 msgstr "nessun realm trovato"
 
-#: web/skins/modern/diag/diag.php:425
+#: web/skins/modern/diag/diag.php:424
 msgid ""
 "it is not possible to test this institution realms, try to enter a realm in "
 "the field above"
@@ -1359,123 +1359,123 @@ msgstr ""
 "Non è possibile testare i domini di questa organizzazione, prova ad inseire "
 "un dominio nel campo sopra"
 
-#: web/skins/modern/diag/diag.php:484 web/skins/modern/diag/diag.php:545
+#: web/skins/modern/diag/diag.php:483 web/skins/modern/diag/diag.php:544
 msgid "Running realm tests"
 msgstr "Esecuzione dei test sul realm"
 
-#: web/skins/modern/diag/diag.php:593
+#: web/skins/modern/diag/diag.php:592
 msgid "Diagnostics results for selected realms"
 msgstr "Risultato diagnostico per i realm selezionati"
 
-#: web/skins/modern/diag/diag.php:594
+#: web/skins/modern/diag/diag.php:593
 msgid "An unknown problem occurred"
 msgstr "Si è verificato un problema sconosciuto"
 
-#: web/skins/modern/diag/diag.php:597
+#: web/skins/modern/diag/diag.php:596
 msgid "This test includes checking of the following realm"
 msgstr "Questo test include il controllo del seguente realm"
 
-#: web/skins/modern/diag/diag.php:599
+#: web/skins/modern/diag/diag.php:598
 msgid "This test includes checking of the following realms"
 msgstr "Questo test include il controllo dei seguenti realm"
 
-#: web/skins/modern/diag/diag.php:609
+#: web/skins/modern/diag/diag.php:608
 msgid "You should report this to"
 msgstr "Dovresti segnalarlo a"
 
-#: web/skins/modern/diag/diag.php:677
+#: web/skins/modern/diag/diag.php:676
 msgid "eduroam admin report submission"
 msgstr "Richiesta segnalazione di admin eduroam"
 
-#: web/skins/modern/diag/diag.php:680
+#: web/skins/modern/diag/diag.php:679
 msgid "SP contacting IdP due to technical problems or abuse"
 msgstr "SP che contatta l'IdP a causa di problemi tecnici o abuso"
 
-#: web/skins/modern/diag/diag.php:682 web/skins/modern/diag/diag.php:706
+#: web/skins/modern/diag/diag.php:681 web/skins/modern/diag/diag.php:705
 msgid "Reason"
 msgstr "Motivo"
 
-#: web/skins/modern/diag/diag.php:683 web/skins/modern/diag/diag.php:710
+#: web/skins/modern/diag/diag.php:682 web/skins/modern/diag/diag.php:709
 msgid "Event's timestamp"
 msgstr "Timestamp dell'evento"
 
-#: web/skins/modern/diag/diag.php:684 web/skins/modern/diag/diag.php:711
+#: web/skins/modern/diag/diag.php:683 web/skins/modern/diag/diag.php:710
 msgid "Calling-Station-Id"
 msgstr "Calling-Station-Id"
 
-#: web/skins/modern/diag/diag.php:685 web/skins/modern/diag/diag.php:712
+#: web/skins/modern/diag/diag.php:684 web/skins/modern/diag/diag.php:711
 msgid "Additional description"
 msgstr "Ulteriore descrizione"
 
-#: web/skins/modern/diag/diag.php:686
+#: web/skins/modern/diag/diag.php:685
 msgid "An email to contact the reporter"
 msgstr "Un'e-mail per contattare l'autore della segnalazione"
 
-#: web/skins/modern/diag/diag.php:687
+#: web/skins/modern/diag/diag.php:686
 msgid "Test result"
 msgstr "Risultato del test"
 
-#: web/skins/modern/diag/diag.php:689 web/diag/adminQuery.php:261
+#: web/skins/modern/diag/diag.php:688
 msgid "failure"
 msgstr "fallito"
 
-#: web/skins/modern/diag/diag.php:691 web/diag/adminQuery.php:259
+#: web/skins/modern/diag/diag.php:690
 msgid "success"
 msgstr "successo"
 
-#: web/skins/modern/diag/diag.php:694
+#: web/skins/modern/diag/diag.php:693
 msgid "Test URL"
 msgstr "URL di test"
 
-#: web/skins/modern/diag/diag.php:695
+#: web/skins/modern/diag/diag.php:694
 msgid "Email to IdP administrators "
 msgstr "Email agli amministratori dell'IdP"
 
-#: web/skins/modern/diag/diag.php:697
+#: web/skins/modern/diag/diag.php:696
 msgid "send successfully"
 msgstr "inviare con successo"
 
-#: web/skins/modern/diag/diag.php:699
+#: web/skins/modern/diag/diag.php:698
 msgid "not sent - failure while sending"
 msgstr "non inviato - errore durante l'invio"
 
-#: web/skins/modern/diag/diag.php:704
+#: web/skins/modern/diag/diag.php:703
 msgid "IdP contacting SP due to technical problems or abuse"
 msgstr "IdP che contatta l'SP a causa di problemi tecnici o di abuso"
 
-#: web/skins/modern/diag/diag.php:707
+#: web/skins/modern/diag/diag.php:706
 msgid "SP's Operator-Name"
 msgstr "Operator-Name dell'SP"
 
-#: web/skins/modern/diag/diag.php:708
+#: web/skins/modern/diag/diag.php:707
 msgid "User's outer ID"
 msgstr "ID esterna dell'utente"
 
-#: web/skins/modern/diag/diag.php:709
+#: web/skins/modern/diag/diag.php:708
 msgid "IdP email"
 msgstr "Email dell'IdP"
 
-#: web/skins/modern/diag/diag.php:713
+#: web/skins/modern/diag/diag.php:712
 msgid "How to contact the user"
 msgstr "Come contattare l'utente"
 
-#: web/skins/modern/diag/diag.php:744
+#: web/skins/modern/diag/diag.php:743
 msgid "Wrong format of realm"
 msgstr "Formato del realm errato"
 
-#: web/skins/modern/diag/diag.php:758 web/skins/modern/diag/diag.php:780
+#: web/skins/modern/diag/diag.php:757 web/skins/modern/diag/diag.php:779
 msgid "Wrong format of email"
 msgstr "Formato email errato"
 
-#: web/skins/modern/diag/diag.php:771
+#: web/skins/modern/diag/diag.php:770
 msgid "MAC address is incomplete"
 msgstr "L'indirizzo MAC è incompleto"
 
-#: web/skins/modern/diag/diag.php:789
+#: web/skins/modern/diag/diag.php:788
 msgid "Wrong format of outer ID"
 msgstr "Formato errato dell'ID esterno"
 
-#: web/skins/modern/diag/diag.php:798
+#: web/skins/modern/diag/diag.php:797
 msgid "Wrong string given as OperatorName"
 msgstr "Stringa errata fornita come OperatorName"
 
@@ -1504,128 +1504,128 @@ msgstr "STATICO"
 msgid "DYNAMIC"
 msgstr "DINAMICO"
 
-#: web/diag/action_realmcheck.php:119
+#: web/diag/action_realmcheck.php:117
 msgid "Client certificate:"
 msgstr "Certificato client:"
 
-#: web/diag/action_realmcheck.php:136
+#: web/diag/action_realmcheck.php:134
 msgid "Connection timeout"
 msgstr "Timeout della connessione"
 
-#: web/diag/action_realmcheck.php:139 web/skins/modern/diag/js/diag_js.php:35
+#: web/diag/action_realmcheck.php:137 web/skins/modern/diag/js/diag_js.php:35
 msgid "No RADIUS exchange possible."
 msgstr "Non è possibile effettuare uno scambio RADIUS."
 
-#: web/diag/action_realmcheck.php:153
+#: web/diag/action_realmcheck.php:151
 msgid "Subject"
 msgstr "Oggetto"
 
-#: web/diag/action_realmcheck.php:154
+#: web/diag/action_realmcheck.php:152
 msgid "Issuer"
 msgstr "Emittente"
 
-#: web/diag/action_realmcheck.php:155
+#: web/diag/action_realmcheck.php:153
 msgid "Valid to"
 msgstr "Valido fino a"
 
-#: web/diag/action_realmcheck.php:156
+#: web/diag/action_realmcheck.php:154
 msgid "SubjectAltName"
 msgstr "SubjectAltName"
 
-#: web/diag/action_realmcheck.php:157
+#: web/diag/action_realmcheck.php:155
 msgid "Certificate policies"
 msgstr "Politiche sul certificato"
 
-#: web/diag/action_realmcheck.php:158
+#: web/diag/action_realmcheck.php:156
 msgid "crlDistributionPoint"
 msgstr "crlDistributionPoint"
 
-#: web/diag/action_realmcheck.php:159
+#: web/diag/action_realmcheck.php:157
 msgid "authorityInfoAccess"
 msgstr "authorityInfoAccess"
 
-#: web/diag/action_realmcheck.php:160 web/diag/action_realmcheck.php:172
+#: web/diag/action_realmcheck.php:158 web/diag/action_realmcheck.php:170
 msgid "Public key length"
 msgstr "Lunghezza della chiave pubblica"
 
-#: web/diag/action_realmcheck.php:161 web/diag/show_realmcheck.php:62
+#: web/diag/action_realmcheck.php:159 web/diag/show_realmcheck.php:57
 msgid "Hide detailed information for all tests"
 msgstr "Nascondi informazioni dettagliate per tutti i test"
 
-#: web/diag/action_realmcheck.php:226
+#: web/diag/action_realmcheck.php:224
 msgid "Some required input is missing!"
 msgstr "Alcuni campi mancanti!"
 
-#: web/diag/action_realmcheck.php:473
+#: web/diag/action_realmcheck.php:489
 msgid "Server certificate details:"
 msgstr "Dettagli del certificato server"
 
-#: web/diag/action_realmcheck.php:611 web/diag/show_realmcheck.php:127
+#: web/diag/action_realmcheck.php:628 web/diag/show_realmcheck.php:122
 #, php-format
 msgid "Realm testing for: %s"
 msgstr "Test del realm per: %s"
 
-#: web/diag/action_realmcheck.php:619 web/diag/action_realmcheck.php:810
-#: web/diag/action_realmcheck.php:891
+#: web/diag/action_realmcheck.php:636 web/diag/action_realmcheck.php:828
+#: web/diag/action_realmcheck.php:909
 msgid "OpenRoaming connectivity tests"
 msgstr "Test di connettività OpenRoaming"
 
-#: web/diag/action_realmcheck.php:620
+#: web/diag/action_realmcheck.php:637
 msgid "Live login tests"
 msgstr "Test di login live"
 
-#: web/diag/action_realmcheck.php:639
+#: web/diag/action_realmcheck.php:656
 msgid "OpenRoaming DNS checks"
 msgstr "Controlli DNS OpenRoaming"
 
-#: web/diag/action_realmcheck.php:646
+#: web/diag/action_realmcheck.php:663
 msgid "OpenRoaming connectivity test is not configured"
 msgstr "Il test di connettività OpenRoaming non è configurato"
 
-#: web/diag/action_realmcheck.php:670
+#: web/diag/action_realmcheck.php:687
 msgid "No issues found."
 msgstr "Nessun problema riscontrato"
 
-#: web/diag/action_realmcheck.php:687
+#: web/diag/action_realmcheck.php:704
 #, php-format
 msgid "At least one SRV with invalid content found!"
 msgstr "È stato trovato almeno un SRV con contenuti non validi!"
 
-#: web/diag/action_realmcheck.php:821 web/diag/show_realmcheck.php:152
+#: web/diag/action_realmcheck.php:839 web/diag/show_realmcheck.php:147
 msgid "Repeat static connectivity tests"
 msgstr "Ripeti il test di connettività statico"
 
-#: web/diag/action_realmcheck.php:830 web/diag/action_realmcheck.php:1008
+#: web/diag/action_realmcheck.php:848 web/diag/action_realmcheck.php:1028
 #, php-format
 msgid "Testing from: %s"
 msgstr "Testing da: %s"
 
-#: web/diag/action_realmcheck.php:835 web/diag/action_realmcheck.php:928
-#: web/diag/action_realmcheck.php:945
+#: web/diag/action_realmcheck.php:853 web/diag/action_realmcheck.php:946
+#: web/diag/action_realmcheck.php:963
 msgid "testing..."
 msgstr "testing..."
 
-#: web/diag/action_realmcheck.php:873 web/diag/show_realmcheck.php:163
+#: web/diag/action_realmcheck.php:891 web/diag/show_realmcheck.php:158
 msgid "Repeat dynamic connectivity tests"
 msgstr "Ripeti test di connettività dinamico"
 
-#: web/diag/action_realmcheck.php:875
+#: web/diag/action_realmcheck.php:893
 msgid "Repeat OpenRoaming connectivity tests"
 msgstr "Ripetere i test di connettività OpenRoaming"
 
-#: web/diag/action_realmcheck.php:948
+#: web/diag/action_realmcheck.php:966
 msgid "not implemented yet"
 msgstr "non ancora implementato"
 
-#: web/diag/action_realmcheck.php:955
+#: web/diag/action_realmcheck.php:973
 msgid "Checking if certificates from  CAs are accepted..."
 msgstr "verifico se il certificato appartiene  CAs accettate"
 
-#: web/diag/action_realmcheck.php:969
+#: web/diag/action_realmcheck.php:987
 msgid "Live login test"
 msgstr "Test di login in tempo reale"
 
-#: web/diag/action_realmcheck.php:982
+#: web/diag/action_realmcheck.php:1000
 msgid ""
 "If you enter an existing login credential here, you can test the actual "
 "authentication from various checkpoints all over the world."
@@ -1633,7 +1633,7 @@ msgstr ""
 "Se si inseriscono qui delle credenziali di accesso esistenti, si può testare "
 "l'effettiva autenticazione da vari punti di controllo in tutto il mondo."
 
-#: web/diag/action_realmcheck.php:983
+#: web/diag/action_realmcheck.php:1001
 msgid ""
 "The test will use all EAP types you have set in your profile information to "
 "check whether the right CAs and server names are used, and of course whether "
@@ -1646,7 +1646,7 @@ msgstr ""
 "effettivamente funzionato. Se hai configurato un ID esterno anonimo, il test "
 "userà quello."
 
-#: web/diag/action_realmcheck.php:984
+#: web/diag/action_realmcheck.php:1002
 msgid ""
 "Note: the tool purposefully does not offer you to save these credentials, "
 "and they will never be saved in any way on the server side. Please use only "
@@ -1658,56 +1658,56 @@ msgstr ""
 "<strong>account temporanei di test</strong> qui; account di test "
 "permanentemente validi e diffusi sono considerati dannosi!"
 
-#: web/diag/action_realmcheck.php:992
+#: web/diag/action_realmcheck.php:1010
 msgid "Password-based EAP types"
 msgstr "Tipi EAP basati sulla password"
 
-#: web/diag/action_realmcheck.php:993
+#: web/diag/action_realmcheck.php:1011
 msgid "Real (inner) username:"
 msgstr "Real (inner) username:"
 
-#: web/diag/action_realmcheck.php:994
+#: web/diag/action_realmcheck.php:1012
 msgid "Anonymous outer ID (optional):"
 msgstr "Anonymous outer ID (optional):"
 
-#: web/diag/action_realmcheck.php:995
+#: web/diag/action_realmcheck.php:1013
 msgid "Password:"
 msgstr "Password:"
 
-#: web/diag/action_realmcheck.php:999
+#: web/diag/action_realmcheck.php:1017
 msgid "Certificate-based EAP types"
 msgstr "Tipi EAP basati sul certificato"
 
-#: web/diag/action_realmcheck.php:1000
+#: web/diag/action_realmcheck.php:1018
 msgid "Certificate file (.p12 or .pfx):"
 msgstr " file  certificato(.p12 or .pfx):"
 
-#: web/diag/action_realmcheck.php:1001
+#: web/diag/action_realmcheck.php:1019
 msgid "Certificate password, if any:"
 msgstr "password del certificato, se definita:"
 
-#: web/diag/action_realmcheck.php:1002
+#: web/diag/action_realmcheck.php:1020
 msgid "Username, if different from certificate Subject:"
 msgstr "Username, se differente dal Subject del certificato"
 
-#: web/diag/action_realmcheck.php:1004
+#: web/diag/action_realmcheck.php:1022
 msgid "Submit credentials"
 msgstr "Invia le credenziali"
 
-#: web/diag/action_realmcheck.php:1026
+#: web/diag/action_realmcheck.php:1046
 #, php-format
 msgid "Return to %s administrator area"
 msgstr "Ritorna all'area amministratore %s"
 
-#: web/diag/adminQuery.php:35
+#: web/diag/adminQuery.php:34
 msgid "I suspect a Technical Problem with the IdP"
 msgstr "Sospetto un problema tecnico con l'IdP"
 
-#: web/diag/adminQuery.php:36
+#: web/diag/adminQuery.php:35
 msgid "A user from this IdP has allegedly infringed copyrights"
 msgstr "Un utente di questo IdP ha presumibilmente violato il diritto d'autore"
 
-#: web/diag/adminQuery.php:37
+#: web/diag/adminQuery.php:36
 msgid ""
 "A user from this IdP has conducted malicious network operations (spam, "
 "DDoS, ...)"
@@ -1715,85 +1715,85 @@ msgstr ""
 "Un utente di questo IdP ha condotto operazioni di rete dannose (spam, "
 "DDoS, ...)"
 
-#: web/diag/adminQuery.php:40
+#: web/diag/adminQuery.php:39
 msgid ""
 "User claims connectivity problems but has been authenticated successfully"
 msgstr ""
 "L'utente sostiene di avere problemi di connettività ma è stato autenticato "
 "con successo"
 
-#: web/diag/adminQuery.php:41
+#: web/diag/adminQuery.php:40
 msgid "User claims that mandatory open port is not open"
 msgstr ""
 "L'utente sostiene che una porta obbligatoriamente aperta in realtà non lo è"
 
-#: web/diag/adminQuery.php:75 web/diag/adminQuery.php:131
+#: web/diag/adminQuery.php:61 web/diag/adminQuery.php:116
 msgid "Select your problem"
 msgstr "Seleziona il tuo problema"
 
-#: web/diag/adminQuery.php:79
+#: web/diag/adminQuery.php:65
 msgid "What is the realm of the IdP in question?"
 msgstr "Quel'è il realm dell'IdP in questione?"
 
-#: web/diag/adminQuery.php:89
+#: web/diag/adminQuery.php:75
 msgid "Do you prefer to use a specific outer identity for diagnostics test?"
 msgstr ""
 "Preferisci utilizzare un'identità esterna specifica per i test diagnostici?"
 
-#: web/diag/adminQuery.php:93 web/diag/adminQuery.php:160
+#: web/diag/adminQuery.php:79 web/diag/adminQuery.php:145
 msgid "What is the authentication timestamp of the user session in question?"
 msgstr ""
 "Qual è il timestamp di autenticazione della sessione utente in questione?"
 
-#: web/diag/adminQuery.php:99 web/diag/adminQuery.php:167
+#: web/diag/adminQuery.php:85 web/diag/adminQuery.php:152
 msgid "What is the MAC address of the user session in question?"
 msgstr "Qual è l'indirizzo MAC della sessione utente in questione?"
 
-#: web/diag/adminQuery.php:103
+#: web/diag/adminQuery.php:89
 msgid "Additional comments"
 msgstr "Ulteriori commenti"
 
-#: web/diag/adminQuery.php:107
+#: web/diag/adminQuery.php:93
 msgid "Please specify an email address on which the IdP can contact you"
 msgstr "Specifica un indirizzo email su cui l'IdP può contattarti"
 
-#: web/diag/adminQuery.php:115 web/diag/adminQuery.php:183
+#: web/diag/adminQuery.php:101 web/diag/adminQuery.php:168
 msgid "Now you can send your query"
 msgstr "Adesso puoi inviare la tua richiesta"
 
-#: web/diag/adminQuery.php:116 web/diag/adminQuery.php:184
+#: web/diag/adminQuery.php:102 web/diag/adminQuery.php:169
 msgid "Send"
 msgstr "Spedisci"
 
-#: web/diag/adminQuery.php:135
+#: web/diag/adminQuery.php:120
 msgid "Identify the SP by one of following means"
 msgstr "Identifica l'SP con uno dei seguenti mezzi"
 
-#: web/diag/adminQuery.php:139
+#: web/diag/adminQuery.php:124
 msgid "SP Operator-Name attribute"
 msgstr "Attributo Operator-Name dell'SP"
 
-#: web/diag/adminQuery.php:143
+#: web/diag/adminQuery.php:128
 msgid "Select the SP manually:"
 msgstr "Selezione l'SP manualmente"
 
-#: web/diag/adminQuery.php:146
+#: web/diag/adminQuery.php:131
 msgid "click to select country and organisation"
 msgstr "clicca per selezionare Paese ed organizzazione"
 
-#: web/diag/adminQuery.php:152
+#: web/diag/adminQuery.php:137
 msgid "at least describe the SP location"
 msgstr "almeno descrivi la posizione dell'SP"
 
-#: web/diag/adminQuery.php:156
+#: web/diag/adminQuery.php:141
 msgid "What is the outer ID of the user session in question?"
 msgstr "Qual è l'ID esterno della sessione utente in questione?"
 
-#: web/diag/adminQuery.php:171
+#: web/diag/adminQuery.php:156
 msgid "Additional comments about the problem"
 msgstr "Ulteriori considerazioni sul problema"
 
-#: web/diag/adminQuery.php:175
+#: web/diag/adminQuery.php:160
 msgid ""
 "Do you have any contact details by which the user wishes to be contacted by "
 "the SP?"
@@ -1801,53 +1801,11 @@ msgstr ""
 "Avete dei dettagli di contatto con i quali l'utente desidera essere "
 "contattato dall'SP?"
 
-#: web/diag/adminQuery.php:179
+#: web/diag/adminQuery.php:164
 msgid "Please specify an email address on which the SP can contact you"
 msgstr "Specifica un indirizzo email sul quale l'SP può contattarvi"
 
-#: web/diag/adminQuery.php:253
-msgid "Suspected a technical problem with the IdP"
-msgstr "Sospettato un problema tecnico con l'IdP"
-
-#: web/diag/adminQuery.php:254
-msgid "We suspect a technical problem with the IdP handling the realm"
-msgstr "Sospettiamo un problema tecnico con l'IdP che gestisce il realm"
-
-#: web/diag/adminQuery.php:256
-msgid "The CAT diagnostic test was run for this realm during reporting.\n"
-msgstr ""
-"Il test diagnostico CAT è stato eseguito per questo realm durante la "
-"segnalazione.\n"
-
-#: web/diag/adminQuery.php:257
-msgid "The overall result was "
-msgstr "Il risultato complessivo è stato"
-
-#: web/diag/adminQuery.php:263
-msgid "To see details go to "
-msgstr "Per vedere i dettagli vai a"
-
-#: web/diag/adminQuery.php:265
-msgid "The reported problem details are as follows"
-msgstr "I dettagli del problema segnalato sono i seguenti"
-
-#: web/diag/adminQuery.php:266
-msgid "timestamp"
-msgstr "timestamp"
-
-#: web/diag/adminQuery.php:267
-msgid "client MAC address"
-msgstr "indirizzo MAC del cliente"
-
-#: web/diag/adminQuery.php:269
-msgid "additional comments"
-msgstr "commenti aggiuntivi"
-
-#: web/diag/adminQuery.php:271
-msgid "You can contact the incident reporter at"
-msgstr "Puoi contattare il segnalatore del problema tramite"
-
-#: web/diag/radius_tests.php:32 web/diag/radius_tests.php:33
+#: web/diag/radius_tests.php:30 web/diag/radius_tests.php:31
 msgid ""
 "Some properties of the connection attempt were sub-optimal; the list is "
 "below."
@@ -1855,31 +1813,31 @@ msgstr ""
 "Qualche proprietà del tentativo di connessione è non ottimale; la lista è "
 "qua sotto."
 
-#: web/diag/radius_tests.php:34
+#: web/diag/radius_tests.php:32
 msgid "Some connection errors were observed; the list is below."
 msgstr ""
 "Sono stati rilevati alcuni errori di connessione; l'elenco è riportato di "
 "seguito."
 
-#: web/diag/radius_tests.php:35
+#: web/diag/radius_tests.php:33
 msgid "Some configuration errors were observed; the list is below."
 msgstr ""
 "Sono stati osservati degli errori di configurazione; la lista è qua sotto."
 
-#: web/diag/radius_tests.php:218
+#: web/diag/radius_tests.php:223
 msgid "<strong>Test successful.</strong>"
 msgstr "<strong>Test superato.</strong>"
 
-#: web/diag/radius_tests.php:222
+#: web/diag/radius_tests.php:227
 msgid "<strong>Test partially successful</strong>: authentication succeeded."
 msgstr ""
 "<strong>Test parzialmente riuscito</strong>: l'autenticazione è riuscita."
 
-#: web/diag/radius_tests.php:225
+#: web/diag/radius_tests.php:230
 msgid "<strong>Test FAILED</strong>: authentication succeeded."
 msgstr "<strong>Test FALLITO</strong>: l'autenticazione è riuscita."
 
-#: web/diag/radius_tests.php:230
+#: web/diag/radius_tests.php:235
 msgid ""
 "<strong>Test FAILED</strong>: the request was rejected. The most likely "
 "cause is that you have misspelt the Username and/or the Password."
@@ -1887,11 +1845,11 @@ msgstr ""
 "<strong>Test FALLITO</strong>: la richiesta è stata respinta. La causa più "
 "probabile è che tu abbia sbagliato di digitare lo Username e/o la Password."
 
-#: web/diag/radius_tests.php:235
+#: web/diag/radius_tests.php:240
 msgid "This method cannot be tested"
 msgstr "Questo metodo non può essere testato"
 
-#: web/diag/radius_tests.php:239
+#: web/diag/radius_tests.php:244
 msgid ""
 "<strong>Test FAILED</strong>: the request was rejected immediately, without "
 "EAP conversation. Either you have misspelt the Username or there is "
@@ -1901,7 +1859,7 @@ msgstr ""
 "immediatamente, senza una conversazione EAP. Hai sbagliato di digitare lo "
 "Username oppure c'è qualcosa di decisamente sbagliato sul tuo server."
 
-#: web/diag/radius_tests.php:245 web/diag/radius_tests.php:294
+#: web/diag/radius_tests.php:250 web/diag/radius_tests.php:299
 #, php-format
 msgid ""
 "<strong>Test FAILED</strong>: no reply from the RADIUS server after %d "
@@ -1910,7 +1868,7 @@ msgstr ""
 "<strong>Test FALLITO</strong>: nessuna risposta dal server RADIUS dopo %d "
 "secondi. Il server desiignato è down oppure ci sono problemi di routing!"
 
-#: web/diag/radius_tests.php:250 web/diag/radius_tests.php:298
+#: web/diag/radius_tests.php:255 web/diag/radius_tests.php:303
 #, php-format
 msgid ""
 "<strong>Test FAILED</strong>: there was a bidirectional RADIUS conversation, "
@@ -1919,15 +1877,15 @@ msgstr ""
 "<strong>Test FALLITO</strong>: si è verificata una conversazione RADIUS "
 "bidirezionale, ma non si è conclusa dopo %d secondi!"
 
-#: web/diag/radius_tests.php:255
+#: web/diag/radius_tests.php:260
 msgid "<strong>Test not executed</strong>: insufficient data provided!"
 msgstr "<strong>Test non eseguito</strong>: dati forniti insufficienti!"
 
-#: web/diag/radius_tests.php:260
+#: web/diag/radius_tests.php:265
 msgid "<strong>Test FAILED</strong>"
 msgstr "<strong>Test FALLITO</strong>"
 
-#: web/diag/radius_tests.php:281
+#: web/diag/radius_tests.php:286
 msgid ""
 "<strong>Test partially successful</strong>: a bidirectional RADIUS "
 "conversation with multiple round-trips was carried out, and ended in an "
@@ -1937,7 +1895,7 @@ msgstr ""
 "bidirezionale RADIUS con round-trip multipli  ed è terminata con un Access-"
 "Reject come previsto."
 
-#: web/diag/radius_tests.php:287
+#: web/diag/radius_tests.php:292
 msgid ""
 "<strong>Test FAILED</strong>: the request was rejected immediately, without "
 "EAP conversation. This is not necessarily an error: if the RADIUS server "
@@ -1954,20 +1912,20 @@ msgstr ""
 "in modo da rimuovere questo ostacolo). In tutti gli altri casi, il server "
 "sembra mal configurato o irraggiungibile."
 
-#: web/diag/radius_tests.php:302
+#: web/diag/radius_tests.php:307
 msgid "unhandled error"
 msgstr "Errore non gestito"
 
-#: web/diag/radius_tests.php:327 web/diag/radius_tests.php:395
+#: web/diag/radius_tests.php:332 web/diag/radius_tests.php:398
 msgid "<strong>ERROR</strong>: connectivity problem!"
 msgstr "<strong>ERRORE</strong>: problema di connettività!"
 
-#: web/diag/radius_tests.php:339
+#: web/diag/radius_tests.php:343
 #, php-format
 msgid "elapsed time: %d"
 msgstr "tempo stimato: %d"
 
-#: web/diag/radius_tests.php:341
+#: web/diag/radius_tests.php:345
 msgid ""
 "<strong>ERROR</strong>: the server presented a certificate which is from an "
 "unknown authority!"
@@ -1975,7 +1933,7 @@ msgstr ""
 "<strong>ERRORE</strong>: il server ha presentato un certificato di una "
 "autorità sconosciuta"
 
-#: web/diag/radius_tests.php:351
+#: web/diag/radius_tests.php:355
 msgid ""
 "<strong>WARNING</strong>: the server name as discovered in the SRV record "
 "does not match any name in the server certificate!"
@@ -1983,19 +1941,19 @@ msgstr ""
 "<strong>ATTENZIONE</strong>: il nome del server così come scoperto del "
 "record SRV non corrisponde ad alcun nome nel certificato del server!"
 
-#: web/diag/show_realmcheck.php:131
+#: web/diag/show_realmcheck.php:126
 msgid "Tests timestamp: "
 msgstr "Timestamp dei test:"
 
-#: web/diag/show_realmcheck.php:146
+#: web/diag/show_realmcheck.php:141
 msgid "Repeat connectivity tests"
 msgstr "Ripetere i test di connettività"
 
-#: web/diag/show_realmcheck.php:175
+#: web/diag/show_realmcheck.php:170
 msgid "Token missing, no data can be presented"
 msgstr "Token mancante, nessun dato può essere presentato"
 
-#: web/diag/show_realmcheck.php:177
+#: web/diag/show_realmcheck.php:172
 msgid ""
 "The token given in the request does not exists, no data can be presented"
 msgstr ""
@@ -2130,3 +2088,35 @@ msgstr "Vedi dettgli"
 #: web/skins/modern/diag/js/diag_js.php:440
 msgid "If you want to report your problem, fill fields below."
 msgstr "Se vuoi segnalare il tuo problema, compila i campi sottostanti."
+
+#~ msgid "Suspected a technical problem with the IdP"
+#~ msgstr "Sospettato un problema tecnico con l'IdP"
+
+#~ msgid "We suspect a technical problem with the IdP handling the realm"
+#~ msgstr "Sospettiamo un problema tecnico con l'IdP che gestisce il realm"
+
+#~ msgid "The CAT diagnostic test was run for this realm during reporting.\n"
+#~ msgstr ""
+#~ "Il test diagnostico CAT è stato eseguito per questo realm durante la "
+#~ "segnalazione.\n"
+
+#~ msgid "The overall result was "
+#~ msgstr "Il risultato complessivo è stato"
+
+#~ msgid "To see details go to "
+#~ msgstr "Per vedere i dettagli vai a"
+
+#~ msgid "The reported problem details are as follows"
+#~ msgstr "I dettagli del problema segnalato sono i seguenti"
+
+#~ msgid "timestamp"
+#~ msgstr "timestamp"
+
+#~ msgid "client MAC address"
+#~ msgstr "indirizzo MAC del cliente"
+
+#~ msgid "additional comments"
+#~ msgstr "commenti aggiuntivi"
+
+#~ msgid "You can contact the incident reporter at"
+#~ msgstr "Puoi contattare il segnalatore del problema tramite"

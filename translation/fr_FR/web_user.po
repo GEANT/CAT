@@ -20,7 +20,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eduroam CAT\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-01 12:55+0200\n"
+"POT-Creation-Date: 2026-12-31 12:20+0100\n"
 "PO-Revision-Date: 2011-10-27 10:56+0000\n"
 "Last-Translator: Arnaud LAURIOU <arnaud.lauriou@renater.fr>, 2019-2025\n"
 "Language-Team: French (France) (http://app.transifex.com/eduroam_devel/cat/"
@@ -466,7 +466,7 @@ msgstr ""
 #. 'text'=>sprintf(_(""))
 #. ));
 #.
-#: web/user/faq.php:95 web/skins/modern/user/cat_info.php:80
+#: web/user/faq.php:95 web/skins/modern/user/cat_info.php:81
 msgid "Frequently Asked Questions"
 msgstr "Questions fréquentes"
 
@@ -489,8 +489,8 @@ msgstr "Bienvenue à %s"
 msgid "View this page in"
 msgstr "Voir cette page dans"
 
-#: web/4013.php:53 web/404.php:52 web/skins/modern/Menu.php:49
-#: web/skins/modern/Menu.php:144
+#: web/4013.php:53 web/404.php:52 web/skins/modern/Menu.php:51
+#: web/skins/modern/Menu.php:244
 msgid "Start page"
 msgstr "Page de démarrage"
 
@@ -556,8 +556,7 @@ msgstr ""
 "Votre téléchargement va débuter rapidement. En cas de difficultés avec le "
 "téléchargement automatique  veuillez utiliser ce <a href=''>lien direct</a>."
 
-#: web/lib/user/TextTemplates.php:88 web/skins/modern/div_user_welcome.php:30
-#: web/skins/msp/div_user_welcome.php:30
+#: web/lib/user/TextTemplates.php:88 web/skins/msp/div_user_welcome.php:30
 #, php-format
 msgid "Dear user from %s,"
 msgstr "Cher·e utilisateur·rice %s,"
@@ -575,8 +574,7 @@ msgstr ""
 "d'entrer vos identifiants d'utilisateur (nom d'utilisateur et mot de passe "
 "ou certificat personnel) et être connecté !"
 
-#: web/lib/user/TextTemplates.php:90 web/skins/modern/div_user_welcome.php:38
-#: web/skins/msp/div_user_welcome.php:38
+#: web/lib/user/TextTemplates.php:90 web/skins/msp/div_user_welcome.php:38
 #, php-format
 msgid ""
 "Should you have any problems using this service, please always contact the "
@@ -616,8 +614,7 @@ msgstr ""
 "confidentialité</a> s'appliquent."
 
 #. $this->templates[WELCOME_ABOARD_TERMS] .= "<p>"._("I agree to be bound by these Terms and Conditions.")."</p>";
-#: web/lib/user/TextTemplates.php:110 web/skins/modern/div_user_welcome.php:41
-#: web/skins/msp/div_user_welcome.php:41
+#: web/lib/user/TextTemplates.php:110 web/skins/msp/div_user_welcome.php:41
 msgid "Back to downloads"
 msgstr "Revenir aux téléchargements"
 
@@ -703,8 +700,8 @@ msgstr ""
 "nouvelle fenêtre ou un nouvel onglet."
 
 #: web/lib/user/TextTemplates.php:126
-#: web/skins/modern/accountstatus/accountstatus.php:229
-#: web/skins/modern/user/js/cat_js.php:90
+#: web/skins/modern/accountstatus/accountstatus.php:227
+#: web/skins/modern/user/js/cat_js.php:94
 msgid "Continue"
 msgstr "Continuer"
 
@@ -736,74 +733,78 @@ msgstr "Généré sur mesure pour vous"
 msgid "Digitally signed by the organisation that coordinates %s: %s"
 msgstr "Signé numériquement par l'organisation qui coordonne %s: %s"
 
-#: web/skins/modern/Menu.php:52
+#: web/skins/modern/Menu.php:57
 msgid "About"
 msgstr "À propos"
 
-#: web/skins/modern/Menu.php:53 web/skins/modern/Menu.php:54
-#: web/skins/modern/Menu.php:55
+#: web/skins/modern/Menu.php:61 web/skins/modern/Menu.php:62
+#: web/skins/modern/Menu.php:65
 #, php-format
 msgid "About %s"
 msgstr "À propos de %s"
 
-#: web/skins/modern/Menu.php:59
+#: web/skins/modern/Menu.php:72
 msgid "Language"
 msgstr "Langue"
 
-#: web/skins/modern/Menu.php:61 web/skins/modern/Menu.php:64
-#: web/skins/modern/user/cat_info.php:70
+#: web/skins/modern/Menu.php:77 web/skins/modern/Menu.php:90
+#: web/skins/modern/user/cat_info.php:71
 msgid "Help"
 msgstr "Aide"
 
-#: web/skins/modern/Menu.php:62
+#: web/skins/modern/Menu.php:80
 msgid "My institution is not listed"
 msgstr "Mon établissement n'est pas dans la liste"
 
-#: web/skins/modern/Menu.php:62 web/skins/modern/Menu.php:63
-#: web/skins/modern/Menu.php:65 web/skins/modern/Menu.php:66
-#: web/skins/modern/Menu.php:67
+#: web/skins/modern/Menu.php:81 web/skins/modern/Menu.php:86
+#: web/skins/modern/Menu.php:96 web/skins/modern/Menu.php:99
+#: web/skins/modern/Menu.php:100 web/skins/modern/Menu.php:104
 msgid "FAQ"
 msgstr "FAQ"
 
-#: web/skins/modern/Menu.php:63
+#: web/skins/modern/Menu.php:85
 msgid "My device is not listed"
 msgstr "Mon appareil n'est pas dans la liste"
 
-#: web/skins/modern/Menu.php:65
+#: web/skins/modern/Menu.php:95
 msgid "What is eduroam"
 msgstr "Qu'est-ce que eduroam"
 
-#: web/skins/modern/Menu.php:67
+#: web/skins/modern/Menu.php:103
 msgid "Contact"
 msgstr "Contact"
 
-#: web/skins/modern/Menu.php:68
+#: web/skins/modern/Menu.php:107
 msgid "Diagnostics"
 msgstr "Diagnostics"
 
-#: web/skins/modern/Menu.php:72
+#: web/skins/modern/Menu.php:115
 msgid "Manage"
 msgstr "Gérer"
 
-#: web/skins/modern/Menu.php:73
+#: web/skins/modern/Menu.php:117
 #, php-format
 msgid "%s admin access"
 msgstr "Accès administrateur %s"
 
-#: web/skins/modern/Menu.php:74
+#: web/skins/modern/Menu.php:118
 #, php-format
 msgid "%s admin:<br>manage your IdP"
 msgstr "Administrateur %s : <br> gérez votre IdP"
 
-#: web/skins/modern/Menu.php:75 web/skins/modern/Menu.php:76
+#: web/skins/modern/Menu.php:119 web/skins/modern/Menu.php:120
 msgid "Become a CAT developer"
 msgstr "Devenir un développeur CAT"
 
-#: web/skins/modern/Menu.php:80
+#: web/skins/modern/Menu.php:126
 msgid "Terms of use"
 msgstr "Conditions d'utilisation"
 
-#: web/skins/modern/div_user_welcome.php:33
+#: web/skins/modern/index.php:81 web/skins/modern/test.php:80
+#: web/skins/msp/index.php:82
+msgid "Authenticating"
+msgstr "Authentification"
+
 #: web/skins/msp/div_user_welcome.php:33
 msgid ""
 "we would like to warmly welcome you among the several million users of "
@@ -817,7 +818,6 @@ msgstr ""
 "recherche, et autre lieux autour du monde. Et tout ceci est complètement "
 "gratuit !"
 
-#: web/skins/modern/div_user_welcome.php:36
 #: web/skins/msp/div_user_welcome.php:36
 msgid ""
 "Now that you have downloaded and installed a client configurator, all you "
@@ -830,12 +830,7 @@ msgstr ""
 "vous, d'entrer vos identifiants (nom d'utilisateur et mot de passe) - et "
 "d'être en ligne !"
 
-#: web/skins/modern/index.php:87 web/skins/modern/test.php:80
-#: web/skins/msp/index.php:82
-msgid "Authenticating"
-msgstr "Authentification"
-
-#: web/skins/modern/accountstatus/accountstatus.php:82
+#: web/skins/modern/accountstatus/accountstatus.php:80
 msgid ""
 "You attempted to download an installer that was already downloaded before. "
 "Please request a new token from your administrator instead."
@@ -843,16 +838,16 @@ msgstr ""
 "Vous avez essayé de télécharger un installateur que vous aviez déjà "
 "téléchargé. Veuillez plutôt demander un nouveau jeton à votre administrateur."
 
-#: web/skins/modern/accountstatus/accountstatus.php:82
+#: web/skins/modern/accountstatus/accountstatus.php:80
 msgid "Attempt to reuse download link"
 msgstr "Tenter de réutiliser le lien de téléchargement"
 
-#: web/skins/modern/accountstatus/accountstatus.php:93
+#: web/skins/modern/accountstatus/accountstatus.php:91
 #, php-format
 msgid "You are a new user without a history of %s credentials."
 msgstr "Vous êtes un nouvel utilisateur sans historique d'identifiant %s"
 
-#: web/skins/modern/accountstatus/accountstatus.php:99
+#: web/skins/modern/accountstatus/accountstatus.php:97
 #, php-format
 msgid "You have <strong>%d</strong> currently valid %s credential."
 msgid_plural "You have <strong>%d</strong> currently valid %s credentials."
@@ -863,7 +858,7 @@ msgstr[1] ""
 msgstr[2] ""
 "Vous avez <strong>%d</strong> identifiants actuellement valides pour %s."
 
-#: web/skins/modern/accountstatus/accountstatus.php:103
+#: web/skins/modern/accountstatus/accountstatus.php:101
 #, php-format
 msgid "<strong>%d</strong> of your credentials is not valid any more."
 msgid_plural "<strong>%d</strong> of your credentials are not valid any more."
@@ -871,12 +866,12 @@ msgstr[0] "<strong>%d</strong> de vos identifiants n'est plus valide."
 msgstr[1] "<strong>%d</strong> de vos identifiants ne sont plus valides."
 msgstr[2] "<strong>%d</strong> de vos identifiants ne sont plus valides."
 
-#: web/skins/modern/accountstatus/accountstatus.php:105
+#: web/skins/modern/accountstatus/accountstatus.php:103
 msgid "I want to see the details."
 msgstr "Je veux voir les détails."
 
 #. only show this extra info in the non-trivial case.
-#: web/skins/modern/accountstatus/accountstatus.php:114
+#: web/skins/modern/accountstatus/accountstatus.php:112
 #, php-format
 msgid ""
 "Your invitation token is valid for %d more device activations (%d have "
@@ -885,7 +880,7 @@ msgstr ""
 "Votre jeton d'invitation est valide pour %d autres activation d'appareil (%d "
 "ont déjà été utilisées)."
 
-#: web/skins/modern/accountstatus/accountstatus.php:117
+#: web/skins/modern/accountstatus/accountstatus.php:115
 msgid ""
 "Unfortunately, we are unable to determine your device's operating system. If "
 "you have made modifications on your device which prevent it from being "
@@ -899,7 +894,7 @@ msgstr ""
 "paramètre 'User Agent'), veuillez les annuler. Vous pouvez revenir sur cette "
 "page; le lien d'invitation n'a pas encore été consommé."
 
-#: web/skins/modern/accountstatus/accountstatus.php:124
+#: web/skins/modern/accountstatus/accountstatus.php:122
 #, php-format
 msgid ""
 "Unfortunately, the operating system your device uses (%s) is currently not "
@@ -912,7 +907,7 @@ msgstr ""
 "pouvez visiter cette page ultérieurement avec un système supporté ; le lien "
 "d'invitation n'a pas encore été utilisé."
 
-#: web/skins/modern/accountstatus/accountstatus.php:136
+#: web/skins/modern/accountstatus/accountstatus.php:134
 #, php-format
 msgid "You can now download a personalised  %s installation program."
 msgstr ""
@@ -920,7 +915,7 @@ msgstr ""
 "personnalisé."
 
 #. echo sprintf(_("The installation program is <span class='emph'>strictly personal</span>, to be used <span class='emph'>only on this device (%s)</span>, and it is <span class='emph'>not permitted to share</span> this information with anyone."), $statusInfo['OS']['display']);
-#: web/skins/modern/accountstatus/accountstatus.php:138
+#: web/skins/modern/accountstatus/accountstatus.php:136
 #, php-format
 msgid ""
 "The installation program is <span class='emph'>strictly personal</span>, to "
@@ -932,7 +927,7 @@ msgstr ""
 "et il est <span class='emph'>interdit de partager</span> cette information "
 "avec quiconque."
 
-#: web/skins/modern/accountstatus/accountstatus.php:139
+#: web/skins/modern/accountstatus/accountstatus.php:137
 #, php-format
 msgid ""
 "When the system detects abuse such as sharing login data with others, all "
@@ -943,7 +938,7 @@ msgstr ""
 "connexion avec d'autres personnes, tous vos accès seront révoqués et vous "
 "pouvez être sanctionné par votre administrateur local %s."
 
-#: web/skins/modern/accountstatus/accountstatus.php:140
+#: web/skins/modern/accountstatus/accountstatus.php:138
 msgid ""
 "During the installation process, you will be asked for the following import "
 "PIN. This only happens once during the installation. You do not have to "
@@ -953,17 +948,17 @@ msgstr ""
 "d'importation suivant. Cela ne se produit qu'une fois lors de "
 "l'installation. Vous n'avez pas à retenir ce code PIN."
 
-#: web/skins/modern/accountstatus/accountstatus.php:145
+#: web/skins/modern/accountstatus/accountstatus.php:143
 #, php-format
 msgid "Import PIN: %s"
 msgstr "Code PIN d'import : %s"
 
-#: web/skins/modern/accountstatus/accountstatus.php:150
+#: web/skins/modern/accountstatus/accountstatus.php:148
 #, php-format
 msgid "Click here to download your %s installer!"
 msgstr "Cliquer ici pour télécharger votre installateur %s !"
 
-#: web/skins/modern/accountstatus/accountstatus.php:155
+#: web/skins/modern/accountstatus/accountstatus.php:153
 #, php-format
 msgid ""
 "Unfortunately, the invitation link you just used is too old. The %s sign-up "
@@ -975,11 +970,11 @@ msgstr ""
 "ce lien. Veuillez demander à votre administrateur de vous envoyer un nouveau "
 "lien d'invitation."
 
-#: web/skins/modern/accountstatus/accountstatus.php:162
+#: web/skins/modern/accountstatus/accountstatus.php:160
 msgid "Account information not found"
 msgstr "Informations de compte non trouvées"
 
-#: web/skins/modern/accountstatus/accountstatus.php:163
+#: web/skins/modern/accountstatus/accountstatus.php:161
 #, php-format
 msgid ""
 "The invitation link you followed does not map to any invitation we have on "
@@ -988,7 +983,7 @@ msgstr ""
 "Le lien d'invitation que vous avez suivi ne correspond à aucune invitation "
 "enregistrée dans nos fichiers."
 
-#: web/skins/modern/accountstatus/accountstatus.php:163
+#: web/skins/modern/accountstatus/accountstatus.php:161
 #, php-format
 msgid ""
 "You should use the exact link you got during sign-up to come here. "
@@ -1002,8 +997,8 @@ msgstr ""
 "question relative à la connexion avec un certificat client (sélectionnez un "
 "certificat dont le nom se termine par '…%s')."
 
-#: web/skins/modern/accountstatus/accountstatus.php:196
-#: web/skins/modern/user/js/cat_js.php:85
+#: web/skins/modern/accountstatus/accountstatus.php:194
+#: web/skins/modern/user/js/cat_js.php:89
 msgid ""
 "If you encounter problems, then you can obtain direct assistance from your "
 "organisation at:"
@@ -1011,8 +1006,8 @@ msgstr ""
 "Si vous rencontrez des problèmes, vous pouvez obtenir de l'aide directement "
 "auprès de votre établissement à : "
 
-#: web/skins/modern/accountstatus/accountstatus.php:198
-#: web/skins/modern/user/js/cat_js.php:86
+#: web/skins/modern/accountstatus/accountstatus.php:196
+#: web/skins/modern/user/js/cat_js.php:90
 msgid ""
 "If you encounter problems you should ask those who gave you your account for "
 "help."
@@ -1020,60 +1015,60 @@ msgstr ""
 "Si vous rencontrez des problèmes, vous devriez demander de l'aide auprès de "
 "ceux qui vous ont ouvert votre compte."
 
-#: web/skins/modern/accountstatus/accountstatus.php:214
+#: web/skins/modern/accountstatus/accountstatus.php:212
 #, php-format
 msgid "Your personal %s account status page"
 msgstr "La page de statut de votre compte personnel %s."
 
-#: web/skins/modern/accountstatus/accountstatus.php:250
+#: web/skins/modern/accountstatus/accountstatus.php:248
 msgid "Current login tokens"
 msgstr "Jetons de connexion en cours"
 
-#: web/skins/modern/accountstatus/accountstatus.php:251
+#: web/skins/modern/accountstatus/accountstatus.php:249
 msgid "Previous login tokens"
 msgstr "Jetons de connexion précédents"
 
-#: web/skins/modern/accountstatus/accountstatus.php:252
+#: web/skins/modern/accountstatus/accountstatus.php:250
 msgid "Revoked login tokens"
 msgstr "Jetons de connexion révoqués"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Serial Number"
 msgstr "Numéro de série"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Pseudonym"
 msgstr "Pseudonyme"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Device Type"
 msgstr "Type d'appareil"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Issue Date"
 msgstr "Date d'émission"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Expiry Date"
 msgstr "Date d'expiration"
 
-#: web/skins/modern/accountstatus/accountstatus.php:263
+#: web/skins/modern/accountstatus/accountstatus.php:261
 msgid "invalid token"
 msgstr "Jeton invalide"
 
-#: web/skins/modern/accountstatus/accountstatus.php:275
+#: web/skins/modern/accountstatus/accountstatus.php:273
 msgid "revoke"
 msgstr "révoquer"
 
-#: web/skins/modern/accountstatus/accountstatus.php:289
+#: web/skins/modern/accountstatus/accountstatus.php:287
 msgid "The details are displayed below."
 msgstr "Les détails sont affichés ci-dessous."
 
-#: web/skins/modern/accountstatus/accountstatus.php:295
+#: web/skins/modern/accountstatus/accountstatus.php:293
 msgid "Really revoke this access credential?"
 msgstr "Vraiment révoquer cet identifiant d'accès ?"
 
-#: web/skins/modern/user/cat_info.php:100
+#: web/skins/modern/user/cat_info.php:102
 #, php-format
 msgid ""
 "You must have received an invitation from your %s %s before being able to "
@@ -1082,15 +1077,15 @@ msgstr ""
 "Vous devez avoir reçu une invitation de votre %s %s avant de pouvoir gérer "
 "votre %s. Si tel est le cas, continuez et connectez-vous."
 
-#: web/skins/modern/user/cat_info.php:102
+#: web/skins/modern/user/cat_info.php:104
 msgid "Please authenticate yourself and login"
 msgstr "Merci de vous identifier"
 
-#: web/skins/modern/user/cat_info.php:107
+#: web/skins/modern/user/cat_info.php:109
 msgid "Login"
 msgstr "Identifiant"
 
-#: web/skins/modern/user/cat_info.php:108
+#: web/skins/modern/user/cat_info.php:110
 msgid ""
 "Did you forget with which Identity Provider you logged in to the system? We "
 "can try to find out if you specify the email address with which you were "
@@ -1103,12 +1098,12 @@ msgstr ""
 "ci-dessous. Cela peut ne pas fonctionner si vous avez été invité à partir "
 "d'un site Web tiers via l'interface AdminAPI."
 
-#: web/skins/modern/user/cat_info.php:109
+#: web/skins/modern/user/cat_info.php:111
 msgid "Get IdP Reminder"
 msgstr "Obtenir un rappel du fournisseur d'identité"
 
 #. print "idp = $idpId;\n";
-#: web/skins/modern/user/js/cat_js.php:48
+#: web/skins/modern/user/js/cat_js.php:52
 msgid ""
 "This is embarrassing. Generation of your installer failed. System admins "
 "have been notified. We will try to take care of the problem as soon as "
@@ -1118,34 +1113,34 @@ msgstr ""
 "administrateurs système sont notifiés. Ils prendront en compte ce problème "
 "dès que possible."
 
-#: web/skins/modern/user/js/cat_js.php:80
+#: web/skins/modern/user/js/cat_js.php:84
 msgid "no matching data found"
 msgstr "aucune donnée correspondante trouvée"
 
-#: web/skins/modern/user/js/cat_js.php:81
+#: web/skins/modern/user/js/cat_js.php:85
 msgid "select"
 msgstr "sélectionner"
 
-#: web/skins/modern/user/js/cat_js.php:82
+#: web/skins/modern/user/js/cat_js.php:86
 msgid "WWW:"
 msgstr "WWW :"
 
-#: web/skins/modern/user/js/cat_js.php:83
+#: web/skins/modern/user/js/cat_js.php:87
 msgid "email:"
 msgstr "courriel :"
 
-#: web/skins/modern/user/js/cat_js.php:84
+#: web/skins/modern/user/js/cat_js.php:88
 msgid "tel:"
 msgstr "tel :"
 
-#: web/skins/modern/user/js/cat_js.php:87
+#: web/skins/modern/user/js/cat_js.php:91
 msgid ""
 "This device cannot be configured with the settings used in your organisation."
 msgstr ""
 "Cet appareil ne peut pas être configuré avec les paramètres utilisés dans "
 "votre établissement."
 
-#: web/skins/modern/user/js/cat_js.php:88
+#: web/skins/modern/user/js/cat_js.php:92
 msgid ""
 "Your site administrator has specified that this device should be configured "
 "with resources located on a local page. When you click <b>Continue</b> this "
@@ -1156,31 +1151,31 @@ msgstr ""
 "vous aurez cliqué sur <b>Continuer</b>, cette page sera ouverte dans une "
 "nouvelle fenêtre ou un nouvel onglet."
 
-#: web/skins/modern/user/js/cat_js.php:91
+#: web/skins/modern/user/js/cat_js.php:95
 msgid "Close"
 msgstr "Fermer"
 
-#: web/skins/modern/user/js/cat_js.php:92
+#: web/skins/modern/user/js/cat_js.php:96
 msgid "No providers found for this email"
 msgstr "Aucun fournisseur trouvé pour ce courriel."
 
-#: web/skins/modern/user/js/cat_js.php:93
+#: web/skins/modern/user/js/cat_js.php:97
 msgid "Your IdP is:"
 msgstr "Votre IdP est :"
 
-#: web/skins/modern/user/js/cat_js.php:94
+#: web/skins/modern/user/js/cat_js.php:98
 msgid "Your IdP could be one of:"
 msgstr "Votre IdP peut être parmi :"
 
-#: web/skins/modern/user/js/cat_js.php:95
+#: web/skins/modern/user/js/cat_js.php:99
 msgid "Missing email address"
 msgstr "Adresse de courriel manquante"
 
-#: web/skins/modern/user/js/cat_js.php:96
+#: web/skins/modern/user/js/cat_js.php:100
 msgid "This entry was last updated at:"
 msgstr "Cette entrée a été mise à jour le : "
 
-#: web/skins/modern/user/js/cat_js.php:97
+#: web/skins/modern/user/js/cat_js.php:101
 msgid ""
 "If you intend to download an installer which also enables OpenRoaming then "
 "you must accept OpenRoaming Terms and Conditions."
@@ -1189,7 +1184,7 @@ msgstr ""
 "charge OpenRoaming, vous devez accepter les conditions d'utilisation "
 "OpenRoaming."
 
-#: web/skins/modern/user/js/cat_js.php:98
+#: web/skins/modern/user/js/cat_js.php:102
 msgid ""
 "If you select installers with OpenRoaming support, remember to indicate your "
 "consent."
@@ -1197,11 +1192,11 @@ msgstr ""
 "Si vous sélectionnez les installateurs avec le support OpenRoaming, "
 "n'oubliez pas d'indiquer votre consentement."
 
-#: web/skins/modern/user/js/cat_js.php:99
+#: web/skins/modern/user/js/cat_js.php:103
 msgid "The installer has built-in OpenRoaming support."
 msgstr "L'installateur a le support OpenRoaming intégré."
 
-#: web/skins/modern/user/js/cat_js.php:100
+#: web/skins/modern/user/js/cat_js.php:104
 #, php-format
 msgid ""
 "I want to use OpenRoaming and have read and accept <a href='%s' "
@@ -1210,38 +1205,38 @@ msgstr ""
 "Je veux utiliser OpenRoaming et j'ai lu et j'accepte <a href='%s' "
 "target='_blank'>%s</a>"
 
-#: web/skins/modern/user/js/cat_js.php:101
+#: web/skins/modern/user/js/cat_js.php:105
 #, php-format
 msgid "I have read and accept <a href='%s' target='_blank'>%s</a>"
 msgstr "J'ai lu et j'accepte <a href='%s' target='_blank'>%s</a>"
 
-#: web/skins/modern/user/js/cat_js.php:102
+#: web/skins/modern/user/js/cat_js.php:106
 msgid "OpenRoaming is not supported on this device"
 msgstr "OpenRoaming n'est pas pris en charge par votre appareil"
 
-#: web/skins/modern/user/js/cat_js.php:106
+#: web/skins/modern/user/js/cat_js.php:110
 #, php-format
 msgid "%s only"
 msgstr "%s seulement"
 
-#: web/skins/modern/user/js/cat_js.php:107
+#: web/skins/modern/user/js/cat_js.php:111
 #, php-format
 msgid "%s and OpenRoaming"
 msgstr "%s et OpenRoaming"
 
-#: web/skins/modern/user/js/cat_js.php:111
+#: web/skins/modern/user/js/cat_js.php:115
 msgid "Organisation"
 msgstr "Établissement"
 
-#: web/skins/modern/user/js/cat_js.php:112
+#: web/skins/modern/user/js/cat_js.php:116
 msgid "Select your organisation"
 msgstr "Sélectionnez votre établissement d'origine"
 
-#: web/skins/modern/user/js/cat_js.php:113
+#: web/skins/modern/user/js/cat_js.php:117
 msgid "Help, my organisation is not on the list"
 msgstr "Au secours, mon établissement n'est pas dans la liste"
 
-#: web/skins/modern/user/js/cat_js.php:114
+#: web/skins/modern/user/js/cat_js.php:118
 #, php-format
 msgid ""
 "This system relies on information supplied by local %s administrators. If "
@@ -1252,63 +1247,63 @@ msgstr ""
 "de %s. Si votre établissement n'est pas dans la liste, incitez-les à ajouter "
 "l'information dans la base de %s"
 
-#: web/skins/modern/user/js/cat_js.php:115
+#: web/skins/modern/user/js/cat_js.php:119
 msgid "Locate me more accurately using HTML5 Geo-Location"
 msgstr "Localisez-moi plus précisément avec la géolocalisation HTML5"
 
-#: web/skins/modern/user/js/cat_js.php:116
+#: web/skins/modern/user/js/cat_js.php:120
 msgid "Show organisations in"
 msgstr "Montrez les établissements dans "
 
-#: web/skins/modern/user/js/cat_js.php:117
+#: web/skins/modern/user/js/cat_js.php:121
 msgid "all countries"
 msgstr "tous les pays"
 
-#: web/skins/modern/user/js/cat_js.php:118
+#: web/skins/modern/user/js/cat_js.php:122
 msgid "or search for an organisation, for example University of Oslo"
 msgstr "ou chercher un établissement, par exemple Université d'Oslo"
 
-#: web/skins/modern/user/js/cat_js.php:119
+#: web/skins/modern/user/js/cat_js.php:123
 msgid "show all countries"
 msgstr "montrer tous les pays"
 
-#: web/skins/modern/user/js/cat_js.php:120
+#: web/skins/modern/user/js/cat_js.php:124
 msgid "Results limited to"
 msgstr "Résultats limités à"
 
-#: web/skins/modern/user/js/cat_js.php:121
+#: web/skins/modern/user/js/cat_js.php:125
 msgid "entries - show more"
 msgstr "entrées - voir plus"
 
-#: web/skins/modern/user/js/cat_js.php:122
+#: web/skins/modern/user/js/cat_js.php:126
 msgid "Nearby"
 msgstr "Près de "
 
-#: web/skins/modern/user/js/cat_js.php:123
+#: web/skins/modern/user/js/cat_js.php:127
 msgid "Location timeout"
 msgstr "Délai d'attente de localisation"
 
-#: web/skins/modern/user/js/cat_js.php:124
+#: web/skins/modern/user/js/cat_js.php:128
 msgid "Could not get your position"
 msgstr "Impossible de vous localiser"
 
-#: web/skins/modern/user/js/cat_js.php:125
+#: web/skins/modern/user/js/cat_js.php:129
 msgid "Your browser has denied access to your location"
 msgstr "Votre navigateur à refusé l'accès à votre localisation"
 
-#: web/skins/modern/user/js/cat_js.php:126
+#: web/skins/modern/user/js/cat_js.php:130
 msgid "Unknown location error"
 msgstr "Erreur de localisation inconnue"
 
-#: web/skins/modern/user/js/cat_js.php:127
+#: web/skins/modern/user/js/cat_js.php:131
 msgid "You are here:"
 msgstr "Vous êtes ici :"
 
-#: web/skins/modern/user/js/cat_js.php:128
+#: web/skins/modern/user/js/cat_js.php:132
 msgid "Getting your location..."
 msgstr "Obtention de votre localisation..."
 
-#: web/skins/modern/user/js/cat_js.php:129
+#: web/skins/modern/user/js/cat_js.php:133
 msgid "Nearby providers shown on top."
 msgstr "Les fournisseurs les plus proches sont placés en haut."
 

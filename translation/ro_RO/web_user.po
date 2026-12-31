@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eduroam CAT\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-01 12:55+0200\n"
+"POT-Creation-Date: 2026-12-31 12:20+0100\n"
 "PO-Revision-Date: 2011-10-27 10:56+0000\n"
 "Last-Translator: Gheorghita Butnaru <gbutnaru@tuiasi.ro>, 2025\n"
 "Language-Team: Romanian (Romania) (http://app.transifex.com/eduroam_devel/"
@@ -455,7 +455,7 @@ msgstr ""
 #. 'text'=>sprintf(_(""))
 #. ));
 #.
-#: web/user/faq.php:95 web/skins/modern/user/cat_info.php:80
+#: web/user/faq.php:95 web/skins/modern/user/cat_info.php:81
 msgid "Frequently Asked Questions"
 msgstr "Întrebări frecvente"
 
@@ -476,8 +476,8 @@ msgstr "Bine ai venit la %s"
 msgid "View this page in"
 msgstr "Vizualizați pagina în"
 
-#: web/4013.php:53 web/404.php:52 web/skins/modern/Menu.php:49
-#: web/skins/modern/Menu.php:144
+#: web/4013.php:53 web/404.php:52 web/skins/modern/Menu.php:51
+#: web/skins/modern/Menu.php:244
 msgid "Start page"
 msgstr "Porniți pagina "
 
@@ -542,8 +542,7 @@ msgstr ""
 "Descărcarea ar trebuii sa înceapă curând. În caz că apare o problemă cu "
 "descărcarea automată vă rog să folosiți direct acestă <a href=''>adresă</a>."
 
-#: web/lib/user/TextTemplates.php:88 web/skins/modern/div_user_welcome.php:30
-#: web/skins/msp/div_user_welcome.php:30
+#: web/lib/user/TextTemplates.php:88 web/skins/msp/div_user_welcome.php:30
 #, php-format
 msgid "Dear user from %s,"
 msgstr "Stimate utilizator din %s, "
@@ -562,8 +561,7 @@ msgstr ""
 "introduceți numele de utilizator și parola sau certificatul personal) - și o "
 "sa fiți online!"
 
-#: web/lib/user/TextTemplates.php:90 web/skins/modern/div_user_welcome.php:38
-#: web/skins/msp/div_user_welcome.php:38
+#: web/lib/user/TextTemplates.php:90 web/skins/msp/div_user_welcome.php:38
 #, php-format
 msgid ""
 "Should you have any problems using this service, please always contact the "
@@ -601,8 +599,7 @@ msgstr ""
 "confidențialitate</a>."
 
 #. $this->templates[WELCOME_ABOARD_TERMS] .= "<p>"._("I agree to be bound by these Terms and Conditions.")."</p>";
-#: web/lib/user/TextTemplates.php:110 web/skins/modern/div_user_welcome.php:41
-#: web/skins/msp/div_user_welcome.php:41
+#: web/lib/user/TextTemplates.php:110 web/skins/msp/div_user_welcome.php:41
 msgid "Back to downloads"
 msgstr "Înapoi la descărcări"
 
@@ -687,8 +684,8 @@ msgstr ""
 "această pagină de asistență va fi deschisă într-o nouă fereastră / filă."
 
 #: web/lib/user/TextTemplates.php:126
-#: web/skins/modern/accountstatus/accountstatus.php:229
-#: web/skins/modern/user/js/cat_js.php:90
+#: web/skins/modern/accountstatus/accountstatus.php:227
+#: web/skins/modern/user/js/cat_js.php:94
 msgid "Continue"
 msgstr "Continuare"
 
@@ -720,74 +717,78 @@ msgstr "Personalizat pentru tine"
 msgid "Digitally signed by the organisation that coordinates %s: %s"
 msgstr "Semnat digital de organizația care coordonează %s :%s"
 
-#: web/skins/modern/Menu.php:52
+#: web/skins/modern/Menu.php:57
 msgid "About"
 msgstr "Despre"
 
-#: web/skins/modern/Menu.php:53 web/skins/modern/Menu.php:54
-#: web/skins/modern/Menu.php:55
+#: web/skins/modern/Menu.php:61 web/skins/modern/Menu.php:62
+#: web/skins/modern/Menu.php:65
 #, php-format
 msgid "About %s"
 msgstr "Despre %s"
 
-#: web/skins/modern/Menu.php:59
+#: web/skins/modern/Menu.php:72
 msgid "Language"
 msgstr "Limba"
 
-#: web/skins/modern/Menu.php:61 web/skins/modern/Menu.php:64
-#: web/skins/modern/user/cat_info.php:70
+#: web/skins/modern/Menu.php:77 web/skins/modern/Menu.php:90
+#: web/skins/modern/user/cat_info.php:71
 msgid "Help"
 msgstr "Ajutor"
 
-#: web/skins/modern/Menu.php:62
+#: web/skins/modern/Menu.php:80
 msgid "My institution is not listed"
 msgstr "Instituția mea nu este pe listă"
 
-#: web/skins/modern/Menu.php:62 web/skins/modern/Menu.php:63
-#: web/skins/modern/Menu.php:65 web/skins/modern/Menu.php:66
-#: web/skins/modern/Menu.php:67
+#: web/skins/modern/Menu.php:81 web/skins/modern/Menu.php:86
+#: web/skins/modern/Menu.php:96 web/skins/modern/Menu.php:99
+#: web/skins/modern/Menu.php:100 web/skins/modern/Menu.php:104
 msgid "FAQ"
 msgstr "Întrebări frecvente"
 
-#: web/skins/modern/Menu.php:63
+#: web/skins/modern/Menu.php:85
 msgid "My device is not listed"
 msgstr "Dispozitivul meu nu este pe listă"
 
-#: web/skins/modern/Menu.php:65
+#: web/skins/modern/Menu.php:95
 msgid "What is eduroam"
 msgstr "Ce este eduroam"
 
-#: web/skins/modern/Menu.php:67
+#: web/skins/modern/Menu.php:103
 msgid "Contact"
 msgstr "Contact"
 
-#: web/skins/modern/Menu.php:68
+#: web/skins/modern/Menu.php:107
 msgid "Diagnostics"
 msgstr "Diagnostice"
 
-#: web/skins/modern/Menu.php:72
+#: web/skins/modern/Menu.php:115
 msgid "Manage"
 msgstr "Administrare"
 
-#: web/skins/modern/Menu.php:73
+#: web/skins/modern/Menu.php:117
 #, php-format
 msgid "%s admin access"
 msgstr "%s accesul administratorului "
 
-#: web/skins/modern/Menu.php:74
+#: web/skins/modern/Menu.php:118
 #, php-format
 msgid "%s admin:<br>manage your IdP"
 msgstr "%sadmin<br>administrează IdP dumneavoastră"
 
-#: web/skins/modern/Menu.php:75 web/skins/modern/Menu.php:76
+#: web/skins/modern/Menu.php:119 web/skins/modern/Menu.php:120
 msgid "Become a CAT developer"
 msgstr "Poți să devi un dezvoltator CAT"
 
-#: web/skins/modern/Menu.php:80
+#: web/skins/modern/Menu.php:126
 msgid "Terms of use"
 msgstr "Termeni de utilizare "
 
-#: web/skins/modern/div_user_welcome.php:33
+#: web/skins/modern/index.php:81 web/skins/modern/test.php:80
+#: web/skins/msp/index.php:82
+msgid "Authenticating"
+msgstr "Autentifică "
+
 #: web/skins/msp/div_user_welcome.php:33
 msgid ""
 "we would like to warmly welcome you among the several million users of "
@@ -800,7 +801,6 @@ msgstr ""
 "universități, centre de cercetare și alte locuri de pe glob. Toate acestea "
 "complet gratuit!"
 
-#: web/skins/modern/div_user_welcome.php:36
 #: web/skins/msp/div_user_welcome.php:36
 msgid ""
 "Now that you have downloaded and installed a client configurator, all you "
@@ -813,12 +813,7 @@ msgstr ""
 "să vă folosiți datele dumneavoastră (adică să vă folosiți 'numele de "
 "utilizator si parola' sau 'certificatul personal') - și o sa fiți online!"
 
-#: web/skins/modern/index.php:87 web/skins/modern/test.php:80
-#: web/skins/msp/index.php:82
-msgid "Authenticating"
-msgstr "Autentifică "
-
-#: web/skins/modern/accountstatus/accountstatus.php:82
+#: web/skins/modern/accountstatus/accountstatus.php:80
 msgid ""
 "You attempted to download an installer that was already downloaded before. "
 "Please request a new token from your administrator instead."
@@ -827,16 +822,16 @@ msgstr ""
 "descărcat înainte. Vă rugăm să solicitați un nou jeton de la administratorul "
 "dumneavoastră."
 
-#: web/skins/modern/accountstatus/accountstatus.php:82
+#: web/skins/modern/accountstatus/accountstatus.php:80
 msgid "Attempt to reuse download link"
 msgstr "Încercați să reutilizați linkul de descărcare"
 
-#: web/skins/modern/accountstatus/accountstatus.php:93
+#: web/skins/modern/accountstatus/accountstatus.php:91
 #, php-format
 msgid "You are a new user without a history of %s credentials."
 msgstr "Sunteți un utilizator nou fără istoricul de %s acreditare."
 
-#: web/skins/modern/accountstatus/accountstatus.php:99
+#: web/skins/modern/accountstatus/accountstatus.php:97
 #, php-format
 msgid "You have <strong>%d</strong> currently valid %s credential."
 msgid_plural "You have <strong>%d</strong> currently valid %s credentials."
@@ -844,7 +839,7 @@ msgstr[0] "Aveți <strong>%d</strong>valide%s credențiale"
 msgstr[1] "Aveti <strong>%d</strong>valide%scredențiale"
 msgstr[2] "Aveți<strong>%d</strong>curente valide%scredențiale."
 
-#: web/skins/modern/accountstatus/accountstatus.php:103
+#: web/skins/modern/accountstatus/accountstatus.php:101
 #, php-format
 msgid "<strong>%d</strong> of your credentials is not valid any more."
 msgid_plural "<strong>%d</strong> of your credentials are not valid any more."
@@ -852,12 +847,12 @@ msgstr[0] "<strong>%d</strong>din credențiale nu mai sunt valide."
 msgstr[1] "<strong>%d</strong>din credențiale nu mai sunt valide."
 msgstr[2] "<strong>%d</strong>din credențiale nu mai sunt valide."
 
-#: web/skins/modern/accountstatus/accountstatus.php:105
+#: web/skins/modern/accountstatus/accountstatus.php:103
 msgid "I want to see the details."
 msgstr "Vreau sa văd detaliile"
 
 #. only show this extra info in the non-trivial case.
-#: web/skins/modern/accountstatus/accountstatus.php:114
+#: web/skins/modern/accountstatus/accountstatus.php:112
 #, php-format
 msgid ""
 "Your invitation token is valid for %d more device activations (%d have "
@@ -866,7 +861,7 @@ msgstr ""
 "Jetonul dumneavoastră de invitație este valabil pentru mai multe dispozitive "
 "%d de activități ( %dau fost deja folosite)."
 
-#: web/skins/modern/accountstatus/accountstatus.php:117
+#: web/skins/modern/accountstatus/accountstatus.php:115
 msgid ""
 "Unfortunately, we are unable to determine your device's operating system. If "
 "you have made modifications on your device which prevent it from being "
@@ -880,7 +875,7 @@ msgstr ""
 "„User Agent”), vă rugăm să anulați aceste modificări. Puteți reveni la "
 "această pagină; linkul de invitație nu a fost încă utilizat."
 
-#: web/skins/modern/accountstatus/accountstatus.php:124
+#: web/skins/modern/accountstatus/accountstatus.php:122
 #, php-format
 msgid ""
 "Unfortunately, the operating system your device uses (%s) is currently not "
@@ -894,13 +889,13 @@ msgstr ""
 "Puteți vizita mai târziu această pagină cu un sistem de operare acceptat; "
 "linkul de invitație nu a fost încă utilizat."
 
-#: web/skins/modern/accountstatus/accountstatus.php:136
+#: web/skins/modern/accountstatus/accountstatus.php:134
 #, php-format
 msgid "You can now download a personalised  %s installation program."
 msgstr "Poți să descarci un program de instalare personalizat %s"
 
 #. echo sprintf(_("The installation program is <span class='emph'>strictly personal</span>, to be used <span class='emph'>only on this device (%s)</span>, and it is <span class='emph'>not permitted to share</span> this information with anyone."), $statusInfo['OS']['display']);
-#: web/skins/modern/accountstatus/accountstatus.php:138
+#: web/skins/modern/accountstatus/accountstatus.php:136
 #, php-format
 msgid ""
 "The installation program is <span class='emph'>strictly personal</span>, to "
@@ -911,7 +906,7 @@ msgstr ""
 "folosit<span class='emph'>doar pe acest dispozitiv (%s)</span>, și nu "
 "este<span class='emph'>permis să fie transmis</span>informația cu nimeni"
 
-#: web/skins/modern/accountstatus/accountstatus.php:139
+#: web/skins/modern/accountstatus/accountstatus.php:137
 #, php-format
 msgid ""
 "When the system detects abuse such as sharing login data with others, all "
@@ -923,7 +918,7 @@ msgstr ""
 "fi revocate și veți putea fi sancționat de către administratorul "
 "dumneavoastră local %s."
 
-#: web/skins/modern/accountstatus/accountstatus.php:140
+#: web/skins/modern/accountstatus/accountstatus.php:138
 msgid ""
 "During the installation process, you will be asked for the following import "
 "PIN. This only happens once during the installation. You do not have to "
@@ -933,17 +928,17 @@ msgstr ""
 "import. Acest lucru se întâmplă o singură dată în timpul instalării. Nu "
 "trebuie să scrieți acest PIN."
 
-#: web/skins/modern/accountstatus/accountstatus.php:145
+#: web/skins/modern/accountstatus/accountstatus.php:143
 #, php-format
 msgid "Import PIN: %s"
 msgstr "Importă PIN:%s"
 
-#: web/skins/modern/accountstatus/accountstatus.php:150
+#: web/skins/modern/accountstatus/accountstatus.php:148
 #, php-format
 msgid "Click here to download your %s installer!"
 msgstr "Apasă aici pentru a descărca %s programul de instalare!"
 
-#: web/skins/modern/accountstatus/accountstatus.php:155
+#: web/skins/modern/accountstatus/accountstatus.php:153
 #, php-format
 msgid ""
 "Unfortunately, the invitation link you just used is too old. The %s sign-up "
@@ -955,11 +950,11 @@ msgstr ""
 "utiliza acest link. Vă rugăm să cereți administratorului dvs. să vă "
 "elibereze un nou link de invitație."
 
-#: web/skins/modern/accountstatus/accountstatus.php:162
+#: web/skins/modern/accountstatus/accountstatus.php:160
 msgid "Account information not found"
 msgstr "Informațiile despre cont nu au fost găsite"
 
-#: web/skins/modern/accountstatus/accountstatus.php:163
+#: web/skins/modern/accountstatus/accountstatus.php:161
 #, php-format
 msgid ""
 "The invitation link you followed does not map to any invitation we have on "
@@ -968,7 +963,7 @@ msgstr ""
 "Linkul de invitație pe care l-ați urmat nu corespunde cu nicio invitație pe "
 "care o avem în sistem."
 
-#: web/skins/modern/accountstatus/accountstatus.php:163
+#: web/skins/modern/accountstatus/accountstatus.php:161
 #, php-format
 msgid ""
 "You should use the exact link you got during sign-up to come here. "
@@ -982,8 +977,8 @@ msgstr ""
 "logare cu un certificat de client (selectați un certificat cu un nume care "
 "se termină în „…%s”)."
 
-#: web/skins/modern/accountstatus/accountstatus.php:196
-#: web/skins/modern/user/js/cat_js.php:85
+#: web/skins/modern/accountstatus/accountstatus.php:194
+#: web/skins/modern/user/js/cat_js.php:89
 msgid ""
 "If you encounter problems, then you can obtain direct assistance from your "
 "organisation at:"
@@ -991,8 +986,8 @@ msgstr ""
 "Dacă o sa mai întâlniți probleme, atunci puteți obține asistență de la "
 "organizația dumneavoatră la:"
 
-#: web/skins/modern/accountstatus/accountstatus.php:198
-#: web/skins/modern/user/js/cat_js.php:86
+#: web/skins/modern/accountstatus/accountstatus.php:196
+#: web/skins/modern/user/js/cat_js.php:90
 msgid ""
 "If you encounter problems you should ask those who gave you your account for "
 "help."
@@ -1000,60 +995,60 @@ msgstr ""
 "Dacă întâlniți probleme ar trebuii să-i întrebați pe cei care v-au dat "
 "contul pentru ajutor."
 
-#: web/skins/modern/accountstatus/accountstatus.php:214
+#: web/skins/modern/accountstatus/accountstatus.php:212
 #, php-format
 msgid "Your personal %s account status page"
 msgstr "Pagina persoanală  %s a contului dumneavoastră"
 
-#: web/skins/modern/accountstatus/accountstatus.php:250
+#: web/skins/modern/accountstatus/accountstatus.php:248
 msgid "Current login tokens"
 msgstr "Jetoane de autentificare curente"
 
-#: web/skins/modern/accountstatus/accountstatus.php:251
+#: web/skins/modern/accountstatus/accountstatus.php:249
 msgid "Previous login tokens"
 msgstr "Jetoane anterioare de logare"
 
-#: web/skins/modern/accountstatus/accountstatus.php:252
+#: web/skins/modern/accountstatus/accountstatus.php:250
 msgid "Revoked login tokens"
 msgstr "Jetoane revocate de logare"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Serial Number"
 msgstr "Număr de serie"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Pseudonym"
 msgstr "Pseudonim"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Device Type"
 msgstr "Tipul dispozitivului"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Issue Date"
 msgstr "Data emiterii problemei"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Expiry Date"
 msgstr "Data expirării"
 
-#: web/skins/modern/accountstatus/accountstatus.php:263
+#: web/skins/modern/accountstatus/accountstatus.php:261
 msgid "invalid token"
 msgstr "Jeton invalid "
 
-#: web/skins/modern/accountstatus/accountstatus.php:275
+#: web/skins/modern/accountstatus/accountstatus.php:273
 msgid "revoke"
 msgstr "Revocat"
 
-#: web/skins/modern/accountstatus/accountstatus.php:289
+#: web/skins/modern/accountstatus/accountstatus.php:287
 msgid "The details are displayed below."
 msgstr "Detaliile sunt afișate mai jos."
 
-#: web/skins/modern/accountstatus/accountstatus.php:295
+#: web/skins/modern/accountstatus/accountstatus.php:293
 msgid "Really revoke this access credential?"
 msgstr "Revocați aceast credențial de acces?"
 
-#: web/skins/modern/user/cat_info.php:100
+#: web/skins/modern/user/cat_info.php:102
 #, php-format
 msgid ""
 "You must have received an invitation from your %s %s before being able to "
@@ -1062,15 +1057,15 @@ msgstr ""
 "Trebuie să fi primit o invitație de la %s%sdvs. înainte de a vă putea "
 "gestiona%s. În acest caz, vă rugăm să continuați și să vă autentificați."
 
-#: web/skins/modern/user/cat_info.php:102
+#: web/skins/modern/user/cat_info.php:104
 msgid "Please authenticate yourself and login"
 msgstr "Vă rugăm să vă autentificați și să vă conectați"
 
-#: web/skins/modern/user/cat_info.php:107
+#: web/skins/modern/user/cat_info.php:109
 msgid "Login"
 msgstr "Autentificare"
 
-#: web/skins/modern/user/cat_info.php:108
+#: web/skins/modern/user/cat_info.php:110
 msgid ""
 "Did you forget with which Identity Provider you logged in to the system? We "
 "can try to find out if you specify the email address with which you were "
@@ -1082,12 +1077,12 @@ msgstr ""
 "în sistem în caseta de mai jos. Este posibil să nu funcționeze dacă ați fost "
 "invitat de pe un site web al unei terțe părți prin intermediul AdminAPI."
 
-#: web/skins/modern/user/cat_info.php:109
+#: web/skins/modern/user/cat_info.php:111
 msgid "Get IdP Reminder"
 msgstr "Primește o notificare IdP"
 
 #. print "idp = $idpId;\n";
-#: web/skins/modern/user/js/cat_js.php:48
+#: web/skins/modern/user/js/cat_js.php:52
 msgid ""
 "This is embarrassing. Generation of your installer failed. System admins "
 "have been notified. We will try to take care of the problem as soon as "
@@ -1097,34 +1092,34 @@ msgstr ""
 "Administratorii de sistem au fost anunțați. Vom încerca să avem grijă de "
 "problemă cât mai curând posibil."
 
-#: web/skins/modern/user/js/cat_js.php:80
+#: web/skins/modern/user/js/cat_js.php:84
 msgid "no matching data found"
 msgstr "Nu s-au găsit date potrivite"
 
-#: web/skins/modern/user/js/cat_js.php:81
+#: web/skins/modern/user/js/cat_js.php:85
 msgid "select"
 msgstr "Selectați"
 
-#: web/skins/modern/user/js/cat_js.php:82
+#: web/skins/modern/user/js/cat_js.php:86
 msgid "WWW:"
 msgstr "WWW:"
 
-#: web/skins/modern/user/js/cat_js.php:83
+#: web/skins/modern/user/js/cat_js.php:87
 msgid "email:"
 msgstr "e-mail:"
 
-#: web/skins/modern/user/js/cat_js.php:84
+#: web/skins/modern/user/js/cat_js.php:88
 msgid "tel:"
 msgstr "tel:"
 
-#: web/skins/modern/user/js/cat_js.php:87
+#: web/skins/modern/user/js/cat_js.php:91
 msgid ""
 "This device cannot be configured with the settings used in your organisation."
 msgstr ""
 " Acest dispozitiv nu poate fi configurat cu setările utilizate în "
 "organizația dumneavoastră"
 
-#: web/skins/modern/user/js/cat_js.php:88
+#: web/skins/modern/user/js/cat_js.php:92
 msgid ""
 "Your site administrator has specified that this device should be configured "
 "with resources located on a local page. When you click <b>Continue</b> this "
@@ -1134,31 +1129,31 @@ msgstr ""
 "configurat cu resurse situate pe o pagină locală. Când faceți clic pe "
 "<b>Continuare</b>această pagină va fi deschisă într-o fereastră / filă nouă."
 
-#: web/skins/modern/user/js/cat_js.php:91
+#: web/skins/modern/user/js/cat_js.php:95
 msgid "Close"
 msgstr "Închide"
 
-#: web/skins/modern/user/js/cat_js.php:92
+#: web/skins/modern/user/js/cat_js.php:96
 msgid "No providers found for this email"
 msgstr "Nu au fost găsiți furnizori pentru acest e-mail"
 
-#: web/skins/modern/user/js/cat_js.php:93
+#: web/skins/modern/user/js/cat_js.php:97
 msgid "Your IdP is:"
 msgstr "IdP tău este:"
 
-#: web/skins/modern/user/js/cat_js.php:94
+#: web/skins/modern/user/js/cat_js.php:98
 msgid "Your IdP could be one of:"
 msgstr "IdP tău ar putea fi :"
 
-#: web/skins/modern/user/js/cat_js.php:95
+#: web/skins/modern/user/js/cat_js.php:99
 msgid "Missing email address"
 msgstr "Lipsește adresa de e-mail"
 
-#: web/skins/modern/user/js/cat_js.php:96
+#: web/skins/modern/user/js/cat_js.php:100
 msgid "This entry was last updated at:"
 msgstr "Această înregistrare a fost actualizată :"
 
-#: web/skins/modern/user/js/cat_js.php:97
+#: web/skins/modern/user/js/cat_js.php:101
 msgid ""
 "If you intend to download an installer which also enables OpenRoaming then "
 "you must accept OpenRoaming Terms and Conditions."
@@ -1166,7 +1161,7 @@ msgstr ""
 "Dacă intenționați să descărcați un kit de instalare care activează și "
 "OpenRoaming, atunci trebuie să acceptați Termenii și condițiile OpenRoaming."
 
-#: web/skins/modern/user/js/cat_js.php:98
+#: web/skins/modern/user/js/cat_js.php:102
 msgid ""
 "If you select installers with OpenRoaming support, remember to indicate your "
 "consent."
@@ -1174,11 +1169,11 @@ msgstr ""
 "Dacă selectați programe de instalare cu suport OpenRoaming, rețineți să vă "
 "indicați acordul."
 
-#: web/skins/modern/user/js/cat_js.php:99
+#: web/skins/modern/user/js/cat_js.php:103
 msgid "The installer has built-in OpenRoaming support."
 msgstr "Kitul de instalare are suport OpenRoaming inclus."
 
-#: web/skins/modern/user/js/cat_js.php:100
+#: web/skins/modern/user/js/cat_js.php:104
 #, php-format
 msgid ""
 "I want to use OpenRoaming and have read and accept <a href='%s' "
@@ -1187,38 +1182,38 @@ msgstr ""
 "Doresc să folosesc OpenRoaming și am citit și accept <a href='%s' "
 "target='_blank'>%s</a>"
 
-#: web/skins/modern/user/js/cat_js.php:101
+#: web/skins/modern/user/js/cat_js.php:105
 #, php-format
 msgid "I have read and accept <a href='%s' target='_blank'>%s</a>"
 msgstr "Am citit și accept <a href='%s' target='_blank'>%s</a>"
 
-#: web/skins/modern/user/js/cat_js.php:102
+#: web/skins/modern/user/js/cat_js.php:106
 msgid "OpenRoaming is not supported on this device"
 msgstr "OpenRoaming nu este suportat pe acest dispozitiv"
 
-#: web/skins/modern/user/js/cat_js.php:106
+#: web/skins/modern/user/js/cat_js.php:110
 #, php-format
 msgid "%s only"
 msgstr "doar %s"
 
-#: web/skins/modern/user/js/cat_js.php:107
+#: web/skins/modern/user/js/cat_js.php:111
 #, php-format
 msgid "%s and OpenRoaming"
 msgstr "%s și OpenRoaming"
 
-#: web/skins/modern/user/js/cat_js.php:111
+#: web/skins/modern/user/js/cat_js.php:115
 msgid "Organisation"
 msgstr "Organizația"
 
-#: web/skins/modern/user/js/cat_js.php:112
+#: web/skins/modern/user/js/cat_js.php:116
 msgid "Select your organisation"
 msgstr "Selectați organizația dumneavoastră"
 
-#: web/skins/modern/user/js/cat_js.php:113
+#: web/skins/modern/user/js/cat_js.php:117
 msgid "Help, my organisation is not on the list"
 msgstr "Ajutor, organizația mea nu se află pe listă"
 
-#: web/skins/modern/user/js/cat_js.php:114
+#: web/skins/modern/user/js/cat_js.php:118
 #, php-format
 msgid ""
 "This system relies on information supplied by local %s administrators. If "
@@ -1229,64 +1224,64 @@ msgstr ""
 "locali. Dacă organizația dvs. nu se află pe listă, atunci îndoiți-le să "
 "adauge informații în %sbaza de date."
 
-#: web/skins/modern/user/js/cat_js.php:115
+#: web/skins/modern/user/js/cat_js.php:119
 msgid "Locate me more accurately using HTML5 Geo-Location"
 msgstr "Localizați-mă mai precis folosind locația-Geo HTML5"
 
-#: web/skins/modern/user/js/cat_js.php:116
+#: web/skins/modern/user/js/cat_js.php:120
 msgid "Show organisations in"
 msgstr "Afișați organizații în"
 
-#: web/skins/modern/user/js/cat_js.php:117
+#: web/skins/modern/user/js/cat_js.php:121
 msgid "all countries"
 msgstr "Toate țările"
 
-#: web/skins/modern/user/js/cat_js.php:118
+#: web/skins/modern/user/js/cat_js.php:122
 msgid "or search for an organisation, for example University of Oslo"
 msgstr "Sau căutați o organizație, de exemplu Universitatea din Oslo"
 
-#: web/skins/modern/user/js/cat_js.php:119
+#: web/skins/modern/user/js/cat_js.php:123
 msgid "show all countries"
 msgstr "Arătați toate țările"
 
-#: web/skins/modern/user/js/cat_js.php:120
+#: web/skins/modern/user/js/cat_js.php:124
 msgid "Results limited to"
 msgstr "Rezultate limitate la"
 
-#: web/skins/modern/user/js/cat_js.php:121
+#: web/skins/modern/user/js/cat_js.php:125
 msgid "entries - show more"
 msgstr "Intrări - arată mai multe"
 
-#: web/skins/modern/user/js/cat_js.php:122
+#: web/skins/modern/user/js/cat_js.php:126
 msgid "Nearby"
 msgstr "Din apropiere "
 
-#: web/skins/modern/user/js/cat_js.php:123
+#: web/skins/modern/user/js/cat_js.php:127
 msgid "Location timeout"
 msgstr "Întreruperea locației"
 
-#: web/skins/modern/user/js/cat_js.php:124
+#: web/skins/modern/user/js/cat_js.php:128
 msgid "Could not get your position"
 msgstr "Nu s-a putut afla pozitia dumneavoastră"
 
-#: web/skins/modern/user/js/cat_js.php:125
+#: web/skins/modern/user/js/cat_js.php:129
 msgid "Your browser has denied access to your location"
 msgstr ""
 "Motorul dumneavoastră de căutare a respins accesul la locația dumneavoastră"
 
-#: web/skins/modern/user/js/cat_js.php:126
+#: web/skins/modern/user/js/cat_js.php:130
 msgid "Unknown location error"
 msgstr "Eroare de locație necunoscută"
 
-#: web/skins/modern/user/js/cat_js.php:127
+#: web/skins/modern/user/js/cat_js.php:131
 msgid "You are here:"
 msgstr "Dumneavoastră sunteți aici:"
 
-#: web/skins/modern/user/js/cat_js.php:128
+#: web/skins/modern/user/js/cat_js.php:132
 msgid "Getting your location..."
 msgstr "Obținem adresa dumneavoastră"
 
-#: web/skins/modern/user/js/cat_js.php:129
+#: web/skins/modern/user/js/cat_js.php:133
 msgid "Nearby providers shown on top."
 msgstr "Furnizori din apropiere afișați în partea de sus."
 

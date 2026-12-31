@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eduroam CAT\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-01 12:55+0200\n"
+"POT-Creation-Date: 2026-12-31 12:20+0100\n"
 "PO-Revision-Date: 2011-10-27 10:56+0000\n"
 "Last-Translator: Marko Eremija <marko.eremija@amres.ac.rs>, 2018\n"
 "Language-Team: Serbian (Serbia) (http://app.transifex.com/eduroam_devel/cat/"
@@ -427,7 +427,7 @@ msgstr ""
 #. 'text'=>sprintf(_(""))
 #. ));
 #.
-#: web/user/faq.php:95 web/skins/modern/user/cat_info.php:80
+#: web/user/faq.php:95 web/skins/modern/user/cat_info.php:81
 msgid "Frequently Asked Questions"
 msgstr "Često postavljena pitanja"
 
@@ -449,8 +449,8 @@ msgstr "Dobrodošli na %s"
 msgid "View this page in"
 msgstr "Pogledajte ovu stranicu na nekom od sledećih jezika"
 
-#: web/4013.php:53 web/404.php:52 web/skins/modern/Menu.php:49
-#: web/skins/modern/Menu.php:144
+#: web/4013.php:53 web/404.php:52 web/skins/modern/Menu.php:51
+#: web/skins/modern/Menu.php:244
 msgid "Start page"
 msgstr "Početna stranica"
 
@@ -516,8 +516,7 @@ msgstr ""
 "Preuzimanje će početi ubrzo. U slučaju problema sa automatskim preuzimanjem, "
 "molim vas koristite direktan <a href=''>link</a> za preuzimanje."
 
-#: web/lib/user/TextTemplates.php:88 web/skins/modern/div_user_welcome.php:30
-#: web/skins/msp/div_user_welcome.php:30
+#: web/lib/user/TextTemplates.php:88 web/skins/msp/div_user_welcome.php:30
 #, php-format
 msgid "Dear user from %s,"
 msgstr "Dragi korisniče iz %s,"
@@ -535,8 +534,7 @@ msgstr ""
 "vaše  kredencijale (to je naš formalni naziv za korisničko ime i lozinku ili "
 "'lični sertifikat') - da biste bili online!"
 
-#: web/lib/user/TextTemplates.php:90 web/skins/modern/div_user_welcome.php:38
-#: web/skins/msp/div_user_welcome.php:38
+#: web/lib/user/TextTemplates.php:90 web/skins/msp/div_user_welcome.php:38
 #, php-format
 msgid ""
 "Should you have any problems using this service, please always contact the "
@@ -571,8 +569,7 @@ msgid ""
 msgstr ""
 
 #. $this->templates[WELCOME_ABOARD_TERMS] .= "<p>"._("I agree to be bound by these Terms and Conditions.")."</p>";
-#: web/lib/user/TextTemplates.php:110 web/skins/modern/div_user_welcome.php:41
-#: web/skins/msp/div_user_welcome.php:41
+#: web/lib/user/TextTemplates.php:110 web/skins/msp/div_user_welcome.php:41
 msgid "Back to downloads"
 msgstr "Nazad na preuzimanja"
 
@@ -651,8 +648,8 @@ msgstr ""
 "podršku u novom prozoru/kartici."
 
 #: web/lib/user/TextTemplates.php:126
-#: web/skins/modern/accountstatus/accountstatus.php:229
-#: web/skins/modern/user/js/cat_js.php:90
+#: web/skins/modern/accountstatus/accountstatus.php:227
+#: web/skins/modern/user/js/cat_js.php:94
 msgid "Continue"
 msgstr "Nastavi"
 
@@ -684,74 +681,78 @@ msgstr "Prilagođeno vama"
 msgid "Digitally signed by the organisation that coordinates %s: %s"
 msgstr "Digitalno potpisani od organizacije koja kooridinira %s: %s"
 
-#: web/skins/modern/Menu.php:52
+#: web/skins/modern/Menu.php:57
 msgid "About"
 msgstr "Informacije"
 
-#: web/skins/modern/Menu.php:53 web/skins/modern/Menu.php:54
-#: web/skins/modern/Menu.php:55
+#: web/skins/modern/Menu.php:61 web/skins/modern/Menu.php:62
+#: web/skins/modern/Menu.php:65
 #, php-format
 msgid "About %s"
 msgstr "O %s"
 
-#: web/skins/modern/Menu.php:59
+#: web/skins/modern/Menu.php:72
 msgid "Language"
 msgstr "Jezik"
 
-#: web/skins/modern/Menu.php:61 web/skins/modern/Menu.php:64
-#: web/skins/modern/user/cat_info.php:70
+#: web/skins/modern/Menu.php:77 web/skins/modern/Menu.php:90
+#: web/skins/modern/user/cat_info.php:71
 msgid "Help"
 msgstr "Pomoć"
 
-#: web/skins/modern/Menu.php:62
+#: web/skins/modern/Menu.php:80
 msgid "My institution is not listed"
 msgstr "Moja institucija nije na listi"
 
-#: web/skins/modern/Menu.php:62 web/skins/modern/Menu.php:63
-#: web/skins/modern/Menu.php:65 web/skins/modern/Menu.php:66
-#: web/skins/modern/Menu.php:67
+#: web/skins/modern/Menu.php:81 web/skins/modern/Menu.php:86
+#: web/skins/modern/Menu.php:96 web/skins/modern/Menu.php:99
+#: web/skins/modern/Menu.php:100 web/skins/modern/Menu.php:104
 msgid "FAQ"
 msgstr "Često postavljena pitanja"
 
-#: web/skins/modern/Menu.php:63
+#: web/skins/modern/Menu.php:85
 msgid "My device is not listed"
 msgstr "Moj uređaj nije na listi"
 
-#: web/skins/modern/Menu.php:65
+#: web/skins/modern/Menu.php:95
 msgid "What is eduroam"
 msgstr "Šta je eduroam"
 
-#: web/skins/modern/Menu.php:67
+#: web/skins/modern/Menu.php:103
 msgid "Contact"
 msgstr "Kontakt"
 
-#: web/skins/modern/Menu.php:68
+#: web/skins/modern/Menu.php:107
 msgid "Diagnostics"
 msgstr "Dijagnostika"
 
-#: web/skins/modern/Menu.php:72
+#: web/skins/modern/Menu.php:115
 msgid "Manage"
 msgstr "Upravljaj"
 
-#: web/skins/modern/Menu.php:73
+#: web/skins/modern/Menu.php:117
 #, php-format
 msgid "%s admin access"
 msgstr "Administatorski pristup za %s"
 
-#: web/skins/modern/Menu.php:74
+#: web/skins/modern/Menu.php:118
 #, php-format
 msgid "%s admin:<br>manage your IdP"
 msgstr "%s admin:<br>upravljate vašim Davaocem Identiteta"
 
-#: web/skins/modern/Menu.php:75 web/skins/modern/Menu.php:76
+#: web/skins/modern/Menu.php:119 web/skins/modern/Menu.php:120
 msgid "Become a CAT developer"
 msgstr "Postanite CAT developer"
 
-#: web/skins/modern/Menu.php:80
+#: web/skins/modern/Menu.php:126
 msgid "Terms of use"
 msgstr "Uslovi korišćenja"
 
-#: web/skins/modern/div_user_welcome.php:33
+#: web/skins/modern/index.php:81 web/skins/modern/test.php:80
+#: web/skins/msp/index.php:82
+msgid "Authenticating"
+msgstr "Autentifikovanje"
+
 #: web/skins/msp/div_user_welcome.php:33
 msgid ""
 "we would like to warmly welcome you among the several million users of "
@@ -764,7 +765,6 @@ msgstr ""
 "koristite internet resurse na više hiljada univerziteta, u istraživačkim "
 "centrima i drugim lokacijama u svetu. Sve potpuno besplatno!"
 
-#: web/skins/modern/div_user_welcome.php:36
 #: web/skins/msp/div_user_welcome.php:36
 msgid ""
 "Now that you have downloaded and installed a client configurator, all you "
@@ -777,12 +777,7 @@ msgstr ""
 "unesete vaše korisničke kredencijale (to je naš formalni naziv za korisničko "
 "ime i lozinku) - da biste bili online!"
 
-#: web/skins/modern/index.php:87 web/skins/modern/test.php:80
-#: web/skins/msp/index.php:82
-msgid "Authenticating"
-msgstr "Autentifikovanje"
-
-#: web/skins/modern/accountstatus/accountstatus.php:82
+#: web/skins/modern/accountstatus/accountstatus.php:80
 msgid ""
 "You attempted to download an installer that was already downloaded before. "
 "Please request a new token from your administrator instead."
@@ -790,16 +785,16 @@ msgstr ""
 "Pokušali ste da preuzmete instaler koji ste već preuzeli ranije. Umesto "
 "toga, molimo vas da zahtevate novi token od vašeg administratora."
 
-#: web/skins/modern/accountstatus/accountstatus.php:82
+#: web/skins/modern/accountstatus/accountstatus.php:80
 msgid "Attempt to reuse download link"
 msgstr ""
 
-#: web/skins/modern/accountstatus/accountstatus.php:93
+#: web/skins/modern/accountstatus/accountstatus.php:91
 #, php-format
 msgid "You are a new user without a history of %s credentials."
 msgstr "Vi ste novi korisnik bez prethodnih kredencijala za %s."
 
-#: web/skins/modern/accountstatus/accountstatus.php:99
+#: web/skins/modern/accountstatus/accountstatus.php:97
 #, php-format
 msgid "You have <strong>%d</strong> currently valid %s credential."
 msgid_plural "You have <strong>%d</strong> currently valid %s credentials."
@@ -808,7 +803,7 @@ msgstr[1] ""
 "Trenutno imate nekoliko <strong>%d</strong> validnih %s kredencijala."
 msgstr[2] "Trenutno imate više <strong>%d</strong> validnih %s kredencijala."
 
-#: web/skins/modern/accountstatus/accountstatus.php:103
+#: web/skins/modern/accountstatus/accountstatus.php:101
 #, php-format
 msgid "<strong>%d</strong> of your credentials is not valid any more."
 msgid_plural "<strong>%d</strong> of your credentials are not valid any more."
@@ -816,12 +811,12 @@ msgstr[0] "<strong>%d</strong> više nije validan."
 msgstr[1] "<strong>%d</strong> više nisu validni."
 msgstr[2] "<strong>%d</strong> više nisu validni."
 
-#: web/skins/modern/accountstatus/accountstatus.php:105
+#: web/skins/modern/accountstatus/accountstatus.php:103
 msgid "I want to see the details."
 msgstr "Želim da vidim detalje."
 
 #. only show this extra info in the non-trivial case.
-#: web/skins/modern/accountstatus/accountstatus.php:114
+#: web/skins/modern/accountstatus/accountstatus.php:112
 #, php-format
 msgid ""
 "Your invitation token is valid for %d more device activations (%d have "
@@ -829,7 +824,7 @@ msgid ""
 msgstr ""
 "Vaš pozivni token je važeći za još %d uređaja (trenutno je iskorišćeno %d)."
 
-#: web/skins/modern/accountstatus/accountstatus.php:117
+#: web/skins/modern/accountstatus/accountstatus.php:115
 msgid ""
 "Unfortunately, we are unable to determine your device's operating system. If "
 "you have made modifications on your device which prevent it from being "
@@ -843,7 +838,7 @@ msgstr ""
 "poništite. Možete se vratiti na ovu stranicu ponovo; pozivni link još uvek "
 "nije iskorišćen. "
 
-#: web/skins/modern/accountstatus/accountstatus.php:124
+#: web/skins/modern/accountstatus/accountstatus.php:122
 #, php-format
 msgid ""
 "Unfortunately, the operating system your device uses (%s) is currently not "
@@ -856,13 +851,13 @@ msgstr ""
 "posetiti ovu stranicu kada budete imali uređaj sa nekim od podržanih "
 "operativnih sistema; pozivni link još uvek nije iskorišćen."
 
-#: web/skins/modern/accountstatus/accountstatus.php:136
+#: web/skins/modern/accountstatus/accountstatus.php:134
 #, php-format
 msgid "You can now download a personalised  %s installation program."
 msgstr "Sada možete preuzeti personalizovan %s instaler."
 
 #. echo sprintf(_("The installation program is <span class='emph'>strictly personal</span>, to be used <span class='emph'>only on this device (%s)</span>, and it is <span class='emph'>not permitted to share</span> this information with anyone."), $statusInfo['OS']['display']);
-#: web/skins/modern/accountstatus/accountstatus.php:138
+#: web/skins/modern/accountstatus/accountstatus.php:136
 #, php-format
 msgid ""
 "The installation program is <span class='emph'>strictly personal</span>, to "
@@ -873,7 +868,7 @@ msgstr ""
 "može se koristiti <span class='emph'>samo na ovom uređaju (%s)</span>, i "
 "<span class='emph'>nije dozvoljeno deliti </span> ovu informaciju ni sa kim."
 
-#: web/skins/modern/accountstatus/accountstatus.php:139
+#: web/skins/modern/accountstatus/accountstatus.php:137
 #, php-format
 msgid ""
 "When the system detects abuse such as sharing login data with others, all "
@@ -884,7 +879,7 @@ msgstr ""
 "povezivanje sa drugima, sva prava pristupa će biti povučena i možete biti "
 "sankcionisani od strane vašeg lokalnog %s administratora."
 
-#: web/skins/modern/accountstatus/accountstatus.php:140
+#: web/skins/modern/accountstatus/accountstatus.php:138
 msgid ""
 "During the installation process, you will be asked for the following import "
 "PIN. This only happens once during the installation. You do not have to "
@@ -894,17 +889,17 @@ msgstr ""
 "podataka. Ovo se dešava samo jednom u toku instalacije. Ne morate da "
 "zapisujete ovaj PIN."
 
-#: web/skins/modern/accountstatus/accountstatus.php:145
+#: web/skins/modern/accountstatus/accountstatus.php:143
 #, php-format
 msgid "Import PIN: %s"
 msgstr "Uvezi PIN: %s"
 
-#: web/skins/modern/accountstatus/accountstatus.php:150
+#: web/skins/modern/accountstatus/accountstatus.php:148
 #, php-format
 msgid "Click here to download your %s installer!"
 msgstr "Kliknite ovde za preuzimanje %s instalera!"
 
-#: web/skins/modern/accountstatus/accountstatus.php:155
+#: web/skins/modern/accountstatus/accountstatus.php:153
 #, php-format
 msgid ""
 "Unfortunately, the invitation link you just used is too old. The %s sign-up "
@@ -916,18 +911,18 @@ msgstr ""
 "Molimo vas da se obratite administratoru vaše institucije kako bi vam se "
 "izdao novi pozivni link."
 
-#: web/skins/modern/accountstatus/accountstatus.php:162
+#: web/skins/modern/accountstatus/accountstatus.php:160
 msgid "Account information not found"
 msgstr "Informacije o nalogu nisu pronađene"
 
-#: web/skins/modern/accountstatus/accountstatus.php:163
+#: web/skins/modern/accountstatus/accountstatus.php:161
 #, php-format
 msgid ""
 "The invitation link you followed does not map to any invitation we have on "
 "file."
 msgstr ""
 
-#: web/skins/modern/accountstatus/accountstatus.php:163
+#: web/skins/modern/accountstatus/accountstatus.php:161
 #, php-format
 msgid ""
 "You should use the exact link you got during sign-up to come here. "
@@ -941,8 +936,8 @@ msgstr ""
 "logovanje sa klijentskim sertifikatom (odaberite sertifikat čije ime se "
 "završava sa '...%s')."
 
-#: web/skins/modern/accountstatus/accountstatus.php:196
-#: web/skins/modern/user/js/cat_js.php:85
+#: web/skins/modern/accountstatus/accountstatus.php:194
+#: web/skins/modern/user/js/cat_js.php:89
 msgid ""
 "If you encounter problems, then you can obtain direct assistance from your "
 "organisation at:"
@@ -950,8 +945,8 @@ msgstr ""
 "Ukoliko naiđete na probleme, za pomoć se možete obratiti vašoj matičnoj "
 "organizaciji na:"
 
-#: web/skins/modern/accountstatus/accountstatus.php:198
-#: web/skins/modern/user/js/cat_js.php:86
+#: web/skins/modern/accountstatus/accountstatus.php:196
+#: web/skins/modern/user/js/cat_js.php:90
 msgid ""
 "If you encounter problems you should ask those who gave you your account for "
 "help."
@@ -959,60 +954,60 @@ msgstr ""
 "Ukoliko naiđete na probleme za pomoć se obratite onome od koga ste dobili "
 "informacije o vašem nalogu."
 
-#: web/skins/modern/accountstatus/accountstatus.php:214
+#: web/skins/modern/accountstatus/accountstatus.php:212
 #, php-format
 msgid "Your personal %s account status page"
 msgstr "Vaša lična statusna stranica za %s nalog"
 
-#: web/skins/modern/accountstatus/accountstatus.php:250
+#: web/skins/modern/accountstatus/accountstatus.php:248
 msgid "Current login tokens"
 msgstr "Trenutni tokeni za povezivanje"
 
-#: web/skins/modern/accountstatus/accountstatus.php:251
+#: web/skins/modern/accountstatus/accountstatus.php:249
 msgid "Previous login tokens"
 msgstr "Prethodni tokeni za povezivanje"
 
-#: web/skins/modern/accountstatus/accountstatus.php:252
+#: web/skins/modern/accountstatus/accountstatus.php:250
 msgid "Revoked login tokens"
 msgstr "Povučeni tokeni za povezivanje"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Serial Number"
 msgstr "Serijski broj:"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Pseudonym"
 msgstr "Pseudonim"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Device Type"
 msgstr "Tip uređaja"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Issue Date"
 msgstr "Datum izdavanja"
 
-#: web/skins/modern/accountstatus/accountstatus.php:253
+#: web/skins/modern/accountstatus/accountstatus.php:251
 msgid "Expiry Date"
 msgstr "Datum isteka"
 
-#: web/skins/modern/accountstatus/accountstatus.php:263
+#: web/skins/modern/accountstatus/accountstatus.php:261
 msgid "invalid token"
 msgstr "pogrešan token"
 
-#: web/skins/modern/accountstatus/accountstatus.php:275
+#: web/skins/modern/accountstatus/accountstatus.php:273
 msgid "revoke"
 msgstr "povuci"
 
-#: web/skins/modern/accountstatus/accountstatus.php:289
+#: web/skins/modern/accountstatus/accountstatus.php:287
 msgid "The details are displayed below."
 msgstr "Detalji su prikazani ispod."
 
-#: web/skins/modern/accountstatus/accountstatus.php:295
+#: web/skins/modern/accountstatus/accountstatus.php:293
 msgid "Really revoke this access credential?"
 msgstr "Da li zaista želite da povučete ove kredencijale za pristup?"
 
-#: web/skins/modern/user/cat_info.php:100
+#: web/skins/modern/user/cat_info.php:102
 #, php-format
 msgid ""
 "You must have received an invitation from your %s %s before being able to "
@@ -1021,15 +1016,15 @@ msgstr ""
 "Morali ste dobiti pozivnicu od vašeg %s %s pre nego što možete upravljati "
 "vašom %s. Ukoliko ste dobili pozivnicu, nastavite sa prijavom."
 
-#: web/skins/modern/user/cat_info.php:102
+#: web/skins/modern/user/cat_info.php:104
 msgid "Please authenticate yourself and login"
 msgstr "Molmo vas da se autentifikujete i prijavite"
 
-#: web/skins/modern/user/cat_info.php:107
+#: web/skins/modern/user/cat_info.php:109
 msgid "Login"
 msgstr "Prijavite se"
 
-#: web/skins/modern/user/cat_info.php:108
+#: web/skins/modern/user/cat_info.php:110
 msgid ""
 "Did you forget with which Identity Provider you logged in to the system? We "
 "can try to find out if you specify the email address with which you were "
@@ -1041,12 +1036,12 @@ msgstr ""
 "pozvani u polje ispod. Ovo možda neće raditi ukoliko ste pozvani preko web "
 "sajta treće strane korišćenjem AdminAPI-ja."
 
-#: web/skins/modern/user/cat_info.php:109
+#: web/skins/modern/user/cat_info.php:111
 msgid "Get IdP Reminder"
 msgstr "Zahtevaj IdP podsetnik"
 
 #. print "idp = $idpId;\n";
-#: web/skins/modern/user/js/cat_js.php:48
+#: web/skins/modern/user/js/cat_js.php:52
 msgid ""
 "This is embarrassing. Generation of your installer failed. System admins "
 "have been notified. We will try to take care of the problem as soon as "
@@ -1055,34 +1050,34 @@ msgstr ""
 "Ovo je neprijatno. Generisanje vašeg programa za instalaciju nije uspelo. "
 "Administratori sistema su obavešteni. Pokušaćemo da rešimo problem što pre."
 
-#: web/skins/modern/user/js/cat_js.php:80
+#: web/skins/modern/user/js/cat_js.php:84
 msgid "no matching data found"
 msgstr "nema podataka koji se poklapaju"
 
-#: web/skins/modern/user/js/cat_js.php:81
+#: web/skins/modern/user/js/cat_js.php:85
 msgid "select"
 msgstr "odaberite"
 
-#: web/skins/modern/user/js/cat_js.php:82
+#: web/skins/modern/user/js/cat_js.php:86
 msgid "WWW:"
 msgstr "WWW:"
 
-#: web/skins/modern/user/js/cat_js.php:83
+#: web/skins/modern/user/js/cat_js.php:87
 msgid "email:"
 msgstr "email:"
 
-#: web/skins/modern/user/js/cat_js.php:84
+#: web/skins/modern/user/js/cat_js.php:88
 msgid "tel:"
 msgstr "tel:"
 
-#: web/skins/modern/user/js/cat_js.php:87
+#: web/skins/modern/user/js/cat_js.php:91
 msgid ""
 "This device cannot be configured with the settings used in your organisation."
 msgstr ""
 "Ovaj uređaj se ne može konfigurisati prema podešavanjima koja je unela vaša "
 "organizacija."
 
-#: web/skins/modern/user/js/cat_js.php:88
+#: web/skins/modern/user/js/cat_js.php:92
 msgid ""
 "Your site administrator has specified that this device should be configured "
 "with resources located on a local page. When you click <b>Continue</b> this "
@@ -1092,85 +1087,85 @@ msgstr ""
 "koji se nalaze na lokalnoj stranici. Kada kliknete na <b>Nastavi</b> ova "
 "stranica će se otvoriti u novom prizoru/jezičku."
 
-#: web/skins/modern/user/js/cat_js.php:91
+#: web/skins/modern/user/js/cat_js.php:95
 msgid "Close"
 msgstr "Zatvori"
 
-#: web/skins/modern/user/js/cat_js.php:92
+#: web/skins/modern/user/js/cat_js.php:96
 msgid "No providers found for this email"
 msgstr "Nije nađen nijedan provajder za ovaj email"
 
-#: web/skins/modern/user/js/cat_js.php:93
+#: web/skins/modern/user/js/cat_js.php:97
 msgid "Your IdP is:"
 msgstr "Vaš IdP je:"
 
-#: web/skins/modern/user/js/cat_js.php:94
+#: web/skins/modern/user/js/cat_js.php:98
 msgid "Your IdP could be one of:"
 msgstr "Vaš IdP može biti jedan od:"
 
-#: web/skins/modern/user/js/cat_js.php:95
+#: web/skins/modern/user/js/cat_js.php:99
 msgid "Missing email address"
 msgstr "Nedostaje email adresa"
 
-#: web/skins/modern/user/js/cat_js.php:96
+#: web/skins/modern/user/js/cat_js.php:100
 msgid "This entry was last updated at:"
 msgstr ""
 
-#: web/skins/modern/user/js/cat_js.php:97
+#: web/skins/modern/user/js/cat_js.php:101
 msgid ""
 "If you intend to download an installer which also enables OpenRoaming then "
 "you must accept OpenRoaming Terms and Conditions."
 msgstr ""
 
-#: web/skins/modern/user/js/cat_js.php:98
+#: web/skins/modern/user/js/cat_js.php:102
 msgid ""
 "If you select installers with OpenRoaming support, remember to indicate your "
 "consent."
 msgstr ""
 
-#: web/skins/modern/user/js/cat_js.php:99
+#: web/skins/modern/user/js/cat_js.php:103
 msgid "The installer has built-in OpenRoaming support."
 msgstr ""
 
-#: web/skins/modern/user/js/cat_js.php:100
+#: web/skins/modern/user/js/cat_js.php:104
 #, php-format
 msgid ""
 "I want to use OpenRoaming and have read and accept <a href='%s' "
 "target='_blank'>%s</a>"
 msgstr ""
 
-#: web/skins/modern/user/js/cat_js.php:101
+#: web/skins/modern/user/js/cat_js.php:105
 #, php-format
 msgid "I have read and accept <a href='%s' target='_blank'>%s</a>"
 msgstr ""
 
-#: web/skins/modern/user/js/cat_js.php:102
+#: web/skins/modern/user/js/cat_js.php:106
 msgid "OpenRoaming is not supported on this device"
 msgstr ""
 
-#: web/skins/modern/user/js/cat_js.php:106
+#: web/skins/modern/user/js/cat_js.php:110
 #, php-format
 msgid "%s only"
 msgstr ""
 
-#: web/skins/modern/user/js/cat_js.php:107
+#: web/skins/modern/user/js/cat_js.php:111
 #, php-format
 msgid "%s and OpenRoaming"
 msgstr ""
 
-#: web/skins/modern/user/js/cat_js.php:111
+#: web/skins/modern/user/js/cat_js.php:115
 msgid "Organisation"
 msgstr "Organizacija"
 
-#: web/skins/modern/user/js/cat_js.php:112
+#: web/skins/modern/user/js/cat_js.php:116
 msgid "Select your organisation"
 msgstr "Odaberite vašu organizaciju"
 
-#: web/skins/modern/user/js/cat_js.php:113
+#: web/skins/modern/user/js/cat_js.php:117
 msgid "Help, my organisation is not on the list"
 msgstr "Upomoć, moja institucija nije na listi"
 
-#: web/skins/modern/user/js/cat_js.php:114
+#: web/skins/modern/user/js/cat_js.php:118
 #, php-format
 msgid ""
 "This system relies on information supplied by local %s administrators. If "
@@ -1181,63 +1176,63 @@ msgstr ""
 "administratori. Ukoliko vaša institucija nije na listi, onda ih zamolite da "
 "unesu informacije u %s bazu."
 
-#: web/skins/modern/user/js/cat_js.php:115
+#: web/skins/modern/user/js/cat_js.php:119
 msgid "Locate me more accurately using HTML5 Geo-Location"
 msgstr "Lociraj me preciznije koristeći HTML5 geolokaciju"
 
-#: web/skins/modern/user/js/cat_js.php:116
+#: web/skins/modern/user/js/cat_js.php:120
 msgid "Show organisations in"
 msgstr "Prikaži organizacije u"
 
-#: web/skins/modern/user/js/cat_js.php:117
+#: web/skins/modern/user/js/cat_js.php:121
 msgid "all countries"
 msgstr "sve zemlje"
 
-#: web/skins/modern/user/js/cat_js.php:118
+#: web/skins/modern/user/js/cat_js.php:122
 msgid "or search for an organisation, for example University of Oslo"
 msgstr "ili pretražite po imenu institucije, npr. Ekonomski fakultet"
 
-#: web/skins/modern/user/js/cat_js.php:119
+#: web/skins/modern/user/js/cat_js.php:123
 msgid "show all countries"
 msgstr "prikaži sve zemlje"
 
-#: web/skins/modern/user/js/cat_js.php:120
+#: web/skins/modern/user/js/cat_js.php:124
 msgid "Results limited to"
 msgstr "Rezultati ograničeni na"
 
-#: web/skins/modern/user/js/cat_js.php:121
+#: web/skins/modern/user/js/cat_js.php:125
 msgid "entries - show more"
 msgstr "ulazi - prikazi više"
 
-#: web/skins/modern/user/js/cat_js.php:122
+#: web/skins/modern/user/js/cat_js.php:126
 msgid "Nearby"
 msgstr "U blizini"
 
-#: web/skins/modern/user/js/cat_js.php:123
+#: web/skins/modern/user/js/cat_js.php:127
 msgid "Location timeout"
 msgstr "Vremensko ograničenje za određivanje lokacije je isteklo"
 
-#: web/skins/modern/user/js/cat_js.php:124
+#: web/skins/modern/user/js/cat_js.php:128
 msgid "Could not get your position"
 msgstr "Nije moguće odrediti vašu lokaciju"
 
-#: web/skins/modern/user/js/cat_js.php:125
+#: web/skins/modern/user/js/cat_js.php:129
 msgid "Your browser has denied access to your location"
 msgstr "Vaš internet pretraživač je blokirao pristup vašoj lokaciji"
 
-#: web/skins/modern/user/js/cat_js.php:126
+#: web/skins/modern/user/js/cat_js.php:130
 msgid "Unknown location error"
 msgstr "Nepoznata greška o lokaciji"
 
-#: web/skins/modern/user/js/cat_js.php:127
+#: web/skins/modern/user/js/cat_js.php:131
 msgid "You are here:"
 msgstr "Vi ste ovde:"
 
-#: web/skins/modern/user/js/cat_js.php:128
+#: web/skins/modern/user/js/cat_js.php:132
 msgid "Getting your location..."
 msgstr "Određivanje vaše lokacije:"
 
-#: web/skins/modern/user/js/cat_js.php:129
+#: web/skins/modern/user/js/cat_js.php:133
 msgid "Nearby providers shown on top."
 msgstr "Obližnji provajderi su prikazani na vrhu."
 

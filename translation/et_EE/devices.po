@@ -4,16 +4,16 @@
 #
 # Translators:
 # Anne M <anne@eenet.ee>, 2018
-# Anne M <anne@eenet.ee>, 2018-2019,2021-2024
-# Indrek Rokk <indrek.rokk@eenet.ee>, 2018-2019,2021
+# Anne M <anne@eenet.ee>, 2018-2019,2021-2024,2026
+# Indrek Rokk <indrek.rokk@eenet.ee>, 2018-2019,2021,2026
 # eduroam_devel <stefan.winter@restena.lu>, 2019
 msgid ""
 msgstr ""
 "Project-Id-Version: eduroam CAT\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-01 12:55+0200\n"
+"POT-Creation-Date: 2026-12-31 12:20+0100\n"
 "PO-Revision-Date: 2011-10-27 10:57+0000\n"
-"Last-Translator: Anne M <anne@eenet.ee>, 2018-2019,2021-2024\n"
+"Last-Translator: Anne M <anne@eenet.ee>, 2018-2019,2021-2024,2026\n"
 "Language-Team: Estonian (Estonia) (http://app.transifex.com/eduroam_devel/"
 "cat/language/et_EE/)\n"
 "Language: et_EE\n"
@@ -133,16 +133,12 @@ msgstr ""
 "href='chrome://network'>chrome://network</a>. Klõpsa 'Import ONC file' "
 "nuppu. Import tehakse taustal ja uus võrk lisatakse eelistatud võrkudele."
 
-#: devices/Devices-template.php:428
+#: devices/Devices-template.php:428 devices/Devices-template.php:456
 msgid "Android 8 and higher"
 msgstr "Android 8 ja uuem"
 
-#: devices/Devices-template.php:438 devices/Devices-template.php:466
-#: devices/Devices-template.php:483 devices/Devices-template.php:510
-#: devices/Devices-template.php:524 devices/Devices-template.php:538
-#: devices/Devices-template.php:552 devices/Devices-template.php:566
-#: devices/Devices-template.php:580 devices/Devices-template.php:594
-#: devices/Devices-template.php:608
+#: devices/Devices-template.php:436 devices/Devices-template.php:466
+#: devices/Devices-template.php:495 devices/Devices-template.php:512
 #, php-format
 msgid ""
 "Before you proceed with installation on Android systems, please make sure "
@@ -154,16 +150,32 @@ msgstr ""
 "rakendus %s. Rakenduse leiad: %s.  See rakendus kasutab CAT lehelt alla "
 "laaditud faili vajalike seadistuste tegemiseks."
 
-#: devices/Devices-template.php:440 devices/Devices-template.php:468
-#: devices/Devices-template.php:485 devices/Devices-template.php:512
-#: devices/Devices-template.php:526 devices/Devices-template.php:540
-#: devices/Devices-template.php:554 devices/Devices-template.php:568
-#: devices/Devices-template.php:582 devices/Devices-template.php:596
-#: devices/Devices-template.php:610
+#: devices/Devices-template.php:439
+#, php-format
+msgid ""
+"Use our app, it will guide you through the setup process:%s.<p>After "
+"installation, open the app, select your home institution and the app will "
+"collect required information (this will require an internet connection)."
+"<p><span style='font-size:90%%'>If you want to save the configuration for "
+"later offline deployment, you can download it by %s.</span>"
+msgstr ""
+" Meie rakendust kasutades saad läbida paigaldusprotsessi:%s<p>Pärast "
+"paigaldamist ava rakendus, vali oma koduasutus ja rakendus hangib vajaliku "
+"teabe (selleks peab olema internetiühendus).<p><span style='font-"
+"size:90%%'>Kui soovid salvestada seadistust internetiühenduseta "
+"kasutamiseks, saad selle alla laadida: %s.</span>"
+
+#: devices/Devices-template.php:448 devices/Devices-template.php:482
+#: devices/Devices-template.php:526
+msgid "clicking here"
+msgstr "siin klõpsates"
+
+#: devices/Devices-template.php:468 devices/Devices-template.php:497
+#: devices/Devices-template.php:514
 msgid "as local download"
 msgstr "kui kohalik allalaadimine"
 
-#: devices/Devices-template.php:442 devices/Devices-template.php:486
+#: devices/Devices-template.php:470 devices/Devices-template.php:515
 #, php-format
 msgid ""
 "Use our app, it will guide you through the setup process:%s(or download it "
@@ -179,59 +191,23 @@ msgstr ""
 "<p><span style='font-size:90%%'>Kui soovid salvestada seadistust "
 "internetiühenduseta kasutamiseks, saad selle alla laadida: %s.</span>"
 
-#: devices/Devices-template.php:452 devices/Devices-template.php:496
+#: devices/Devices-template.php:481 devices/Devices-template.php:525
 msgid "here"
 msgstr "siin"
 
-#: devices/Devices-template.php:453 devices/Devices-template.php:497
-msgid "clicking here"
-msgstr "siin klõpsates"
-
-#: devices/Devices-template.php:459
+#: devices/Devices-template.php:488
 msgid "Android 8 to 10"
 msgstr "Android 8 kuni 10"
 
-#: devices/Devices-template.php:474
+#: devices/Devices-template.php:503
 msgid "Android 4.3 to 7"
 msgstr "Android 4.3 kuni 7"
 
-#: devices/Devices-template.php:503
-msgid "Android 10.0 Q"
-msgstr "Android 10.0 Q"
-
-#: devices/Devices-template.php:517
-msgid "Android 9.0 Pie"
-msgstr "Android 9.0 Pie"
-
-#: devices/Devices-template.php:531
-msgid "Android 8.0 Oreo"
-msgstr "Android 8.0 Oreo"
-
-#: devices/Devices-template.php:545
-msgid "Android 7.0 Nougat"
-msgstr "Android 7.0 Nougat"
-
-#: devices/Devices-template.php:559
-msgid "Android 6.0 Marshmallow"
-msgstr "Android 6.0 Marshmallow"
-
-#: devices/Devices-template.php:573
-msgid "Android 5.0 Lollipop"
-msgstr "Android 5.0 Lollipop"
-
-#: devices/Devices-template.php:587
-msgid "Android 4.4 KitKat"
-msgstr "Android 4.4 KitKat"
-
-#: devices/Devices-template.php:601
-msgid "Android 4.3"
-msgstr "Android 4.3"
-
-#: devices/Devices-template.php:616 devices/Devices-template.php:639
+#: devices/Devices-template.php:532 devices/Devices-template.php:544
 msgid "EAP config"
 msgstr "EAP seadistus"
 
-#: devices/Devices-template.php:622
+#: devices/Devices-template.php:538
 #, php-format
 msgid ""
 "This option provides an EAP config XML file, which can be consumed by the "
@@ -240,20 +216,7 @@ msgstr ""
 "See suvand annab üldise EAP XML seadistusfaili, mida saab kasutada "
 "eduroamCAT rakenduses Androidi jaoks."
 
-#: devices/Devices-template.php:627
-msgid "EAP generic"
-msgstr "EAP generic"
-
-#: devices/Devices-template.php:632
-#, php-format
-msgid ""
-"This option provides a generic EAP config XML file, which can be consumed by "
-"the GetEduroam applications."
-msgstr ""
-"See suvand annab üldise EAP XML seadistusfaili, mida saab kasutada "
-"GetEduroam rakendustes."
-
-#: devices/Devices-template.php:644
+#: devices/Devices-template.php:549
 #, php-format
 msgid ""
 "This option provides an EAP config XML file with multiple "
@@ -262,7 +225,7 @@ msgstr ""
 "See valik annab EAP seadistamise XML faili mitmete EAPIdentityProvider "
 "koostisosadega kõigis keeleversioonides"
 
-#: devices/Devices-template.php:650
+#: devices/Devices-template.php:555
 msgid "Test"
 msgstr "Test"
 
@@ -582,7 +545,7 @@ msgstr "paroolid ei klapi"
 
 #: devices/linux/DeviceLinux.php:135
 msgid "one of the fields was empty"
-msgstr ""
+msgstr "üks väljadest oli tühi"
 
 #: devices/linux/DeviceLinux.php:136 devices/linux/DeviceLinuxSh.php:136
 msgid "Installation successful"
@@ -641,10 +604,10 @@ msgid ""
 "file if you wish. Be warned that your connection password will be saved in "
 "this file as clear text."
 msgstr ""
-"DBus moodulit ei leitud - palun paigalda dbus-python! \n"
-"NetworkManageri seadistamine ei õnnestunud, kuid saame luua wpa_supplicant "
-"seadistusfaili, kui sooviD. Hoiatus! Su parool salvestatakse sellesse faili "
-"lahtise tekstina."
+"DBus moodulit ei leitud - palun paigalda dbus-python! NetworkManageri "
+"seadistamine ei õnnestunud, kuid saame luua wpa_supplicant seadistusfaili, "
+"kui soovid. Hoiatus! Su ühenduse parool salvestatakse selles failis "
+"avatekstina."
 
 #: devices/linux/DeviceLinux.php:150 devices/linux/DeviceLinuxSh.php:149
 msgid "Write the file"
@@ -690,6 +653,9 @@ msgid ""
 "doing so will introduce a connection delay lasting up to 30 sec. when you "
 "connect to an open wired network."
 msgstr ""
+"Kas seadistada eduroam ka traadiga Ethernetile?\\n\\n Palun võta arvesse, et "
+"see tekitab kuni 30-sekundilise viivituse ühenduse loomisel, kui ühendud "
+"avatud traadiga-võrgu kaudu."
 
 #: devices/linux/DeviceLinux.php:363
 msgid "This installer has been prepared for {0}"
@@ -1138,7 +1104,7 @@ msgstr "Valitud fail: $Cert_file"
 
 #: devices/ms/Files/common.inc:1280 devices/ms/Files/common.inc:1523
 msgid "Show password"
-msgstr ""
+msgstr "Näita parooli"
 
 #: devices/ms/Files/common.inc:1290
 msgid "No certificate file selected"

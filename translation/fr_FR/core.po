@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the PACKAGE package.
 #
 # Translators:
-# Arnaud LAURIOU <arnaud.lauriou@renater.fr>, 2019-2022,2025
+# Arnaud LAURIOU <arnaud.lauriou@renater.fr>, 2019-2022,2025-2026
 # Christian Claveleira <christian.claveleira@renater.fr>, 2018
 # dominique.launay <dominique.launay@renater.fr>, 2013,2015,2018-2019
 # dominique.launay <dominique.launay@renater.fr>, 2012
@@ -13,9 +13,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eduroam CAT\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-01 12:55+0200\n"
+"POT-Creation-Date: 2026-12-31 12:20+0100\n"
 "PO-Revision-Date: 2011-10-27 11:00+0000\n"
-"Last-Translator: Arnaud LAURIOU <arnaud.lauriou@renater.fr>, 2019-2022,2025\n"
+"Last-Translator: Arnaud LAURIOU <arnaud.lauriou@renater.fr>, "
+"2019-2022,2025-2026\n"
 "Language-Team: French (France) (http://app.transifex.com/eduroam_devel/cat/"
 "language/fr_FR/)\n"
 "Language: fr_FR\n"
@@ -39,6 +40,8 @@ msgid ""
 "There is no relevant DNS NAPTR record (%s) for this realm. OpenRoaming will "
 "not work."
 msgstr ""
+"Il n'y a pas d'enregistrement DNS NAPTR (%s) pertinent pour ce domaine. "
+"OpenRoaming ne fonctionnera pas."
 
 #: core/AbstractProfile.php:304
 #, php-format
@@ -46,6 +49,8 @@ msgid ""
 "The DNS NAPTR record (%s) for this realm is not syntax conform. OpenRoaming "
 "will likely not work."
 msgstr ""
+"L'enregistrement DNS NAPTR (%s) de ce domaine n'est pas conforme à la "
+"syntaxe. OpenRoaming ne fonctionnera probablement pas."
 
 #: core/AbstractProfile.php:321
 msgid "The SRV target of an OpenRoaming NAPTR record is unexpected."
@@ -57,6 +62,8 @@ msgstr ""
 msgid ""
 "The DNS SRV target for NAPTR %s does not resolve. OpenRoaming will not work."
 msgstr ""
+"L'enregistrement DNS SRV pour le NAPTR %s ne peut pas être résolue. "
+"OpenRoaming ne fonctionnera pas."
 
 #: core/AbstractProfile.php:339
 msgid ""
@@ -99,297 +106,297 @@ msgstr ""
 "Les diagnostics OpenRoaming initiaux sur la partie DNS (y compris DNSSEC) "
 "sont satisfaisant."
 
-#: core/CAT.php:144
+#: core/CAT.php:145
 msgid "Andorra"
 msgstr "Andorre"
 
-#: core/CAT.php:145
+#: core/CAT.php:146
 msgid "Austria"
 msgstr "Autriche"
 
-#: core/CAT.php:146
+#: core/CAT.php:147
 msgid "Belgium"
 msgstr "Belgique"
 
-#: core/CAT.php:147
+#: core/CAT.php:148
 msgid "Bulgaria"
 msgstr "Bulgarie"
 
-#: core/CAT.php:148
+#: core/CAT.php:149
 msgid "Cyprus"
 msgstr "Chypre"
 
-#: core/CAT.php:149
+#: core/CAT.php:150
 msgid "Czech Republic"
 msgstr "République tchèque"
 
-#: core/CAT.php:150
+#: core/CAT.php:151
 msgid "Denmark"
 msgstr "Danemark"
 
-#: core/CAT.php:151
+#: core/CAT.php:152
 msgid "Estonia"
 msgstr "Estonie"
 
-#: core/CAT.php:152
+#: core/CAT.php:153
 msgid "Finland"
 msgstr "Finlande"
 
-#: core/CAT.php:153
+#: core/CAT.php:154
 msgid "France"
 msgstr "France"
 
-#: core/CAT.php:154
+#: core/CAT.php:155
 msgid "Germany"
 msgstr "Allemagne"
 
-#: core/CAT.php:155
+#: core/CAT.php:156
 msgid "Greece"
 msgstr "Grèce"
 
-#: core/CAT.php:156
+#: core/CAT.php:157
 msgid "Croatia"
 msgstr "Croatie"
 
-#: core/CAT.php:157
+#: core/CAT.php:158
 msgid "Ireland"
 msgstr "Irlande"
 
-#: core/CAT.php:158
+#: core/CAT.php:159
 msgid "Iceland"
 msgstr "Islande"
 
-#: core/CAT.php:159
+#: core/CAT.php:160
 msgid "Italy"
 msgstr "Italie"
 
-#: core/CAT.php:160
+#: core/CAT.php:161
 msgid "Hungary"
 msgstr "Hongrie"
 
-#: core/CAT.php:161
+#: core/CAT.php:162
 msgid "Kosovo"
 msgstr "Kosovo"
 
-#: core/CAT.php:162
+#: core/CAT.php:163
 msgid "Luxembourg"
 msgstr "Luxembourg"
 
-#: core/CAT.php:163
+#: core/CAT.php:164
 msgid "Latvia"
 msgstr "Lettonie"
 
-#: core/CAT.php:164
+#: core/CAT.php:165
 msgid "Lithuania"
 msgstr "Lituanie"
 
-#: core/CAT.php:165
+#: core/CAT.php:166
 msgid "Macedonia"
 msgstr "Macédoine"
 
-#: core/CAT.php:166
+#: core/CAT.php:167
 msgid "Serbia"
 msgstr "Serbie"
 
-#: core/CAT.php:167
+#: core/CAT.php:168
 msgid "Netherlands"
 msgstr "Pays-Bas"
 
-#: core/CAT.php:168
+#: core/CAT.php:169
 msgid "Norway"
 msgstr "Norvège"
 
-#: core/CAT.php:169
+#: core/CAT.php:170
 msgid "Poland"
 msgstr "Pologne"
 
-#: core/CAT.php:170
+#: core/CAT.php:171
 msgid "Portugal"
 msgstr "Portugal"
 
-#: core/CAT.php:171
+#: core/CAT.php:172
 msgid "Romania"
 msgstr "Roumanie"
 
-#: core/CAT.php:172
+#: core/CAT.php:173
 msgid "Slovenia"
 msgstr "Slovénie"
 
-#: core/CAT.php:173
+#: core/CAT.php:174
 msgid "Spain"
 msgstr "Espagne"
 
-#: core/CAT.php:174
+#: core/CAT.php:175
 msgid "Sweden"
 msgstr "Suède"
 
-#: core/CAT.php:175
+#: core/CAT.php:176
 msgid "Slovakia"
 msgstr "Slovaquie"
 
-#: core/CAT.php:176
+#: core/CAT.php:177
 msgid "Switzerland"
 msgstr "Suisse"
 
-#: core/CAT.php:177
+#: core/CAT.php:178
 msgid "Turkey"
 msgstr "Turquie"
 
-#: core/CAT.php:178 core/CAT.php:380
+#: core/CAT.php:179 core/CAT.php:381
 msgid "United Kingdom"
 msgstr "Royaume-Uni"
 
-#: core/CAT.php:180
+#: core/CAT.php:181
 msgid "Australia"
 msgstr "Australie"
 
-#: core/CAT.php:181
+#: core/CAT.php:182
 msgid "Canada"
 msgstr "Canada"
 
-#: core/CAT.php:182
+#: core/CAT.php:183
 msgid "Israel"
 msgstr "Israël"
 
-#: core/CAT.php:183
+#: core/CAT.php:184
 msgid "Japan"
 msgstr "Japon"
 
-#: core/CAT.php:184
+#: core/CAT.php:185
 msgid "New Zealand"
 msgstr "Nouvelle Zélande"
 
-#: core/CAT.php:185
+#: core/CAT.php:186
 msgid "U.S.A."
 msgstr "États-Unis d'Amérique"
 
-#: core/CAT.php:186
+#: core/CAT.php:187
 msgid "Brazil"
 msgstr "Brésil"
 
-#: core/CAT.php:187
+#: core/CAT.php:188
 msgid "Chile"
 msgstr "Chili"
 
-#: core/CAT.php:188
+#: core/CAT.php:189
 msgid "Peru"
 msgstr "Pérou"
 
-#: core/CAT.php:189
+#: core/CAT.php:190
 msgid "Venezuela"
 msgstr "Vénézuéla"
 
-#: core/CAT.php:190
+#: core/CAT.php:191
 msgid "Default"
 msgstr "par défaut"
 
-#: core/CAT.php:191
+#: core/CAT.php:192
 msgid "Armenia"
 msgstr "Arménie"
 
-#: core/CAT.php:192
+#: core/CAT.php:193
 msgid "Azerbaijan"
 msgstr "Azerbaïdjan"
 
 #. 'BY' => ['name'=>_("Belarus")],
-#: core/CAT.php:194
+#: core/CAT.php:195
 msgid "Ecuador"
 msgstr "Équateur"
 
-#: core/CAT.php:195
+#: core/CAT.php:196
 msgid "Hong Kong"
 msgstr "Hong Kong"
 
-#: core/CAT.php:196
+#: core/CAT.php:197
 msgid "Kenya"
 msgstr "Kenya"
 
-#: core/CAT.php:197
+#: core/CAT.php:198
 msgid "Kyrgyzstan"
 msgstr "Kirghizistan"
 
-#: core/CAT.php:198
+#: core/CAT.php:199
 msgid "Korea"
 msgstr "Corée"
 
-#: core/CAT.php:199
+#: core/CAT.php:200
 msgid "Kazakhstan"
 msgstr "Kazakhstan"
 
-#: core/CAT.php:200
+#: core/CAT.php:201
 msgid "Morocco"
 msgstr "Maroc"
 
-#: core/CAT.php:201
+#: core/CAT.php:202
 msgid "Moldova"
 msgstr "Moldavie"
 
-#: core/CAT.php:202
+#: core/CAT.php:203
 msgid "Montenegro"
 msgstr "Monténégro"
 
-#: core/CAT.php:203
+#: core/CAT.php:204
 msgid "Macau"
 msgstr "Macao"
 
-#: core/CAT.php:204
+#: core/CAT.php:205
 msgid "Malta"
 msgstr "Malte"
 
 #. 'RU' => ['name'=>_("Russia")],
-#: core/CAT.php:206
+#: core/CAT.php:207
 msgid "Singapore"
 msgstr "Singapour"
 
-#: core/CAT.php:207
+#: core/CAT.php:208
 msgid "Thailand"
 msgstr "Thaïlande"
 
-#: core/CAT.php:208
+#: core/CAT.php:209
 msgid "Taiwan"
 msgstr "Taïwan"
 
-#: core/CAT.php:209
+#: core/CAT.php:210
 msgid "South Africa"
 msgstr "Afrique du Sud"
 
-#: core/CAT.php:486 core/IdPlist.php:83
+#: core/CAT.php:487 core/IdPlist.php:83
 msgid "Unnamed Entity"
 msgstr "Entité sans nom"
 
-#: core/DeploymentManaged.php:765
+#: core/DeploymentManaged.php:777
 msgid "Profile deactivation succeeded"
 msgstr "La désactivation du profil a réussi"
 
-#: core/DeploymentManaged.php:765
+#: core/DeploymentManaged.php:777
 msgid "Profile activation/modification succeeded"
 msgstr "Activation/modification du profil réussie"
 
-#: core/DeploymentManaged.php:767
+#: core/DeploymentManaged.php:779
 msgid "Profile deactivation failed"
 msgstr "La désactivation du profil a échoué"
 
-#: core/DeploymentManaged.php:767
+#: core/DeploymentManaged.php:779
 msgid "Profile activation/modification failed"
 msgstr "L'activation/modification du profil a échoué"
 
-#: core/DeploymentManaged.php:771
+#: core/DeploymentManaged.php:783
 msgid "on both RADIUS servers: primary and backup"
 msgstr "sur les deux serveurs RADIUS : primaire et secondaire"
 
-#: core/DeploymentManaged.php:774
+#: core/DeploymentManaged.php:786
 msgid "on primary RADIUS server"
 msgstr "sur le serveur RADIUS primaire"
 
-#: core/DeploymentManaged.php:776
+#: core/DeploymentManaged.php:788
 msgid "on backup RADIUS server"
 msgstr "sur le serveur RADIUS secondaire"
 
-#: core/DeploymentManaged.php:784
+#: core/DeploymentManaged.php:796
 msgid "RADIUS profile update problem fixed"
 msgstr "Problème de mise à jour du profil RADIUS corrigé"
 
-#: core/DeploymentManaged.php:786
+#: core/DeploymentManaged.php:798
 msgid "RADIUS profile update problem"
 msgstr "Problème de mise à jour du profil RADIUS"
 
@@ -410,13 +417,13 @@ msgstr ""
 "disponible"
 
 #. this device has stats, but doesn't exist in current config. We don't even know its display name, so display its raw representation
-#: core/Federation.php:117
+#: core/Federation.php:124
 #, php-format
 msgid "(discontinued) %s"
 msgstr "(abandonné) %s"
 
 #. / IdP and SP
-#: core/Federation.php:346 core/common/OutsideComm.php:288
+#: core/Federation.php:353 core/common/OutsideComm.php:288
 #, php-format
 msgid "%s and %s"
 msgstr "%s et %s"
@@ -429,7 +436,7 @@ msgstr "%s et %s"
 #. /                5. nomenclature for "institution"
 #. /                6. product name (e.g. eduroam CAT);
 #. /                7. product long name (e.g. eduroam Configuration Assistant Tool)
-#: core/Federation.php:361
+#: core/Federation.php:368
 #, php-format
 msgid ""
 "Hi,\n"
@@ -461,7 +468,7 @@ msgstr ""
 #. /                4. federation shortname, e.g. "LU";
 #. /                5. product name (e.g. eduroam CAT);
 #. /                6. product long name (e.g. eduroam Configuration Assistant Tool)
-#: core/Federation.php:387
+#: core/Federation.php:394
 #, php-format
 msgid ""
 "Hi,\n"
@@ -489,12 +496,12 @@ msgstr ""
 "%s"
 
 #. / organisation
-#: core/Federation.php:409 core/Federation.php:415
+#: core/Federation.php:416 core/Federation.php:422
 #, php-format
 msgid "%s in your federation was created"
 msgstr "%s dans votre fédération a été crée"
 
-#: core/IdP.php:454
+#: core/IdP.php:455
 #, php-format
 msgid ""
 "Hi,\n"
@@ -517,10 +524,21 @@ msgstr ""
 "\n"
 "%s"
 
-#: core/IdP.php:463
+#: core/IdP.php:464
 #, php-format
 msgid "%s in your federation was deleted"
 msgstr "%s dans votre fédération a été supprimé"
+
+#: core/Security.php:79
+msgid ""
+"This action could not be executed. Perhaps you have used a direct link from "
+"outside of CAT or your CAT session has terminated."
+msgstr ""
+
+#: core/Security.php:80
+#, php-format
+msgid "Go to the main %s admin profile page."
+msgstr ""
 
 #: core/SilverbulletInvitation.php:236
 #, php-format
@@ -617,47 +635,47 @@ msgstr "EAP-pwd"
 #. some config elements are displayable. We need some dummies to
 #. translate the common values for them. If a deployment chooses a
 #. different wording, no translation, sorry
-#: core/common/Entity.php:125
+#: core/common/Entity.php:137
 msgid "National Roaming Operator"
 msgstr "Opérateur National de Mobilité"
 
-#: core/common/Entity.php:126
+#: core/common/Entity.php:138
 msgid "identity provider"
 msgstr "fournisseur d'identité"
 
-#: core/common/Entity.php:127
+#: core/common/Entity.php:139
 msgid "organisation"
 msgstr "établissement"
 
-#: core/common/Entity.php:128
+#: core/common/Entity.php:140
 msgid "Identity Provider"
 msgstr "Fournisseur d'Identité"
 
-#: core/common/Entity.php:129
+#: core/common/Entity.php:141
 msgid "Wi-Fi Hotspot"
 msgstr "Hotspot Wi-Fi"
 
-#: core/common/Entity.php:130
+#: core/common/Entity.php:142
 msgid "Hotspot"
 msgstr "Hotspot"
 
-#: core/common/Entity.php:131
+#: core/common/Entity.php:143
 msgid "Service Provider"
 msgstr "Fournisseur de service"
 
-#: core/common/Entity.php:132
+#: core/common/Entity.php:144
 msgid "participant"
 msgstr "participant"
 
-#: core/common/Entity.php:133
+#: core/common/Entity.php:145
 msgid "Organisation"
 msgstr "Établissement"
 
-#: core/common/Entity.php:134
+#: core/common/Entity.php:146
 msgid "organization"
 msgstr "établissement"
 
-#: core/common/Entity.php:135
+#: core/common/Entity.php:147
 msgid "entity"
 msgstr "organisme"
 
@@ -688,6 +706,9 @@ msgid ""
 " If this mail is not the result of an action taken by you then please report "
 "this to your %s %s administrator.\n"
 msgstr ""
+"Vous vous êtes invité avec succès à gérer %s %s.\n"
+"Si cet e-mail ne résulte pas d'une action de votre part, veuillez le "
+"signaler à votre administrateur %s %s.\n"
 
 #: core/common/OutsideComm.php:303
 #, php-format

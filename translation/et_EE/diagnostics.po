@@ -5,16 +5,16 @@
 #
 # Translators:
 # Indrek Rokk <indrek.rokk@eenet.ee>, 2018
-# Anne M <anne@eenet.ee>, 2025
+# Anne M <anne@eenet.ee>, 2026
 #
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-01 12:55+0200\n"
+"POT-Creation-Date: 2026-12-31 12:20+0100\n"
 "PO-Revision-Date: 2016-07-15 08:52+0000\n"
-"Last-Translator: Anne M <anne@eenet.ee>, 2025\n"
+"Last-Translator: Anne M <anne@eenet.ee>, 2026\n"
 "Language-Team: Estonian (Estonia) (https://app.transifex.com/eduroam_devel/"
 "teams/11799/et_EE/)\n"
 "Language: et_EE\n"
@@ -31,9 +31,9 @@ msgstr "Lõpetatud"
 msgid "Product is not configured to run this check."
 msgstr "Toode ei ole seadistatud selle kontrolli käivitamiseks."
 
-#: core/diag/AbstractTest.php:348 core/diag/RADIUSTestsUI.php:266
-#: core/diag/RADIUSTestsUI.php:281 web/diag/action_realmcheck.php:684
-#: web/diag/action_realmcheck.php:703
+#: core/diag/AbstractTest.php:348 core/diag/RADIUSTestsUI.php:267
+#: core/diag/RADIUSTestsUI.php:282 web/diag/action_realmcheck.php:701
+#: web/diag/action_realmcheck.php:720
 msgid "This check was skipped."
 msgstr "See kontroll jäeti vahele."
 
@@ -65,8 +65,8 @@ msgid ""
 "conversation."
 msgstr "RADIUSe server lükkas autentimistaotluse pärast EAP-suhtlust tagasi."
 
-#: core/diag/AbstractTest.php:391 core/diag/RADIUSTestsUI.php:537
-#: web/diag/action_realmcheck.php:135
+#: core/diag/AbstractTest.php:391 core/diag/RADIUSTestsUI.php:549
+#: web/diag/action_realmcheck.php:133
 msgid "Connection refused"
 msgstr "Ühendusest keeldumine."
 
@@ -178,6 +178,8 @@ msgid ""
 "The certificate does not contain any CN or subjectAltName:DNS which is a "
 "valid hostname. This can be problematic on some supplicants."
 msgstr ""
+"Sertifikaat ei sisalda  CN ega subjectAltName:DNS, mis oleks kehtiv "
+"hostinimi. See võib mõnede programmide puhul probleeme tekitada."
 
 #: core/diag/AbstractTest.php:497
 msgid ""
@@ -452,12 +454,12 @@ msgstr "Kõnealuse lõppkasutaja MAC-aadress:"
 msgid "Additional Comments:"
 msgstr "Lisamärkused:"
 
-#: core/diag/RADIUSTests.php:1380
+#: core/diag/RADIUSTests.php:1416
 #, php-format
 msgid "Connected to %s."
 msgstr "Ühendatud %s-ga."
 
-#: core/diag/RADIUSTests.php:1385 web/diag/radius_tests.php:283
+#: core/diag/RADIUSTests.php:1421 web/diag/radius_tests.php:288
 msgid ""
 "<strong>Test successful</strong>: a bidirectional RADIUS conversation with "
 "multiple round-trips was carried out, and ended in an Access-Reject as "
@@ -467,7 +469,7 @@ msgstr ""
 "suhtlus mitmete pendeldamistega (round-trips), lõpetati juurdepääsu "
 "tagasilükkamisega (Access-Reject) nagu kavandatud."
 
-#: core/diag/RADIUSTests.php:1390
+#: core/diag/RADIUSTests.php:1426
 msgid ""
 "<strong>Test partially successful</strong>: a bidirectional RADIUS "
 "conversation with multiple round-trips was carried out, and ended in an "
@@ -479,97 +481,97 @@ msgstr ""
 "tagasilükkamisega (Access-Reject) nagu kavandatud. Osa suhtlusaktide "
 "näitajatest olid optimaalsetest madalamad; nimekiri on toodud allpool."
 
-#: core/diag/RADIUSTestsUI.php:88 web/diag/action_realmcheck.php:138
+#: core/diag/RADIUSTestsUI.php:89 web/diag/action_realmcheck.php:136
 #: web/skins/modern/diag/js/diag_js.php:34
 msgid "All tests passed."
 msgstr "Kõik testid õnnestusid."
 
-#: core/diag/RADIUSTestsUI.php:89 web/diag/action_realmcheck.php:140
+#: core/diag/RADIUSTestsUI.php:90 web/diag/action_realmcheck.php:138
 #: web/skins/modern/diag/js/diag_js.php:36
 msgid "There were some warnings."
 msgstr "Esines hoiatusi."
 
-#: core/diag/RADIUSTestsUI.php:90 web/diag/action_realmcheck.php:141
+#: core/diag/RADIUSTestsUI.php:91 web/diag/action_realmcheck.php:139
 #: web/skins/modern/diag/js/diag_js.php:37
 msgid "There were some errors."
 msgstr "Esines vigu."
 
-#: core/diag/RADIUSTestsUI.php:91 web/diag/action_realmcheck.php:142
-msgid "There were configuration some errors."
-msgstr ""
+#: core/diag/RADIUSTestsUI.php:92 web/diag/action_realmcheck.php:140
+msgid "There were some configuration errors."
+msgstr "Esines seadistusvigu."
 
-#: core/diag/RADIUSTestsUI.php:92 web/diag/action_realmcheck.php:143
+#: core/diag/RADIUSTestsUI.php:93 web/diag/action_realmcheck.php:141
 #: web/skins/modern/diag/js/diag_js.php:38
 msgid "There were some remarks."
 msgstr "Oli märkusi."
 
-#: core/diag/RADIUSTestsUI.php:102 web/diag/action_realmcheck.php:117
+#: core/diag/RADIUSTestsUI.php:103 web/diag/action_realmcheck.php:115
 msgid "PASS"
 msgstr "LÄBITUD"
 
-#: core/diag/RADIUSTestsUI.php:103 web/diag/action_realmcheck.php:118
+#: core/diag/RADIUSTestsUI.php:104 web/diag/action_realmcheck.php:116
 msgid "FAIL"
 msgstr "EBAÕNNESTUMINE"
 
-#: core/diag/RADIUSTestsUI.php:106 web/diag/action_realmcheck.php:166
+#: core/diag/RADIUSTestsUI.php:107 web/diag/action_realmcheck.php:164
 msgid "Subject:"
 msgstr "Subjekt:"
 
-#: core/diag/RADIUSTestsUI.php:107 web/diag/action_realmcheck.php:167
+#: core/diag/RADIUSTestsUI.php:108 web/diag/action_realmcheck.php:165
 msgid "Issuer:"
 msgstr "Väljaandja:"
 
-#: core/diag/RADIUSTestsUI.php:108 web/diag/action_realmcheck.php:168
+#: core/diag/RADIUSTestsUI.php:109 web/diag/action_realmcheck.php:166
 msgid "Valid from:"
 msgstr "Kehtib alates:"
 
-#: core/diag/RADIUSTestsUI.php:109 web/diag/action_realmcheck.php:169
+#: core/diag/RADIUSTestsUI.php:110 web/diag/action_realmcheck.php:167
 msgid "Valid to:"
 msgstr "Kehtib: "
 
-#: core/diag/RADIUSTestsUI.php:110 web/diag/action_realmcheck.php:170
+#: core/diag/RADIUSTestsUI.php:111 web/diag/action_realmcheck.php:168
 msgid "Serial number:"
 msgstr "Seerianumber:"
 
-#: core/diag/RADIUSTestsUI.php:111 web/diag/action_realmcheck.php:171
+#: core/diag/RADIUSTestsUI.php:112 web/diag/action_realmcheck.php:169
 msgid "SHA1 fingerprint:"
 msgstr "SHA1 sõrmejälg:"
 
-#: core/diag/RADIUSTestsUI.php:112
+#: core/diag/RADIUSTestsUI.php:113
 msgid "Public key length:"
 msgstr "Avaliku võtme pikkus:"
 
-#: core/diag/RADIUSTestsUI.php:113 web/diag/action_realmcheck.php:152
+#: core/diag/RADIUSTestsUI.php:114 web/diag/action_realmcheck.php:150
 msgid "Server certificate"
 msgstr "Serveri sertifikaat"
 
-#: core/diag/RADIUSTestsUI.php:114
+#: core/diag/RADIUSTestsUI.php:115
 msgid "Policies:"
 msgstr "Eeskiri:"
 
-#: core/diag/RADIUSTestsUI.php:115
+#: core/diag/RADIUSTestsUI.php:116
 msgid "crlDistributionPoint:"
 msgstr "crlDistributionPoint:"
 
-#: core/diag/RADIUSTestsUI.php:116
+#: core/diag/RADIUSTestsUI.php:117
 msgid "authorityInfoAccess:"
 msgstr "authorityInfoAccess:"
 
-#: core/diag/RADIUSTestsUI.php:117
+#: core/diag/RADIUSTestsUI.php:118
 msgid "SubjectAltName:"
 msgstr "SubjectAltName:"
 
-#: core/diag/RADIUSTestsUI.php:231 web/diag/action_realmcheck.php:616
-#: web/diag/action_realmcheck.php:625 web/diag/show_realmcheck.php:135
+#: core/diag/RADIUSTestsUI.php:232 web/diag/action_realmcheck.php:633
+#: web/diag/action_realmcheck.php:642 web/diag/show_realmcheck.php:130
 msgid "Overview"
 msgstr "Ülevaade"
 
-#: core/diag/RADIUSTestsUI.php:233 web/diag/action_realmcheck.php:633
+#: core/diag/RADIUSTestsUI.php:234 web/diag/action_realmcheck.php:650
 msgid "DNS checks"
 msgstr "DNSi-kontrollid"
 
 #. output in friendly words
-#: core/diag/RADIUSTestsUI.php:236 web/diag/action_realmcheck.php:651
+#: core/diag/RADIUSTestsUI.php:237 web/diag/action_realmcheck.php:668
 msgid "Checking NAPTR existence:"
 msgstr "NAPTR olemasolu kontrollimine:"
 
@@ -577,12 +579,12 @@ msgstr "NAPTR olemasolu kontrollimine:"
 #. *
 #. * no NAPTRs for domain; this is not an error, simply means that realm is not doing dynamic discovery for any service
 #.
-#: core/diag/RADIUSTestsUI.php:239 core/diag/RFC7585Tests.php:157
-#: web/diag/action_realmcheck.php:654
+#: core/diag/RADIUSTestsUI.php:240 core/diag/RFC7585Tests.php:157
+#: web/diag/action_realmcheck.php:671
 msgid "This realm has no NAPTR records."
 msgstr "Domeenil puuduvad NAPTR kirjed."
 
-#: core/diag/RADIUSTestsUI.php:242 web/diag/action_realmcheck.php:657
+#: core/diag/RADIUSTestsUI.php:243 web/diag/action_realmcheck.php:674
 msgid ""
 "This realm has NAPTR records, but none are related to this roaming "
 "consortium."
@@ -590,60 +592,60 @@ msgstr ""
 "Domeenil on NAPTR kirjed, aga ükski pole seotud selle rändluskonsortsiumiga."
 
 #. if none of the possible negative retvals, then we have matching NAPTRs
-#: core/diag/RADIUSTestsUI.php:245 web/diag/action_realmcheck.php:660
+#: core/diag/RADIUSTestsUI.php:246 web/diag/action_realmcheck.php:677
 #, php-format
 msgid "This realm has %d NAPTR records relating to this roaming consortium."
 msgstr "Domeenil on %d NAPTR kirjet selle rändluskonsortsiumi kohta."
 
-#: core/diag/RADIUSTestsUI.php:250 web/diag/action_realmcheck.php:666
+#: core/diag/RADIUSTestsUI.php:251 web/diag/action_realmcheck.php:683
 msgid "Checking NAPTR compliance (flag = S and regex = {empty}):"
 msgstr "NAPTR vastavuse kontrollimine (flag = S and regex = {empty}):"
 
-#: core/diag/RADIUSTestsUI.php:256 core/diag/RADIUSTestsUI.php:269
-#: web/diag/action_realmcheck.php:673
+#: core/diag/RADIUSTestsUI.php:257 core/diag/RADIUSTestsUI.php:270
+#: web/diag/action_realmcheck.php:690
 #, php-format
 msgid "At least one NAPTR with invalid content found!"
 msgstr "Leiti vähemalt üks vigase sisuga NAPTR!"
 
-#: core/diag/RADIUSTestsUI.php:263 web/diag/action_realmcheck.php:681
+#: core/diag/RADIUSTestsUI.php:264 web/diag/action_realmcheck.php:698
 msgid "Checking SRVs:"
 msgstr "Kontrollin SRVsid:"
 
 #. print number of successfully retrieved SRV targets
-#: core/diag/RADIUSTestsUI.php:272 web/diag/action_realmcheck.php:691
+#: core/diag/RADIUSTestsUI.php:273 web/diag/action_realmcheck.php:708
 #, php-format
 msgid "%d host names discovered."
 msgstr "Leiti %d hostinime."
 
-#: core/diag/RADIUSTestsUI.php:278 web/diag/action_realmcheck.php:700
+#: core/diag/RADIUSTestsUI.php:279 web/diag/action_realmcheck.php:717
 msgid "Checking IP address resolution:"
 msgstr "Kontrollin IP aadressi lahendumist:"
 
-#: core/diag/RADIUSTestsUI.php:284 web/diag/action_realmcheck.php:706
+#: core/diag/RADIUSTestsUI.php:285 web/diag/action_realmcheck.php:723
 #, php-format
 msgid "At least one hostname could not be resolved!"
 msgstr "Vähemalt ühte hostinime ei õnnestunud lahendada!"
 
 #. print number of successfully retrieved SRV targets
-#: core/diag/RADIUSTestsUI.php:287 web/diag/action_realmcheck.php:709
+#: core/diag/RADIUSTestsUI.php:288 web/diag/action_realmcheck.php:726
 #, php-format
 msgid "%d IP addresses resolved."
 msgstr "%d IP-aadressi lahendatud."
 
-#: core/diag/RADIUSTestsUI.php:293 web/diag/action_realmcheck.php:719
+#: core/diag/RADIUSTestsUI.php:294 web/diag/action_realmcheck.php:736
 #, php-format
 msgid "Realm is <strong>%s</strong> "
 msgstr "Domeen on <strong>%s</strong>"
 
-#: core/diag/RADIUSTestsUI.php:296 web/diag/action_realmcheck.php:722
+#: core/diag/RADIUSTestsUI.php:297 web/diag/action_realmcheck.php:739
 msgid "with no DNS errors encountered. Congratulations!"
 msgstr "DNSi vigadeta. Õnnitlused!"
 
-#: core/diag/RADIUSTestsUI.php:298 web/diag/action_realmcheck.php:724
+#: core/diag/RADIUSTestsUI.php:299 web/diag/action_realmcheck.php:741
 msgid "but there were DNS errors! Check them!"
 msgstr "aga oli DNS-vigu! Kontrolli neid."
 
-#: core/diag/RADIUSTestsUI.php:298 web/diag/action_realmcheck.php:724
+#: core/diag/RADIUSTestsUI.php:299 web/diag/action_realmcheck.php:741
 msgid ""
 "You should re-run the tests after fixing the errors; more errors might be "
 "uncovered at that point. The exact error causes are listed below."
@@ -651,35 +653,35 @@ msgstr ""
 "Peaksid testid pärast vigade parandamist uuesti tegema; seejuures võidakse "
 "veel vigu tuvastada. Täpsed veapõhjused on loetletud allpool."
 
-#: core/diag/RADIUSTestsUI.php:305 web/diag/action_realmcheck.php:731
+#: core/diag/RADIUSTestsUI.php:306 web/diag/action_realmcheck.php:748
 msgid "Hosts resolution failed!"
-msgstr ""
+msgstr "Hosti lahendamine ebaõnnestus!"
 
-#: core/diag/RADIUSTestsUI.php:312 web/diag/action_realmcheck.php:644
+#: core/diag/RADIUSTestsUI.php:313 web/diag/action_realmcheck.php:661
 msgid "Dynamic discovery test is not configured"
 msgstr "Dünaamilist tuvastustesti ei ole seadistatud"
 
-#: core/diag/RADIUSTestsUI.php:314 web/diag/action_realmcheck.php:617
-#: web/diag/action_realmcheck.php:799 web/diag/show_realmcheck.php:136
+#: core/diag/RADIUSTestsUI.php:315 web/diag/action_realmcheck.php:634
+#: web/diag/action_realmcheck.php:817 web/diag/show_realmcheck.php:131
 msgid "Static connectivity tests"
 msgstr "Staatilised ühenduse testid"
 
-#: core/diag/RADIUSTestsUI.php:318 core/diag/RADIUSTestsUI.php:324
-#: web/diag/action_realmcheck.php:440 web/diag/action_realmcheck.php:446
-#: web/diag/action_realmcheck.php:452
+#: core/diag/RADIUSTestsUI.php:319 core/diag/RADIUSTestsUI.php:325
+#: web/diag/action_realmcheck.php:456 web/diag/action_realmcheck.php:462
+#: web/diag/action_realmcheck.php:468
 msgid "See the appropriate tab for details."
 msgstr "Vaata vastavalt vahekaardilt üksikasju."
 
-#: core/diag/RADIUSTestsUI.php:321 web/diag/action_realmcheck.php:618
-#: web/diag/action_realmcheck.php:804 web/diag/show_realmcheck.php:140
+#: core/diag/RADIUSTestsUI.php:322 web/diag/action_realmcheck.php:635
+#: web/diag/action_realmcheck.php:822 web/diag/show_realmcheck.php:135
 msgid "Dynamic connectivity tests"
 msgstr "Dünaamilised ühenduse testid"
 
-#: core/diag/RADIUSTestsUI.php:335 web/diag/action_realmcheck.php:824
+#: core/diag/RADIUSTestsUI.php:336 web/diag/action_realmcheck.php:842
 msgid "STATIC connectivity tests"
 msgstr "Staatilised ühenduse testid"
 
-#: core/diag/RADIUSTestsUI.php:337 web/diag/action_realmcheck.php:826
+#: core/diag/RADIUSTestsUI.php:338 web/diag/action_realmcheck.php:844
 msgid ""
 "This check sends a request for the realm through various entry points of the "
 "roaming consortium infrastructure. The request will contain the 'Operator-"
@@ -695,120 +697,120 @@ msgstr ""
 "autentimine õnnestuda - niisiis on oodatav tulemus juurdepääsu mittelubamine "
 "pärast EAP suhtlust."
 
-#: core/diag/RADIUSTestsUI.php:343
+#: core/diag/RADIUSTestsUI.php:344
 #, php-format
 msgid "Testing from: <strong>%s"
 msgstr "Testimine <strong>%s-st"
 
-#: core/diag/RADIUSTestsUI.php:350 web/diag/action_realmcheck.php:173
+#: core/diag/RADIUSTestsUI.php:351 web/diag/action_realmcheck.php:171
 msgid "Connected to undetermined server"
 msgstr "Ühendatud määramata serveriga"
 
-#: core/diag/RADIUSTestsUI.php:350 core/diag/RADIUSTestsUI.php:525
-#: web/diag/action_realmcheck.php:286 web/diag/action_realmcheck.php:404
-#: web/diag/action_realmcheck.php:424 web/diag/action_realmcheck.php:497
+#: core/diag/RADIUSTestsUI.php:351 core/diag/RADIUSTestsUI.php:537
+#: web/diag/action_realmcheck.php:302 web/diag/action_realmcheck.php:420
+#: web/diag/action_realmcheck.php:440 web/diag/action_realmcheck.php:513
 #, php-format
 msgid "elapsed time: %sms."
 msgstr "kulunud aeg: %s ms."
 
-#: core/diag/RADIUSTestsUI.php:367 web/diag/action_realmcheck.php:415
-#: web/diag/action_realmcheck.php:485
+#: core/diag/RADIUSTestsUI.php:368 web/diag/action_realmcheck.php:431
+#: web/diag/action_realmcheck.php:501
 msgid "Extensions"
 msgstr "Laiendused"
 
-#: core/diag/RADIUSTestsUI.php:375 web/diag/action_realmcheck.php:416
+#: core/diag/RADIUSTestsUI.php:376 web/diag/action_realmcheck.php:432
 msgid "show server certificate details"
 msgstr "näita serverisertifikaadi üksikasju"
 
-#: core/diag/RADIUSTestsUI.php:389 web/diag/action_realmcheck.php:904
+#: core/diag/RADIUSTestsUI.php:390 web/diag/action_realmcheck.php:922
 msgid "Checking server handshake..."
 msgstr "Kontrollin serveri kätlust..."
 
-#: core/diag/RADIUSTestsUI.php:405 web/diag/action_realmcheck.php:917
+#: core/diag/RADIUSTestsUI.php:406 web/diag/action_realmcheck.php:935
 msgid "supported TLS protocols: "
 msgstr "toetatud TLS protokollid:"
 
-#: core/diag/RADIUSTestsUI.php:408 web/diag/action_realmcheck.php:920
+#: core/diag/RADIUSTestsUI.php:409 web/diag/action_realmcheck.php:938
 msgid "not supported: "
 msgstr "ei ole toetatud:"
 
-#: core/diag/RADIUSTestsUI.php:450 web/diag/action_realmcheck.php:129
-#: web/diag/show_realmcheck.php:63
+#: core/diag/RADIUSTestsUI.php:451 web/diag/action_realmcheck.php:127
+#: web/diag/show_realmcheck.php:58
 msgid "more"
 msgstr "rohkem"
 
-#: core/diag/RADIUSTestsUI.php:454 core/diag/RADIUSTestsUI.php:546
+#: core/diag/RADIUSTestsUI.php:458
 msgid "Test failed"
 msgstr "Test ebaõnnestus"
 
-#: core/diag/RADIUSTestsUI.php:481
+#: core/diag/RADIUSTestsUI.php:486
+msgid "These tests were skipped because of previous errors."
+msgstr "Need testid jäeti eelnenud vigade tõttu vahele."
+
+#: core/diag/RADIUSTestsUI.php:493
 msgid "Client certificate"
 msgstr "Kliendisertifikaat"
 
-#: core/diag/RADIUSTestsUI.php:492 web/diag/action_realmcheck.php:120
+#: core/diag/RADIUSTestsUI.php:504 web/diag/action_realmcheck.php:118
 msgid "expected result: "
 msgstr "oodatud tulemus:"
 
-#: core/diag/RADIUSTestsUI.php:495 web/diag/action_realmcheck.php:283
+#: core/diag/RADIUSTestsUI.php:507 web/diag/action_realmcheck.php:299
 msgid "this test was skipped - no appropriate client certificate"
 msgstr "test jäeti vahele - puudub sobiv kliendisertifikaat"
 
-#: core/diag/RADIUSTestsUI.php:505 web/diag/action_realmcheck.php:121
+#: core/diag/RADIUSTestsUI.php:517 web/diag/action_realmcheck.php:119
 msgid "Server accepted this client certificate"
 msgstr "Server aktsepteeris seda kliendisertifikaati"
 
-#: core/diag/RADIUSTestsUI.php:508 web/diag/action_realmcheck.php:126
+#: core/diag/RADIUSTestsUI.php:520 web/diag/action_realmcheck.php:124
 msgid "You should update your list of accredited CAs"
 msgstr "Peaksid uuendama oma nimekirja akrediteeritud CA-dest."
 
-#: core/diag/RADIUSTestsUI.php:510 web/diag/action_realmcheck.php:127
+#: core/diag/RADIUSTestsUI.php:522 web/diag/action_realmcheck.php:125
 msgid "Get it from here."
 msgstr "Võta siit."
 
-#: core/diag/RADIUSTestsUI.php:512 web/diag/action_realmcheck.php:124
+#: core/diag/RADIUSTestsUI.php:524 web/diag/action_realmcheck.php:122
 msgid "Server did not accept this client certificate - reason"
 msgstr "Server ei aktsepteerinud seda kliendisertifikaati; põhjus "
 
-#: core/diag/RADIUSTestsUI.php:518 web/diag/action_realmcheck.php:122
+#: core/diag/RADIUSTestsUI.php:530 web/diag/action_realmcheck.php:120
 msgid "Server accepted this client certificate, but should not have"
 msgstr ""
 "Server aktsepteeris seda kliendisertifikaati, aga ei oleks tohtinud seda "
 "teha."
 
-#: core/diag/RADIUSTestsUI.php:521 web/diag/action_realmcheck.php:123
+#: core/diag/RADIUSTestsUI.php:533 web/diag/action_realmcheck.php:121
 msgid "Server did not accept this client certificate"
 msgstr "Server ei aktsepteerinud seda kliendisertifikaati"
 
-#: core/diag/RADIUSTestsUI.php:529 web/diag/action_realmcheck.php:125
+#: core/diag/RADIUSTestsUI.php:541 web/diag/action_realmcheck.php:123
 msgid "Rest of tests for this CA skipped"
 msgstr "Ülejäänud testid selle CA jaoks jäeti vahele"
 
-#: core/diag/RADIUSTestsUI.php:558
-msgid "These tests were skipped because of previous errors."
-msgstr "Need testid jäeti eelnenud vigade tõttu vahele."
-
-#: core/diag/RADIUSTestsUI.php:569 web/diag/action_realmcheck.php:889
+#: core/diag/RADIUSTestsUI.php:578 web/diag/action_realmcheck.php:907
 msgid "DYNAMIC connectivity tests"
 msgstr "Dünaamilised ühenduse testid"
 
-#: core/diag/RADIUSTestsUI.php:578 web/diag/action_realmcheck.php:903
+#: core/diag/RADIUSTestsUI.php:587 web/diag/action_realmcheck.php:921
 msgid "Some errors were found during the tests, see below"
 msgstr "Testidega leiti mõned vead, vt allpool"
 
-#: core/diag/RADIUSTestsUI.php:584 web/diag/action_realmcheck.php:903
+#: core/diag/RADIUSTestsUI.php:593 web/diag/action_realmcheck.php:921
 msgid "All tests passed, congratulations!"
 msgstr "Kõik testid õnnestusid!"
 
-#: core/diag/RADIUSTestsUI.php:586 web/diag/action_realmcheck.php:131
-#: web/diag/action_realmcheck.php:904 web/diag/show_realmcheck.php:61
+#: core/diag/RADIUSTestsUI.php:595 web/diag/action_realmcheck.php:129
+#: web/diag/action_realmcheck.php:922 web/diag/show_realmcheck.php:56
 msgid "Show detailed information for all tests"
 msgstr "Näita kõigi testide detailset teavet"
 
-#: core/diag/RADIUSTestsUI.php:590
+#: core/diag/RADIUSTestsUI.php:599
 msgid "Checking if certificates from CAs are accepted..."
 msgstr "Kontrollin, kas CA sertifikaate aktsepteeritakse..."
 
-#: core/diag/RADIUSTestsUI.php:590 web/diag/action_realmcheck.php:955
+#: core/diag/RADIUSTestsUI.php:599 web/diag/action_realmcheck.php:973
 msgid ""
 "A few client certificates will be tested to check if servers are resistant "
 "to some certificate problems."
@@ -1104,56 +1106,56 @@ msgstr ""
 "ise probleemi koha peal lahendada. Palun ole kannatlik ja proovi hiljem "
 "uuesti."
 
-#: web/skins/modern/diag/diag.php:82
+#: web/skins/modern/diag/diag.php:76
 msgid "Diagnostics site"
 msgstr "Diagnostikasüsteem"
 
-#: web/skins/modern/diag/diag.php:85
+#: web/skins/modern/diag/diag.php:79
 msgid ""
 "The diagnostics system will do its best to identify and resolve your "
 "problems!"
 msgstr ""
 "Diagnostikasüsteem aitab Sind probleemide tuvastamisel ja lahendamisel. "
 
-#: web/skins/modern/diag/diag.php:85
+#: web/skins/modern/diag/diag.php:79
 msgid ""
 "Please help the system by answering the questions as precisely as possible."
 msgstr "Palun vasta süsteemi küsimustele võimalikult täpselt."
 
-#: web/skins/modern/diag/diag.php:85
+#: web/skins/modern/diag/diag.php:79
 msgid "Are you a"
 msgstr "Oled Sa"
 
-#: web/skins/modern/diag/diag.php:86
+#: web/skins/modern/diag/diag.php:80
 msgid "end-user"
 msgstr "lõppkasutaja"
 
-#: web/skins/modern/diag/diag.php:86 web/diag/adminQuery.php:152
+#: web/skins/modern/diag/diag.php:80 web/diag/adminQuery.php:137
 msgid "or"
 msgstr "või"
 
-#: web/skins/modern/diag/diag.php:87
+#: web/skins/modern/diag/diag.php:81
 msgid "eduroam administrator"
 msgstr "eduroami administraator"
 
-#: web/skins/modern/diag/diag.php:90
+#: web/skins/modern/diag/diag.php:84
 msgid "Tools for End Users"
 msgstr "Lõppkasutaja vahendid"
 
-#: web/skins/modern/diag/diag.php:93
+#: web/skins/modern/diag/diag.php:87
 msgid ""
 "To resolve your problem a real-time diagnostics for your realm must be "
 "performed."
 msgstr ""
 "Probleemi lahendamiseks on vaja teha reaalajas diagnostika Su domeenile."
 
-#: web/skins/modern/diag/diag.php:97
+#: web/skins/modern/diag/diag.php:91
 msgid ""
 "The system needs some information on your home institution - issuer of your "
 "account"
 msgstr "Süsteem vajab teavet Su koduasutuse ehk konto väljastaja kohta"
 
-#: web/skins/modern/diag/diag.php:98
+#: web/skins/modern/diag/diag.php:92
 msgid ""
 "What is the realm part of your user account (the part behind the @ of 'your."
 "username@<strong>realm.tld</strong>'):"
@@ -1161,19 +1163,19 @@ msgstr ""
 "Mis on Su kasutajakonto domeeniks (see osa, mis on pärast @-märki "
 "kasutajakonto nimes 'sinu.kasutajanimi<strong>asutusenimi.ee</strong>'):"
 
-#: web/skins/modern/diag/diag.php:102
+#: web/skins/modern/diag/diag.php:96
 msgid "alternatively"
 msgstr "või"
 
-#: web/skins/modern/diag/diag.php:103
+#: web/skins/modern/diag/diag.php:97
 msgid "You can select your home institution from the following list"
 msgstr "vali oma koduasutus:"
 
-#: web/skins/modern/diag/diag.php:105
+#: web/skins/modern/diag/diag.php:99
 msgid "Click to select your country/region and organisation"
 msgstr "Klõpsa oma riigi/piirkonna ja asutuse valmiseks"
 
-#: web/skins/modern/diag/diag.php:112
+#: web/skins/modern/diag/diag.php:106
 msgid ""
 "Optionally, to improve tests, you can provide information on your current "
 "location"
@@ -1181,72 +1183,74 @@ msgstr ""
 "Soovi korral saad testide parendamiseks anda teavet oma praeguse asukoha "
 "kohta."
 
-#: web/skins/modern/diag/diag.php:114
+#: web/skins/modern/diag/diag.php:108
 msgid "Click to select a location in which you have an eduroam problem"
 msgstr "Vali klõpsates piirkond, kus Sul on eduroamiga probleem"
 
-#: web/skins/modern/diag/diag.php:121 web/skins/modern/diag/js/diag_js.php:120
+#: web/skins/modern/diag/diag.php:115 web/skins/modern/diag/js/diag_js.php:120
 msgid "Testing realm"
 msgstr "Testin domeeni"
 
-#: web/skins/modern/diag/diag.php:122
+#: web/skins/modern/diag/diag.php:116
 msgid "First stage completed."
 msgstr "Esimene etapp lõpetatud."
 
-#: web/skins/modern/diag/diag.php:127
+#: web/skins/modern/diag/diag.php:121
 msgid "To narrow down the problem, please answer the following few questions."
 msgstr "Probleemi täpsustamiseks vasta palun järgmistele küsimustele."
 
-#: web/skins/modern/diag/diag.php:132
+#: web/skins/modern/diag/diag.php:126
 msgid "Run tests"
 msgstr "Testi"
 
-#: web/skins/modern/diag/diag.php:137
+#: web/skins/modern/diag/diag.php:131
 msgid "Tools for eduroam admins"
 msgstr "Eduroami administraatorite vahendid"
 
-#: web/skins/modern/diag/diag.php:146
+#: web/skins/modern/diag/diag.php:140
 msgid "What is the nature of the problem?"
 msgstr "Milles probleem seisneb?"
 
-#: web/skins/modern/diag/diag.php:148
+#: web/skins/modern/diag/diag.php:142
 msgid "I suspect a technical problem at a particular IdP"
 msgstr "Kahtlustan tehnilist probleemi identiteedipakkujaga (IdP)"
 
-#: web/skins/modern/diag/diag.php:150
+#: web/skins/modern/diag/diag.php:144
 msgid "I want to report abuse of network resources by a roaming user"
 msgstr "Soovin teatada võrgu väärkasutusest rändluskasutaja poolt."
 
-#: web/skins/modern/diag/diag.php:152
+#: web/skins/modern/diag/diag.php:146
 msgid "I suspect a technical problem for one of my users at a particular SP"
 msgstr ""
 "Kahtlustan tehnilist probleemi ühega mu kasutajatest konkreetse "
 "teenusepakkuja (SP) juures."
 
-#: web/skins/modern/diag/diag.php:160
+#: web/skins/modern/diag/diag.php:154
 msgid ""
 "This service is available only for authenticated users being an institution "
 "administrator."
 msgstr ""
+"Teenust saavad kasutada ainult autenditud kasutajad, kes on asutuste "
+"administraatorid."
 
-#: web/skins/modern/diag/diag.php:162
+#: web/skins/modern/diag/diag.php:156
 msgid "This service is for authenticated admins only."
 msgstr "Teenus ainult autenditud administraatorite jaoks."
 
-#: web/skins/modern/diag/diag.php:164
+#: web/skins/modern/diag/diag.php:158
 msgid "eduroam® admin access is needed"
 msgstr "eduroam® admin juurdepääs vajalik"
 
-#: web/skins/modern/diag/diag.php:243 web/skins/modern/diag/diag.php:317
+#: web/skins/modern/diag/diag.php:242 web/skins/modern/diag/diag.php:316
 msgid "Fetching institutions list"
 msgstr "Asutuste nimekirja hankimine"
 
-#: web/skins/modern/diag/diag.php:261 web/skins/modern/diag/diag.php:335
+#: web/skins/modern/diag/diag.php:260 web/skins/modern/diag/diag.php:334
 #: web/skins/modern/diag/js/diag_js.php:49
 msgid "Select institution:"
 msgstr "Vali asutus"
 
-#: web/skins/modern/diag/diag.php:282
+#: web/skins/modern/diag/diag.php:281
 msgid ""
 "The database does not contain the information needed to help you in realm "
 "selection for this country. You have to provide the realm you are interested "
@@ -1255,165 +1259,167 @@ msgstr ""
 "Andmebaas ei sisalda abiteavet domeeni valimiseks selle riigi puhul. Sisesta "
 "vajalik domeen ise."
 
-#: web/skins/modern/diag/diag.php:291
+#: web/skins/modern/diag/diag.php:290
 msgid ""
 "Can not search in database. You have to provide the realm you are interested "
 "in."
 msgstr "Andmebaasis ei saa otsida. Sisesta vajalik domeen ise."
 
-#: web/skins/modern/diag/diag.php:307
+#: web/skins/modern/diag/diag.php:306
 msgid "Check if this realm is registered"
 msgstr "Kontrolli, kas domeen on registreeritud"
 
-#: web/skins/modern/diag/diag.php:309 web/diag/adminQuery.php:83
+#: web/skins/modern/diag/diag.php:308 web/diag/adminQuery.php:69
 msgid "Check this realm"
 msgstr "Kontrolli seda domeeni"
 
-#: web/skins/modern/diag/diag.php:358
+#: web/skins/modern/diag/diag.php:357
 msgid "Other location"
 msgstr "Muu asukoht"
 
-#: web/skins/modern/diag/diag.php:392
+#: web/skins/modern/diag/diag.php:391
 msgid "Fetching realms list"
 msgstr "Domeenide nimekirja hankimine"
 
-#: web/skins/modern/diag/diag.php:405
+#: web/skins/modern/diag/diag.php:404
 msgid "Check realm(s):"
 msgstr "Kontrolli domeeni/e:"
 
-#: web/skins/modern/diag/diag.php:418 web/skins/modern/diag/diag.php:424
+#: web/skins/modern/diag/diag.php:417 web/skins/modern/diag/diag.php:423
 msgid "Realm:"
 msgstr "Domeen:"
 
-#: web/skins/modern/diag/diag.php:424
+#: web/skins/modern/diag/diag.php:423
 msgid "no realm found"
-msgstr ""
+msgstr "domeeni ei leitud"
 
-#: web/skins/modern/diag/diag.php:425
+#: web/skins/modern/diag/diag.php:424
 msgid ""
 "it is not possible to test this institution realms, try to enter a realm in "
 "the field above"
 msgstr ""
+"ei ole võimalik testida selle asutuse domeene, proovi sisestada domeen "
+"ülaltoodud väljale"
 
-#: web/skins/modern/diag/diag.php:484 web/skins/modern/diag/diag.php:545
+#: web/skins/modern/diag/diag.php:483 web/skins/modern/diag/diag.php:544
 msgid "Running realm tests"
 msgstr "Domeenide testimine"
 
-#: web/skins/modern/diag/diag.php:593
+#: web/skins/modern/diag/diag.php:592
 msgid "Diagnostics results for selected realms"
 msgstr "Diagnostikatulemused valitud domeenide kohta"
 
-#: web/skins/modern/diag/diag.php:594
+#: web/skins/modern/diag/diag.php:593
 msgid "An unknown problem occurred"
 msgstr "Tekkis tundmatu viga"
 
-#: web/skins/modern/diag/diag.php:597
+#: web/skins/modern/diag/diag.php:596
 msgid "This test includes checking of the following realm"
 msgstr "See test hõlmab järgmise domeeni kontrollimist"
 
-#: web/skins/modern/diag/diag.php:599
+#: web/skins/modern/diag/diag.php:598
 msgid "This test includes checking of the following realms"
 msgstr "See test hõlmab järgmiste domeenide kontrollimist"
 
-#: web/skins/modern/diag/diag.php:609
+#: web/skins/modern/diag/diag.php:608
 msgid "You should report this to"
 msgstr "Palun teavita sellest: "
 
-#: web/skins/modern/diag/diag.php:677
+#: web/skins/modern/diag/diag.php:676
 msgid "eduroam admin report submission"
 msgstr "eduroami administraatori raporti esitamine"
 
-#: web/skins/modern/diag/diag.php:680
+#: web/skins/modern/diag/diag.php:679
 msgid "SP contacting IdP due to technical problems or abuse"
 msgstr ""
 "SP kontakteerumine IdP-ga tehniliste probleemide või väärkasutuse tõttu"
 
-#: web/skins/modern/diag/diag.php:682 web/skins/modern/diag/diag.php:706
+#: web/skins/modern/diag/diag.php:681 web/skins/modern/diag/diag.php:705
 msgid "Reason"
 msgstr "Põhjus"
 
-#: web/skins/modern/diag/diag.php:683 web/skins/modern/diag/diag.php:710
+#: web/skins/modern/diag/diag.php:682 web/skins/modern/diag/diag.php:709
 msgid "Event's timestamp"
 msgstr "Sündmuse ajatempel"
 
-#: web/skins/modern/diag/diag.php:684 web/skins/modern/diag/diag.php:711
+#: web/skins/modern/diag/diag.php:683 web/skins/modern/diag/diag.php:710
 msgid "Calling-Station-Id"
 msgstr "Calling-Station-Id"
 
-#: web/skins/modern/diag/diag.php:685 web/skins/modern/diag/diag.php:712
+#: web/skins/modern/diag/diag.php:684 web/skins/modern/diag/diag.php:711
 msgid "Additional description"
 msgstr "Lisakirjeldus"
 
-#: web/skins/modern/diag/diag.php:686
+#: web/skins/modern/diag/diag.php:685
 msgid "An email to contact the reporter"
 msgstr "E-postiaadress teatajaga ühenduse võtmiseks"
 
-#: web/skins/modern/diag/diag.php:687
+#: web/skins/modern/diag/diag.php:686
 msgid "Test result"
 msgstr "Testitulemus"
 
-#: web/skins/modern/diag/diag.php:689 web/diag/adminQuery.php:261
+#: web/skins/modern/diag/diag.php:688
 msgid "failure"
 msgstr "viga"
 
-#: web/skins/modern/diag/diag.php:691 web/diag/adminQuery.php:259
+#: web/skins/modern/diag/diag.php:690
 msgid "success"
 msgstr "õnnestumine"
 
-#: web/skins/modern/diag/diag.php:694
+#: web/skins/modern/diag/diag.php:693
 msgid "Test URL"
 msgstr "Testi viide (URL)"
 
-#: web/skins/modern/diag/diag.php:695
+#: web/skins/modern/diag/diag.php:694
 msgid "Email to IdP administrators "
 msgstr "E-kiri IdP administraatoritele"
 
-#: web/skins/modern/diag/diag.php:697
+#: web/skins/modern/diag/diag.php:696
 msgid "send successfully"
 msgstr "saadetud"
 
-#: web/skins/modern/diag/diag.php:699
+#: web/skins/modern/diag/diag.php:698
 msgid "not sent - failure while sending"
 msgstr "saatmata - viga saatmisel"
 
-#: web/skins/modern/diag/diag.php:704
+#: web/skins/modern/diag/diag.php:703
 msgid "IdP contacting SP due to technical problems or abuse"
 msgstr ""
 "IdP kontakteerumine SP-ga tehniliste probleemide või väärkasutuse tõttu "
 
-#: web/skins/modern/diag/diag.php:707
+#: web/skins/modern/diag/diag.php:706
 msgid "SP's Operator-Name"
 msgstr "SP operaatorinimi"
 
-#: web/skins/modern/diag/diag.php:708
+#: web/skins/modern/diag/diag.php:707
 msgid "User's outer ID"
 msgstr "Kasutaja väline ID"
 
-#: web/skins/modern/diag/diag.php:709
+#: web/skins/modern/diag/diag.php:708
 msgid "IdP email"
 msgstr "IdP e-post"
 
-#: web/skins/modern/diag/diag.php:713
+#: web/skins/modern/diag/diag.php:712
 msgid "How to contact the user"
 msgstr "Kuidas kasutajaga kontakteeruda"
 
-#: web/skins/modern/diag/diag.php:744
+#: web/skins/modern/diag/diag.php:743
 msgid "Wrong format of realm"
 msgstr "Vale domeenivorming"
 
-#: web/skins/modern/diag/diag.php:758 web/skins/modern/diag/diag.php:780
+#: web/skins/modern/diag/diag.php:757 web/skins/modern/diag/diag.php:779
 msgid "Wrong format of email"
 msgstr "Vale e-posti formaat"
 
-#: web/skins/modern/diag/diag.php:771
+#: web/skins/modern/diag/diag.php:770
 msgid "MAC address is incomplete"
 msgstr "MAC-aadress ei ole täielik"
 
-#: web/skins/modern/diag/diag.php:789
+#: web/skins/modern/diag/diag.php:788
 msgid "Wrong format of outer ID"
 msgstr "Välise ID vale formaat"
 
-#: web/skins/modern/diag/diag.php:798
+#: web/skins/modern/diag/diag.php:797
 msgid "Wrong string given as OperatorName"
 msgstr "Vale string OperatorName jaoks"
 
@@ -1439,128 +1445,128 @@ msgstr "STAATILINE"
 msgid "DYNAMIC"
 msgstr "DÜNAAMILINE"
 
-#: web/diag/action_realmcheck.php:119
+#: web/diag/action_realmcheck.php:117
 msgid "Client certificate:"
 msgstr "Kliendi sertifikaat:"
 
-#: web/diag/action_realmcheck.php:136
+#: web/diag/action_realmcheck.php:134
 msgid "Connection timeout"
 msgstr "Ühenduse ajalõpp (timeout)"
 
-#: web/diag/action_realmcheck.php:139 web/skins/modern/diag/js/diag_js.php:35
+#: web/diag/action_realmcheck.php:137 web/skins/modern/diag/js/diag_js.php:35
 msgid "No RADIUS exchange possible."
-msgstr ""
+msgstr "RADIUSe vahetamine ei ole võimalik."
 
-#: web/diag/action_realmcheck.php:153
+#: web/diag/action_realmcheck.php:151
 msgid "Subject"
 msgstr "Subjekt"
 
-#: web/diag/action_realmcheck.php:154
+#: web/diag/action_realmcheck.php:152
 msgid "Issuer"
 msgstr "Väljaandja"
 
-#: web/diag/action_realmcheck.php:155
+#: web/diag/action_realmcheck.php:153
 msgid "Valid to"
 msgstr "Kehtib: "
 
-#: web/diag/action_realmcheck.php:156
+#: web/diag/action_realmcheck.php:154
 msgid "SubjectAltName"
 msgstr "SubjectAltName"
 
-#: web/diag/action_realmcheck.php:157
+#: web/diag/action_realmcheck.php:155
 msgid "Certificate policies"
 msgstr "Sertifikaadipoliitikad"
 
-#: web/diag/action_realmcheck.php:158
+#: web/diag/action_realmcheck.php:156
 msgid "crlDistributionPoint"
 msgstr "crlDistributionPoint"
 
-#: web/diag/action_realmcheck.php:159
+#: web/diag/action_realmcheck.php:157
 msgid "authorityInfoAccess"
 msgstr "authorityInfoAccess"
 
-#: web/diag/action_realmcheck.php:160 web/diag/action_realmcheck.php:172
+#: web/diag/action_realmcheck.php:158 web/diag/action_realmcheck.php:170
 msgid "Public key length"
 msgstr "Avaliku võtme pikkus"
 
-#: web/diag/action_realmcheck.php:161 web/diag/show_realmcheck.php:62
+#: web/diag/action_realmcheck.php:159 web/diag/show_realmcheck.php:57
 msgid "Hide detailed information for all tests"
 msgstr "Peida kõigi testide detailne teave"
 
-#: web/diag/action_realmcheck.php:226
+#: web/diag/action_realmcheck.php:224
 msgid "Some required input is missing!"
 msgstr "Osa nõutud sisendist on puudu!"
 
-#: web/diag/action_realmcheck.php:473
+#: web/diag/action_realmcheck.php:489
 msgid "Server certificate details:"
 msgstr "Serverisertifikaadi üksikasjad:"
 
-#: web/diag/action_realmcheck.php:611 web/diag/show_realmcheck.php:127
+#: web/diag/action_realmcheck.php:628 web/diag/show_realmcheck.php:122
 #, php-format
 msgid "Realm testing for: %s"
 msgstr "Domeenikontroll %s jaoks"
 
-#: web/diag/action_realmcheck.php:619 web/diag/action_realmcheck.php:810
-#: web/diag/action_realmcheck.php:891
+#: web/diag/action_realmcheck.php:636 web/diag/action_realmcheck.php:828
+#: web/diag/action_realmcheck.php:909
 msgid "OpenRoaming connectivity tests"
 msgstr "OpenRoamingu ühenduse testid"
 
-#: web/diag/action_realmcheck.php:620
+#: web/diag/action_realmcheck.php:637
 msgid "Live login tests"
 msgstr "Reaalsed sisselogimistestid"
 
-#: web/diag/action_realmcheck.php:639
+#: web/diag/action_realmcheck.php:656
 msgid "OpenRoaming DNS checks"
 msgstr "OpenRoamingu DNSi-kontrollid"
 
-#: web/diag/action_realmcheck.php:646
+#: web/diag/action_realmcheck.php:663
 msgid "OpenRoaming connectivity test is not configured"
 msgstr "OpenRoamingu ühenduse testi ei ole seadistatud"
 
-#: web/diag/action_realmcheck.php:670
+#: web/diag/action_realmcheck.php:687
 msgid "No issues found."
 msgstr "Probleeme ei leitud."
 
-#: web/diag/action_realmcheck.php:687
+#: web/diag/action_realmcheck.php:704
 #, php-format
 msgid "At least one SRV with invalid content found!"
-msgstr ""
+msgstr "Leiti vähemalt üks vigase sisuga SRV!"
 
-#: web/diag/action_realmcheck.php:821 web/diag/show_realmcheck.php:152
+#: web/diag/action_realmcheck.php:839 web/diag/show_realmcheck.php:147
 msgid "Repeat static connectivity tests"
 msgstr "Korda staatilisi ühenduse teste"
 
-#: web/diag/action_realmcheck.php:830 web/diag/action_realmcheck.php:1008
+#: web/diag/action_realmcheck.php:848 web/diag/action_realmcheck.php:1028
 #, php-format
 msgid "Testing from: %s"
 msgstr "Testimine %s-st"
 
-#: web/diag/action_realmcheck.php:835 web/diag/action_realmcheck.php:928
-#: web/diag/action_realmcheck.php:945
+#: web/diag/action_realmcheck.php:853 web/diag/action_realmcheck.php:946
+#: web/diag/action_realmcheck.php:963
 msgid "testing..."
 msgstr "testin..."
 
-#: web/diag/action_realmcheck.php:873 web/diag/show_realmcheck.php:163
+#: web/diag/action_realmcheck.php:891 web/diag/show_realmcheck.php:158
 msgid "Repeat dynamic connectivity tests"
 msgstr "Korda dünaamilisi ühenduse teste"
 
-#: web/diag/action_realmcheck.php:875
+#: web/diag/action_realmcheck.php:893
 msgid "Repeat OpenRoaming connectivity tests"
 msgstr "Korda OpenRoamingu ühenduse teste"
 
-#: web/diag/action_realmcheck.php:948
+#: web/diag/action_realmcheck.php:966
 msgid "not implemented yet"
 msgstr "ei ole veel kasutusele võetud"
 
-#: web/diag/action_realmcheck.php:955
+#: web/diag/action_realmcheck.php:973
 msgid "Checking if certificates from  CAs are accepted..."
 msgstr "Kontrollin, kas CA sertifikaate aktsepteeritakse..."
 
-#: web/diag/action_realmcheck.php:969
+#: web/diag/action_realmcheck.php:987
 msgid "Live login test"
 msgstr "Reaalse sisselogimise test "
 
-#: web/diag/action_realmcheck.php:982
+#: web/diag/action_realmcheck.php:1000
 msgid ""
 "If you enter an existing login credential here, you can test the actual "
 "authentication from various checkpoints all over the world."
@@ -1568,7 +1574,7 @@ msgstr ""
 "Kui sisestad siia olemasolevad kasutajaandmed, saad testida tegelikku "
 "autentimist mitmetest kontrollpunktidest üle maailma"
 
-#: web/diag/action_realmcheck.php:983
+#: web/diag/action_realmcheck.php:1001
 msgid ""
 "The test will use all EAP types you have set in your profile information to "
 "check whether the right CAs and server names are used, and of course whether "
@@ -1580,7 +1586,7 @@ msgstr ""
 "ka seda, kas sisselogimine nende kasutajakonto andmetega ja antud EAP "
 "tüübiga toimib. Kui oled seadistanud anonüümse välise ID, kasutab test seda."
 
-#: web/diag/action_realmcheck.php:984
+#: web/diag/action_realmcheck.php:1002
 msgid ""
 "Note: the tool purposefully does not offer you to save these credentials, "
 "and they will never be saved in any way on the server side. Please use only "
@@ -1591,57 +1597,57 @@ msgstr ""
 "neid ei salvestata ka serverisse. Palun kasuta siin ainult <strong>ajutisi "
 "testkontosid</strong>; aegumatuid testkontosid peetakse ohtlikuks!"
 
-#: web/diag/action_realmcheck.php:992
+#: web/diag/action_realmcheck.php:1010
 msgid "Password-based EAP types"
 msgstr "Paroolipõhised EAP tüübid"
 
-#: web/diag/action_realmcheck.php:993
+#: web/diag/action_realmcheck.php:1011
 msgid "Real (inner) username:"
 msgstr "Reaalne (sisemine) kasutajanimi:"
 
-#: web/diag/action_realmcheck.php:994
+#: web/diag/action_realmcheck.php:1012
 msgid "Anonymous outer ID (optional):"
 msgstr "Anonüümne väline ID (ei ole kohustuslik):"
 
-#: web/diag/action_realmcheck.php:995
+#: web/diag/action_realmcheck.php:1013
 msgid "Password:"
 msgstr "Parool:"
 
-#: web/diag/action_realmcheck.php:999
+#: web/diag/action_realmcheck.php:1017
 msgid "Certificate-based EAP types"
 msgstr "Sertifikaadipõhised EAP tüübid"
 
-#: web/diag/action_realmcheck.php:1000
+#: web/diag/action_realmcheck.php:1018
 msgid "Certificate file (.p12 or .pfx):"
 msgstr "Sertifikaadi failid (*.p12 või .pfx)"
 
-#: web/diag/action_realmcheck.php:1001
+#: web/diag/action_realmcheck.php:1019
 msgid "Certificate password, if any:"
 msgstr "Sertifikaadi parool (kui on):"
 
-#: web/diag/action_realmcheck.php:1002
+#: web/diag/action_realmcheck.php:1020
 msgid "Username, if different from certificate Subject:"
 msgstr "Kasutajanimi, kui erineb sertifikaadi subjektist:"
 
-#: web/diag/action_realmcheck.php:1004
+#: web/diag/action_realmcheck.php:1022
 msgid "Submit credentials"
 msgstr "Sisesta kasutajakonto andmed"
 
-#: web/diag/action_realmcheck.php:1026
+#: web/diag/action_realmcheck.php:1046
 #, php-format
 msgid "Return to %s administrator area"
 msgstr "Tagasi %s haldamisse"
 
-#: web/diag/adminQuery.php:35
+#: web/diag/adminQuery.php:34
 msgid "I suspect a Technical Problem with the IdP"
 msgstr "Kahtlustan tehnilist probleemi identiteedipakkujaga (IdP)"
 
-#: web/diag/adminQuery.php:36
+#: web/diag/adminQuery.php:35
 msgid "A user from this IdP has allegedly infringed copyrights"
 msgstr ""
 "Selle identiteedipakkuja (IdP) kasutaja on väidetavalt rikkunud autoriõigusi"
 
-#: web/diag/adminQuery.php:37
+#: web/diag/adminQuery.php:36
 msgid ""
 "A user from this IdP has conducted malicious network operations (spam, "
 "DDoS, ...)"
@@ -1649,82 +1655,82 @@ msgstr ""
 "Selle identiteedipakkuja (IdP) kasutaja on pahatahtlikke võrgutoiminguid "
 "teinud (rämpspost, DDoS,...)"
 
-#: web/diag/adminQuery.php:40
+#: web/diag/adminQuery.php:39
 msgid ""
 "User claims connectivity problems but has been authenticated successfully"
 msgstr "Kasutaja kurdab ühendusprobleeme, kuid tema autentimine õnnestus"
 
-#: web/diag/adminQuery.php:41
+#: web/diag/adminQuery.php:40
 msgid "User claims that mandatory open port is not open"
 msgstr "Kasutaja väitel ei ole kohustuslik port avatud"
 
-#: web/diag/adminQuery.php:75 web/diag/adminQuery.php:131
+#: web/diag/adminQuery.php:61 web/diag/adminQuery.php:116
 msgid "Select your problem"
 msgstr "Vali oma probleem"
 
-#: web/diag/adminQuery.php:79
+#: web/diag/adminQuery.php:65
 msgid "What is the realm of the IdP in question?"
 msgstr "Mis on kõnealuse identiteedipakkuja (IdP) domeen?"
 
-#: web/diag/adminQuery.php:89
+#: web/diag/adminQuery.php:75
 msgid "Do you prefer to use a specific outer identity for diagnostics test?"
 msgstr "Kas eelistad kasutada diagnostikaks konkreetset välist identiteeti?"
 
-#: web/diag/adminQuery.php:93 web/diag/adminQuery.php:160
+#: web/diag/adminQuery.php:79 web/diag/adminQuery.php:145
 msgid "What is the authentication timestamp of the user session in question?"
 msgstr "Mis on kõnealuse kasutajasessiooni autentimise ajatempel?"
 
-#: web/diag/adminQuery.php:99 web/diag/adminQuery.php:167
+#: web/diag/adminQuery.php:85 web/diag/adminQuery.php:152
 msgid "What is the MAC address of the user session in question?"
 msgstr "Mis on MAC-aadress selles kasutajasessioonis?"
 
-#: web/diag/adminQuery.php:103
+#: web/diag/adminQuery.php:89
 msgid "Additional comments"
 msgstr "Lisamärkused"
 
-#: web/diag/adminQuery.php:107
+#: web/diag/adminQuery.php:93
 msgid "Please specify an email address on which the IdP can contact you"
 msgstr ""
 "Palun määra e-postiaadress, mille kaudu saab identiteedipakkuja Sinuga "
 "ühendust võtta"
 
-#: web/diag/adminQuery.php:115 web/diag/adminQuery.php:183
+#: web/diag/adminQuery.php:101 web/diag/adminQuery.php:168
 msgid "Now you can send your query"
 msgstr "Nüüd saad saata oma päringu"
 
-#: web/diag/adminQuery.php:116 web/diag/adminQuery.php:184
+#: web/diag/adminQuery.php:102 web/diag/adminQuery.php:169
 msgid "Send"
 msgstr "Saada"
 
-#: web/diag/adminQuery.php:135
+#: web/diag/adminQuery.php:120
 msgid "Identify the SP by one of following means"
 msgstr "Tuvasta teenusepakkuja (SP) ühega järgmistest vahenditest"
 
-#: web/diag/adminQuery.php:139
+#: web/diag/adminQuery.php:124
 msgid "SP Operator-Name attribute"
 msgstr "Teenusepakkuja (SP) operaatorinime atribuut"
 
-#: web/diag/adminQuery.php:143
+#: web/diag/adminQuery.php:128
 msgid "Select the SP manually:"
 msgstr "Vali teenusepakkuja (SP) käsitsi:"
 
-#: web/diag/adminQuery.php:146
+#: web/diag/adminQuery.php:131
 msgid "click to select country and organisation"
 msgstr "klõpsa riigi ja asutuse valimiseks"
 
-#: web/diag/adminQuery.php:152
+#: web/diag/adminQuery.php:137
 msgid "at least describe the SP location"
 msgstr "kirjelda vähemalt teenusepakkuja (SP) asukoht"
 
-#: web/diag/adminQuery.php:156
+#: web/diag/adminQuery.php:141
 msgid "What is the outer ID of the user session in question?"
 msgstr "Mis on kõnealuse kasutajasessiooni väline ID?"
 
-#: web/diag/adminQuery.php:171
+#: web/diag/adminQuery.php:156
 msgid "Additional comments about the problem"
 msgstr "Lisakommentaarid probleemi kohta"
 
-#: web/diag/adminQuery.php:175
+#: web/diag/adminQuery.php:160
 msgid ""
 "Do you have any contact details by which the user wishes to be contacted by "
 "the SP?"
@@ -1732,81 +1738,40 @@ msgstr ""
 "Kas Sul on kontaktandmeid, mille kaudu kasutaja soovib teenusepakkuja (SP) "
 "poolset ühendusevõtmist?"
 
-#: web/diag/adminQuery.php:179
+#: web/diag/adminQuery.php:164
 msgid "Please specify an email address on which the SP can contact you"
 msgstr ""
 "Palun määra e-postiaadress, mille kaudu saab teenusepakkuja Sinuga ühendust "
 "võtta"
 
-#: web/diag/adminQuery.php:253
-msgid "Suspected a technical problem with the IdP"
-msgstr "Kahtlustas tehnilist probleemi IdP-ga"
-
-#: web/diag/adminQuery.php:254
-msgid "We suspect a technical problem with the IdP handling the realm"
-msgstr ""
-"Kahtlustame tehnilist probleemi domeeni haldava identiteedipakkujaga (IdP)"
-
-#: web/diag/adminQuery.php:256
-msgid "The CAT diagnostic test was run for this realm during reporting.\n"
-msgstr "CATi testi sellele domeenile raporti ajal ei tehtud.\n"
-
-#: web/diag/adminQuery.php:257
-msgid "The overall result was "
-msgstr "Üldtulemus: "
-
-#: web/diag/adminQuery.php:263
-msgid "To see details go to "
-msgstr "Üksikasjad: "
-
-#: web/diag/adminQuery.php:265
-msgid "The reported problem details are as follows"
-msgstr "Raporteeritud probleemi üksikasjad:"
-
-#: web/diag/adminQuery.php:266
-msgid "timestamp"
-msgstr "ajatempel"
-
-#: web/diag/adminQuery.php:267
-msgid "client MAC address"
-msgstr "kliendi MAC-aadress"
-
-#: web/diag/adminQuery.php:269
-msgid "additional comments"
-msgstr "lisamärkused"
-
-#: web/diag/adminQuery.php:271
-msgid "You can contact the incident reporter at"
-msgstr "Saad võtta ühendust intsidendist teatajaga: "
-
-#: web/diag/radius_tests.php:32 web/diag/radius_tests.php:33
+#: web/diag/radius_tests.php:30 web/diag/radius_tests.php:31
 msgid ""
 "Some properties of the connection attempt were sub-optimal; the list is "
 "below."
 msgstr ""
 "Osa ühenduskatsete näitajatest olid optimaalsetest madalamad; vt allpool."
 
-#: web/diag/radius_tests.php:34
+#: web/diag/radius_tests.php:32
 msgid "Some connection errors were observed; the list is below."
-msgstr ""
+msgstr "Leiti mõned ühendusvead, vt allpool."
 
-#: web/diag/radius_tests.php:35
+#: web/diag/radius_tests.php:33
 msgid "Some configuration errors were observed; the list is below."
 msgstr "Leiti mõned seadistusvead, vt allpool."
 
-#: web/diag/radius_tests.php:218
+#: web/diag/radius_tests.php:223
 msgid "<strong>Test successful.</strong>"
 msgstr "<strong>Test õnnestus.</strong>"
 
-#: web/diag/radius_tests.php:222
+#: web/diag/radius_tests.php:227
 msgid "<strong>Test partially successful</strong>: authentication succeeded."
 msgstr "<strong>Test õnnestus osaliselt</strong>: autentimine õnnestus."
 
-#: web/diag/radius_tests.php:225
+#: web/diag/radius_tests.php:230
 msgid "<strong>Test FAILED</strong>: authentication succeeded."
 msgstr "<strong>Test EBAÕNNESTUS</strong>: autentimine õnnestus."
 
-#: web/diag/radius_tests.php:230
+#: web/diag/radius_tests.php:235
 msgid ""
 "<strong>Test FAILED</strong>: the request was rejected. The most likely "
 "cause is that you have misspelt the Username and/or the Password."
@@ -1814,11 +1779,11 @@ msgstr ""
 "<strong>Test EBAÕNNESTUS</strong>: taotlus lükati tagasi. Tõenäoline põhjus "
 "on trükiviga kasutajanimes ja/või paroolis."
 
-#: web/diag/radius_tests.php:235
+#: web/diag/radius_tests.php:240
 msgid "This method cannot be tested"
 msgstr "Seda meetodit ei saa testida"
 
-#: web/diag/radius_tests.php:239
+#: web/diag/radius_tests.php:244
 msgid ""
 "<strong>Test FAILED</strong>: the request was rejected immediately, without "
 "EAP conversation. Either you have misspelt the Username or there is "
@@ -1828,7 +1793,7 @@ msgstr ""
 "suhtluseta tagasi. Võimalik, et tegid kasutajanimes trükivea või on midagi "
 "Su serveriga valesti."
 
-#: web/diag/radius_tests.php:245 web/diag/radius_tests.php:294
+#: web/diag/radius_tests.php:250 web/diag/radius_tests.php:299
 #, php-format
 msgid ""
 "<strong>Test FAILED</strong>: no reply from the RADIUS server after %d "
@@ -1837,7 +1802,7 @@ msgstr ""
 "<strong>Test EBAÕNNESTUS</strong>: RADIUSe server ei vastanud %d sekundi "
 "jooksul. Probleem võib olla serveripoolne või on ruuting katki."
 
-#: web/diag/radius_tests.php:250 web/diag/radius_tests.php:298
+#: web/diag/radius_tests.php:255 web/diag/radius_tests.php:303
 #, php-format
 msgid ""
 "<strong>Test FAILED</strong>: there was a bidirectional RADIUS conversation, "
@@ -1846,15 +1811,15 @@ msgstr ""
 "<strong>Test EBAÕNNESTUS</strong>: toimus kahesuunaline RADIUSe suhtlus, aga "
 "see ei lõppenud %d sekundiga!"
 
-#: web/diag/radius_tests.php:255
-msgid "<strong>Test not executed</strong>: insufficient data provided!"
-msgstr ""
-
 #: web/diag/radius_tests.php:260
+msgid "<strong>Test not executed</strong>: insufficient data provided!"
+msgstr "<strong>Testi ei teostatud</strong>: ebapiisavalt andmeid!"
+
+#: web/diag/radius_tests.php:265
 msgid "<strong>Test FAILED</strong>"
 msgstr "<strong>Test EBAÕNNESTUS</strong>"
 
-#: web/diag/radius_tests.php:281
+#: web/diag/radius_tests.php:286
 msgid ""
 "<strong>Test partially successful</strong>: a bidirectional RADIUS "
 "conversation with multiple round-trips was carried out, and ended in an "
@@ -1864,7 +1829,7 @@ msgstr ""
 "RADIUSe suhtlus mitmete pendeldamistega (round-trips), lõpetati juurdepääsu "
 "tagasilükkamisega (Access-Reject) nagu kavandatud."
 
-#: web/diag/radius_tests.php:287
+#: web/diag/radius_tests.php:292
 msgid ""
 "<strong>Test FAILED</strong>: the request was rejected immediately, without "
 "EAP conversation. This is not necessarily an error: if the RADIUS server "
@@ -1880,27 +1845,27 @@ msgstr ""
 "välise identiteedi, et sellest takistusest mööda pääseda). Kõigil muudel "
 "juhtudel tundub server olevat valesti seadistatud või pole kättesaadav."
 
-#: web/diag/radius_tests.php:302
+#: web/diag/radius_tests.php:307
 msgid "unhandled error"
 msgstr "käsitlemata viga"
 
-#: web/diag/radius_tests.php:327 web/diag/radius_tests.php:395
+#: web/diag/radius_tests.php:332 web/diag/radius_tests.php:398
 msgid "<strong>ERROR</strong>: connectivity problem!"
 msgstr "<strong>ERROR</strong>: ühenduse viga!"
 
-#: web/diag/radius_tests.php:339
+#: web/diag/radius_tests.php:343
 #, php-format
 msgid "elapsed time: %d"
 msgstr "aega möödunud: %d"
 
-#: web/diag/radius_tests.php:341
+#: web/diag/radius_tests.php:345
 msgid ""
 "<strong>ERROR</strong>: the server presented a certificate which is from an "
 "unknown authority!"
 msgstr ""
 "<strong>VIGA</strong>: serverisertifikaat pärineb tundmatult väljastajalt."
 
-#: web/diag/radius_tests.php:351
+#: web/diag/radius_tests.php:355
 msgid ""
 "<strong>WARNING</strong>: the server name as discovered in the SRV record "
 "does not match any name in the server certificate!"
@@ -1908,19 +1873,19 @@ msgstr ""
 "<strong>HOIATUS</strong>: SRV kirjest leitud serveri nimi ei vasta ühelegi "
 "nimele serverisertifikaadis!"
 
-#: web/diag/show_realmcheck.php:131
+#: web/diag/show_realmcheck.php:126
 msgid "Tests timestamp: "
 msgstr "Testide ajatempel:"
 
-#: web/diag/show_realmcheck.php:146
+#: web/diag/show_realmcheck.php:141
 msgid "Repeat connectivity tests"
 msgstr "Korda ühenduse teste"
 
-#: web/diag/show_realmcheck.php:175
+#: web/diag/show_realmcheck.php:170
 msgid "Token missing, no data can be presented"
 msgstr "Token puudub, andmeid ei saa esitada"
 
-#: web/diag/show_realmcheck.php:177
+#: web/diag/show_realmcheck.php:172
 msgid ""
 "The token given in the request does not exists, no data can be presented"
 msgstr "Taotluses esitatud tokenit ei leidu, andmeid ei saa esitada"
@@ -2044,3 +2009,34 @@ msgstr "Vaata täpsemalt"
 #: web/skins/modern/diag/js/diag_js.php:440
 msgid "If you want to report your problem, fill fields below."
 msgstr "Probleemist teatamiseks täida alltoodud väljad."
+
+#~ msgid "Suspected a technical problem with the IdP"
+#~ msgstr "Kahtlustas tehnilist probleemi IdP-ga"
+
+#~ msgid "We suspect a technical problem with the IdP handling the realm"
+#~ msgstr ""
+#~ "Kahtlustame tehnilist probleemi domeeni haldava identiteedipakkujaga (IdP)"
+
+#~ msgid "The CAT diagnostic test was run for this realm during reporting.\n"
+#~ msgstr "CATi testi sellele domeenile raporti ajal ei tehtud.\n"
+
+#~ msgid "The overall result was "
+#~ msgstr "Üldtulemus: "
+
+#~ msgid "To see details go to "
+#~ msgstr "Üksikasjad: "
+
+#~ msgid "The reported problem details are as follows"
+#~ msgstr "Raporteeritud probleemi üksikasjad:"
+
+#~ msgid "timestamp"
+#~ msgstr "ajatempel"
+
+#~ msgid "client MAC address"
+#~ msgstr "kliendi MAC-aadress"
+
+#~ msgid "additional comments"
+#~ msgstr "lisamärkused"
+
+#~ msgid "You can contact the incident reporter at"
+#~ msgstr "Saad võtta ühendust intsidendist teatajaga: "
